@@ -1214,6 +1214,14 @@
   
     .expect-note { max-width: 760px; margin-top: 16px; padding: 14px 18px; border-left: 3px solid #7EE3BE; background: rgba(126,227,190,0.08); border-radius: 0 10px 10px 0; color: rgba(255,255,255,0.88) !important; font-size: 16px; line-height: 1.55; }
     .expect-note strong { color: #7EE3BE; }
+  
+    /* Header: same menu everywhere; switch to the menu button before links wrap */
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1140px) {
+      .nav > .nav-links, .nav > .nav-cta { display: none !important; }
+      .nav > .nav-hamburger { display: flex !important; }
+    }
+    .mobile-menu a.nav-cta { color: #fff !important; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -1228,11 +1236,10 @@
       <li><a href="#resources">Resources</a></li>
       <li><a href="glossary.html">Glossary</a></li>
       <li><a href="#expect">Common Questions</a></li>
-      <li><a href="#families">For Families</a></li>
-      <li><a href="chicago-resources.html">Chicago</a></li>
+      <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
-    <a class="nav-cta" href="#resources">Find Resources</a>
+    <a class="nav-cta" href="clinics.html">Find a Clinic</a>
     <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">
       <span></span><span></span><span></span>
     </button>
@@ -1244,10 +1251,9 @@
     <a href="#resources" onclick="closeMobile()">Resources</a>
     <a href="glossary.html" onclick="closeMobile()">Glossary</a>
     <a href="#expect" onclick="closeMobile()">Common Questions</a>
-    <a href="#families" onclick="closeMobile()">For Families</a>
-    <a href="chicago-resources.html" onclick="closeMobile()">Chicago Resources</a>
+    <a href="chicago-resources.html" onclick="closeMobile()">Chicago IL Resources</a>
     <a href="about.html" onclick="closeMobile()">About</a>
-    <a class="nav-cta" href="#resources" onclick="closeMobile()">Find Resources</a>
+    <a class="nav-cta" href="clinics.html" onclick="closeMobile()">Find a Clinic</a>
   </div>
 
   <main id="main">
@@ -1272,7 +1278,7 @@
           </div>
           <div class="hero-btns">
             <a class="btn-primary" href="#start">Where do I start?</a>
-            <a class="btn-outline" href="https://findtreatment.gov" target="_blank" rel="noopener">Find treatment near me</a>
+            <a class="btn-outline" href="clinics.html">Find treatment near me</a>
           </div>
         </div>
         <div class="hero-side">
@@ -1481,7 +1487,7 @@
           <div>
             <h2 id="resources-heading">Resources and tools</h2>
             <p class="sub">What each tool actually is. No blind links.</p>
-            <a class="btn-primary" href="https://findtreatment.gov" target="_blank" rel="noopener">Find treatment near me →</a>
+            <a class="btn-primary" href="clinics.html">Find treatment near me →</a>
           </div>
           <div class="res-list">
             <a class="res-item" href="https://www.samhsa.gov/find-help/national-helpline" target="_blank" rel="noopener">
@@ -1629,7 +1635,6 @@
             <li><a href="#resources">Find Treatment</a></li>
             <li><a href="#resources">Medication Options</a></li>
             <li><a href="#resources">Harm Reduction</a></li>
-            <li><a href="#families">For Families</a></li>
             <li><a href="#resources">Peer Support</a></li>
             <li><a href="#resources">Mental Health + Addiction</a></li>
           </ul>

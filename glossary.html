@@ -640,6 +640,14 @@
     .gl-card h2 { font-family: 'DM Sans', sans-serif !important; font-size: 21px !important; font-weight: 700 !important; color: #7EE3BE !important; margin: 0 0 6px !important; letter-spacing: 0 !important; }
     .gl-card p { color: rgba(255,255,255,0.88) !important; font-size: 17px; line-height: 1.55; margin: 0; }
     @media (max-width: 700px) { .gl-grid { grid-template-columns: 1fr; } }
+  
+    /* Header: same menu everywhere; switch to the menu button before links wrap */
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1140px) {
+      .nav > .nav-links, .nav > .nav-cta { display: none !important; }
+      .nav > .nav-hamburger { display: flex !important; }
+    }
+    .mobile-menu a.nav-cta { color: #fff !important; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -652,11 +660,12 @@
     <ul class="nav-links" role="list">
       <li><a href="index.html#start">Start Here</a></li>
       <li><a href="index.html#resources">Resources</a></li>
-      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="glossary.html" class="active">Glossary</a></li>
       <li><a href="index.html#expect">Common Questions</a></li>
+      <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
-    <a class="nav-cta" href="index.html#resources">Find Resources</a>
+    <a class="nav-cta" href="clinics.html">Find a Clinic</a>
     <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">
       <span></span><span></span><span></span>
     </button>
@@ -668,8 +677,9 @@
     <a href="index.html#resources" onclick="closeMobile()">Resources</a>
     <a href="glossary.html" onclick="closeMobile()">Glossary</a>
     <a href="index.html#expect" onclick="closeMobile()">Common Questions</a>
+    <a href="chicago-resources.html" onclick="closeMobile()">Chicago IL Resources</a>
     <a href="about.html" onclick="closeMobile()">About</a>
-    <a class="nav-cta" href="index.html#resources" onclick="closeMobile()">Find Resources</a>
+    <a class="nav-cta" href="clinics.html" onclick="closeMobile()">Find a Clinic</a>
   </div>
 
   <main id="main">
@@ -743,7 +753,6 @@
             <li><a href="index.html#resources">Find Treatment</a></li>
             <li><a href="index.html#resources">Medication Options</a></li>
             <li><a href="index.html#resources">Harm Reduction</a></li>
-            <li><a href="index.html#families">For Families</a></li>
             <li><a href="index.html#resources">Peer Support</a></li>
             <li><a href="index.html#resources">Mental Health + Addiction</a></li>
           </ul>
