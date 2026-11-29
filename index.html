@@ -947,6 +947,29 @@
       .hero-btns { order: 5; padding-bottom: 36px; }
       .hero-panel { margin-bottom: 0; }
     }
+
+    /* ── OMBRE: dark top fades into soft mint, footer fades back to dark ── */
+    body {
+      background-color: #EEF5F1;
+      background-image:
+        radial-gradient(rgba(10,125,87,0.08) 1px, transparent 1.2px),
+        linear-gradient(180deg, #E4EFE9 0%, #F2F7F4 30%, #EEF5F1 65%, #DCEBE3 100%);
+      background-size: 22px 22px, 100% 100%;
+    }
+    .ombre-down { height: 140px; background: linear-gradient(180deg, #12291F 0%, #1E4637 30%, #A9CDBB 70%, rgba(228,239,233,0) 100%); }
+    .ombre-up { height: 140px; margin-top: 40px; background: linear-gradient(180deg, rgba(220,235,227,0) 0%, #A9CDBB 30%, #1E4637 70%, #12291F 100%); }
+    footer { background: linear-gradient(180deg, #12291F 0%, #111 60%) !important; border-top: none !important; }
+    footer, footer p, .footer-tagline, .footer-disclaimer, .footer-bottom { color: rgba(255,255,255,0.72) !important; }
+    footer h4 { color: #8FE3C3 !important; }
+    footer ul a, .footer-bottom em { color: rgba(255,255,255,0.85) !important; }
+    footer ul a:hover { color: #5DE8B8 !important; }
+    .footer-logo { color: #fff !important; }
+    .footer-logo span { color: #5DE8B8 !important; }
+    .footer-bottom { border-top-color: rgba(255,255,255,0.12) !important; }
+    .cta-band { background: transparent !important; border-top: none !important; }
+    .section-alt { background: rgba(255,255,255,0.45) !important; border-color: rgba(10,125,87,0.12) !important; }
+    .hero-wrap { background: linear-gradient(180deg, #111 0%, #111 60%, #12291F 100%) !important; }
+    .about-photo-row { background: rgba(255,255,255,0.5) !important; border-color: rgba(10,125,87,0.12) !important; }
 </style>
 </head>
 <body>
@@ -1032,6 +1055,8 @@
 
 
 
+
+    <div class="ombre-down" aria-hidden="true"></div>
 
     <!-- START HERE -->
     <section id="start" aria-labelledby="start-heading">
@@ -1332,6 +1357,7 @@
   </main>
 
   <!-- FOOTER -->
+  <div class="ombre-up" aria-hidden="true"></div>
   <footer>
     <div class="footer-inner">
       <div class="footer-top">
