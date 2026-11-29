@@ -834,7 +834,7 @@
   var all = [], shown = 30, here = null;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function miles(a, b, c, d) { var R = 3958.8, r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r; var h = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(y / 2) * Math.sin(y / 2); return 2 * R * Math.asin(Math.sqrt(h)); }
-  function telHref(p) { return 'tel:' + String(p || '').replace(/[^0-9+]/g, ''); }
+  function telHref(p) { var parts = String(p || '').split(/\s*(?:x|ext\.?|extension)\s*/i); var n = parts[0].replace(/[^0-9+]/g, ''); return 'tel:' + n + (parts[1] ? ',' + parts[1].replace(/[^0-9]/g, '') : ''); }
   function webHref(w) { if (!w) return ''; w = String(w).trim(); if (!/^https?:\/\//i.test(w)) w = 'https://' + w; return /^https?:\/\/[^\s"<>]+$/i.test(w) ? w : ''; }
   function card(c) {
     var tags = Object.keys(LABELS).filter(function (k) { return c.f && c.f[k]; }).map(function (k) { return '<span class="cf-tag">' + LABELS[k] + '</span>'; }).join('');
