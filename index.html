@@ -1200,6 +1200,11 @@
     .gloss-def h3 { font: 600 20px/1.25 'DM Sans', sans-serif; color: #7EE3BE; margin: 0 0 6px; }
     .gloss-def p { color: rgba(255,255,255,0.9) !important; font-size: 17px; line-height: 1.55; margin: 0; }
     .gloss-def .hint { color: rgba(255,255,255,0.6) !important; }
+  
+    /* Footer: about blurb */
+    .footer-about-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: #fff; margin: 14px 0 6px; line-height: 1.2; }
+    .footer-about .footer-tagline { margin-bottom: 10px; }
+    .footer-about-link { display: inline-block; color: #7EE3BE !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 14px; }
   </style>
 </head>
 <body>
@@ -1450,13 +1455,13 @@
     <!-- PHOTO STRIP -->
     <div class="photo-strip" aria-hidden="true">
       <div class="photo-strip-item">
-        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600&q=70&auto=format&fit=crop" alt="Path through forest" loading="lazy" />
+        <img src="images/breathing-bg.webp" alt="" loading="lazy" style="object-position:30% 50%" />
       </div>
       <div class="photo-strip-item">
-        <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=600&q=70&auto=format&fit=crop" alt="Calm water at sunrise" loading="lazy" />
+        <img src="images/balcony-bench.webp" alt="" loading="lazy" />
       </div>
       <div class="photo-strip-item">
-        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&q=70&auto=format&fit=crop" alt="Open road ahead" loading="lazy" />
+        <img src="images/stacked-stones.jpg" alt="" loading="lazy" />
       </div>
     </div>
 
@@ -1586,20 +1591,6 @@
     </section>
 
 
-    <!-- ABOUT PHOTO ROW -->
-    <div class="about-photo-row">
-      <div class="about-photo-inner">
-        <div class="about-photo-img">
-          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=70&auto=format&fit=crop" alt="Mountain landscape" loading="lazy" />
-        </div>
-        <div class="about-photo-text">
-          <h2>Built by someone who works in this field every day</h2>
-          <p>Not Alone In This was created by a behavioral health professional with direct clinical experience across residential SUD treatment, PHP, and IOP settings in the Chicago area. Everything here is written in plain language because good information, accessible and judgment-free, saves lives.</p>
-          <a class="btn-primary" href="about.html">Read about this site</a>
-        </div>
-      </div>
-    </div>
-
     <!-- CTA BAND -->
     <div id="suggest" class="cta-band">
       <h2>Know a resource we're missing?</h2>
@@ -1616,7 +1607,11 @@
       <div class="footer-top">
         <div>
           <a href="/" class="footer-logo">not alone in <span>this</span></a>
-          <p class="footer-tagline">A free, judgment-free resource for people navigating addiction and recovery, and the people who love them. No jargon. No pressure.</p>
+          <div class="footer-about">
+            <p class="footer-about-title">Built by someone who works in this field every day</p>
+            <p class="footer-tagline">Not Alone In This was created by a behavioral health professional with direct clinical experience across various SUD settings in the Chicago area. Everything here is written in plain language because good information, accessible and judgment-free, saves lives.</p>
+            <a class="footer-about-link" href="about.html">Read about this site</a>
+          </div>
           <p class="footer-disclaimer">An informational resource, not a medical provider. In an emergency, call 911.</p>
         </div>
         <div>
