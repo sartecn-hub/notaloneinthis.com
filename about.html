@@ -591,6 +591,18 @@
     /* Faded photo behind the page header */
     .page-hero { position: relative; isolation: isolate; }
     .page-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=1600&q=70&auto=format&fit=crop') center/cover no-repeat; opacity: 0.22; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+
+    /* Slow parallax on background photos */
+    #start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after {
+      inset: -12% 0 !important;
+      transform: translate3d(0, var(--py, 0px), 0);
+      will-change: transform;
+    }
+    #start, #facts, #resources, #expect, #suggest, .page-hero { overflow: hidden; }
+    .hero-wrap::before { transform: translate3d(0, var(--py, 0px), 0); inset: -12% 0 !important; will-change: transform; }
+    @media (prefers-reduced-motion: reduce) {
+      #start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after, .hero-wrap::before { transform: none !important; }
+    }
 </style>
 </head>
 <body>
@@ -803,5 +815,28 @@
     });
   </script>
 
+
+<script>
+/* Slow parallax: background photos drift a little slower than the page */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = Array.prototype.slice.call(document.querySelectorAll('#start, #facts, #resources, #expect, #suggest, .page-hero, .hero-wrap'));
+  if (!els.length) return;
+  var ticking = false;
+  function update() {
+    var vh = window.innerHeight;
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var center = r.top + r.height / 2 - vh / 2;
+      el.style.setProperty('--py', (center * -0.12).toFixed(1) + 'px');
+    });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
 </body>
 </html>

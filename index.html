@@ -1042,6 +1042,39 @@
     #start::after { background-image: url('images/balcony-bench.webp') !important; opacity: 0.2 !important; }
     #facts::after { background-image: url('images/stacked-stones.jpg') !important; opacity: 0.3 !important; }
     .fact a { color: #2F5D50 !important; }
+
+    /* Slow parallax on background photos */
+    #start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after {
+      inset: -12% 0 !important;
+      transform: translate3d(0, var(--py, 0px), 0);
+      will-change: transform;
+    }
+    #start, #facts, #resources, #expect, #suggest, .page-hero { overflow: hidden; }
+    .hero-wrap::before { transform: translate3d(0, var(--py, 0px), 0); inset: -12% 0 !important; will-change: transform; }
+    @media (prefers-reduced-motion: reduce) {
+      #start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after, .hero-wrap::before { transform: none !important; }
+    }
+
+    /* Breathe with me */
+    .breathe-teaser { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: 24px !important; padding-bottom: 24px !important; }
+    .breathe-teaser .sub { margin-bottom: 0 !important; max-width: 520px; }
+    #breathe-break { margin: 0 auto; max-width: 1072px; padding: 8px 16px 32px; }
+    #breathe-break .section { border: 1px solid rgba(126,227,190,0.25); border-radius: 16px; background: rgba(126,227,190,0.06); }
+    .breathe-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+      background: linear-gradient(rgba(10,20,16,0.72), rgba(10,20,16,0.85)), url('images/stacked-stones.jpg') center/cover no-repeat, #0D1A15;
+      padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px); }
+    .breathe-overlay[hidden] { display: none; }
+    .breathe-stage { position: relative; width: min(320px, 80vw); height: min(320px, 80vw); display: flex; align-items: center; justify-content: center; flex-direction: column; }
+    .breathe-circle { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; border-radius: 50%;
+      background: radial-gradient(circle, rgba(126,227,190,0.55) 0%, rgba(14,158,110,0.35) 55%, rgba(14,158,110,0.08) 100%);
+      box-shadow: 0 0 60px rgba(126,227,190,0.35); transform: scale(0.45); transition: transform 4s ease-in-out; }
+    .breathe-circle.in { transform: scale(1); transition-duration: 4s; }
+    .breathe-circle.out { transform: scale(0.45); transition-duration: 6s; }
+    .breathe-word { position: relative; color: #fff; font-size: 28px; font-weight: 600; text-align: center; margin: 0; }
+    .breathe-count { position: relative; color: rgba(255,255,255,0.75); font-size: 16px; margin: 6px 0 0; }
+    .breathe-close { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(0,0,0,0.3); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+    .breathe-close:focus-visible, .breathe-open:focus-visible, .breathe-done:focus-visible { outline: 3px solid #7EE3BE; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .breathe-circle, .breathe-circle.in, .breathe-circle.out { transition: none; transform: scale(0.8); } }
 </style>
 </head>
 <body>
@@ -1206,6 +1239,28 @@
         </div>
       </div>
     </section>
+
+
+    <!-- BREATHE BREAK -->
+    <section id="breathe-break" aria-labelledby="breathe-heading">
+      <div class="section breathe-teaser">
+        <div>
+          <h2 id="breathe-heading">Need a minute?</h2>
+          <p class="sub">Take 30 seconds and breathe with me. Tap start, follow the circle, and let your shoulders drop.</p>
+        </div>
+        <button type="button" class="btn-primary breathe-open" id="breathe-open">Breathe with me</button>
+      </div>
+    </section>
+
+    <div class="breathe-overlay" id="breathe-overlay" role="dialog" aria-modal="true" aria-labelledby="breathe-word" hidden>
+      <button type="button" class="breathe-close" id="breathe-close" aria-label="Close">×</button>
+      <div class="breathe-stage">
+        <div class="breathe-circle" id="breathe-circle"></div>
+        <p class="breathe-word" id="breathe-word" aria-live="polite">Get comfortable</p>
+        <p class="breathe-count" id="breathe-count"></p>
+      </div>
+      <button type="button" class="btn-outline breathe-done" id="breathe-done" hidden>I'm done</button>
+    </div>
 
     <!-- PHOTO FEATURE ROW -->
     <div class="photo-feature" aria-hidden="true">
@@ -1492,5 +1547,60 @@
     });
   </script>
 
+
+<script>
+/* Slow parallax: background photos drift a little slower than the page */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = Array.prototype.slice.call(document.querySelectorAll('#start, #facts, #resources, #expect, #suggest, .page-hero, .hero-wrap'));
+  if (!els.length) return;
+  var ticking = false;
+  function update() {
+    var vh = window.innerHeight;
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var center = r.top + r.height / 2 - vh / 2;
+      el.style.setProperty('--py', (center * -0.12).toFixed(1) + 'px');
+    });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+<script>
+/* Breathe with me: 3 rounds of in 4s / out 6s, about 30 seconds */
+(function () {
+  var openBtn = document.getElementById('breathe-open');
+  if (!openBtn) return;
+  var ov = document.getElementById('breathe-overlay'), circle = document.getElementById('breathe-circle'),
+      word = document.getElementById('breathe-word'), count = document.getElementById('breathe-count'),
+      closeBtn = document.getElementById('breathe-close'), doneBtn = document.getElementById('breathe-done');
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function stop() { timers.forEach(clearTimeout); timers = []; circle.className = 'breathe-circle'; }
+  function close() { stop(); ov.hidden = true; document.body.style.overflow = ''; openBtn.focus(); }
+  function start() {
+    stop(); ov.hidden = false; document.body.style.overflow = 'hidden'; doneBtn.hidden = true;
+    word.textContent = 'Get comfortable'; count.textContent = ''; closeBtn.focus();
+    var t = 1500, rounds = 3;
+    for (var i = 0; i < rounds; i++) {
+      (function (n) {
+        later(function () { circle.className = 'breathe-circle in'; word.textContent = 'Breathe in'; count.textContent = 'Round ' + n + ' of ' + rounds; }, t);
+        later(function () { circle.className = 'breathe-circle out'; word.textContent = 'Breathe out'; }, t + 4000);
+      })(i + 1);
+      t += 10000;
+    }
+    later(function () { circle.className = 'breathe-circle'; word.textContent = 'Nice work.'; count.textContent = "You can come back here any time."; doneBtn.hidden = false; doneBtn.focus(); }, t);
+  }
+  openBtn.addEventListener('click', start);
+  closeBtn.addEventListener('click', close);
+  doneBtn.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) close(); });
+})();
+</script>
 </body>
 </html>
