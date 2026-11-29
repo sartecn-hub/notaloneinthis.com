@@ -420,6 +420,33 @@
     }
     .card:hover .card-link { text-decoration: underline; }
 
+    /* ── WHAT'S GOING ON ── */
+    .going-on { border-top: 1px solid var(--border); max-width: 760px; }
+    .go-item { border-bottom: 1px solid var(--border); }
+    .go-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 4px; }
+    .go-item summary::-webkit-details-marker { display: none; }
+    .go-item summary::after { content: '+'; font-size: 26px; line-height: 1; color: var(--rose); transition: transform 0.2s; flex-shrink: 0; }
+    .go-item[open] summary::after { transform: rotate(45deg); }
+    .go-item summary:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; border-radius: 6px; }
+    .go-t { display: block; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--text); line-height: 1.25; }
+    .go-item summary:hover .go-t { color: var(--emerald); }
+    .go-d { display: block; font-size: 14px; color: var(--text-muted); }
+    .go-urgent .go-t, .go-urgent summary:hover .go-t { color: #9E2B25; }
+    .go-urgent[open] { background: #FDF1EF; border-radius: 12px; }
+    .go-urgent[open] summary, .go-urgent[open] .go-panel { padding-left: 16px; padding-right: 16px; }
+    .go-panel { padding: 0 4px 22px; font-size: 15px; color: #444; }
+    .go-panel p { margin-bottom: 10px; }
+    .go-panel ol, .go-panel ul { padding-left: 20px; margin-bottom: 10px; }
+    .go-panel li { margin-bottom: 6px; }
+    .go-panel a { color: var(--emerald-dark); font-weight: 500; }
+    .go-panel .go-check { list-style: none; padding-left: 0; }
+    .go-check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+    .go-check input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--emerald); flex-shrink: 0; }
+    .go-check input:checked + span { color: var(--text-light); text-decoration: line-through; }
+    .go-small { font-size: 13px; color: var(--text-muted); }
+    .go-more { display: inline-block; margin-top: 4px; }
+    @media (prefers-reduced-motion: reduce) { .go-item summary::after { transition: none; } }
+
     /* ── GRADIENT BAND ── */
     .gradient-band {
       background: linear-gradient(135deg, #0A7D57 0%, #0E9E6E 40%, #3B82C4 100%);
@@ -991,37 +1018,75 @@
       <div class="section">
         <div class="section-label" aria-hidden="true">Start here</div>
         <h2 id="start-heading">What's going on?</h2>
-        <p class="sub">Pick the one that fits and we'll point you to the right place.</p>
-        <div class="card-grid">
-          <div class="card card-urgent">
-            <h3>Someone might be overdosing</h3>
-            <p>Call <a href="tel:911">911</a> first. Give Narcan if you have it, lay them on their side, and stay with them until help arrives.</p>
-          </div>
-          <a class="card" href="#expect">
-            <h3>I'm worried about my own use</h3>
-            <p>What happens when you reach out, step by step, so there are no surprises.</p>
-            <span class="card-link">What to expect →</span>
-          </a>
-          <a class="card" href="#families">
-            <h3>I'm worried about someone I love</h3>
-            <p>Support groups and practical guides for families and friends.</p>
-            <span class="card-link">For families →</span>
-          </a>
-          <a class="card" href="chicago-resources.html">
-            <h3>I'm looking for help in Chicago</h3>
-            <p>Free treatment, AA meetings, and harm reduction in Cook County.</p>
-            <span class="card-link">Chicago resources →</span>
-          </a>
-          <a class="card" href="chicago-resources.html#peer">
-            <h3>I'm in recovery and want support</h3>
-            <p>Meetings, sober community, and peer support across the city.</p>
-            <span class="card-link">Find a group →</span>
-          </a>
-          <a class="card" href="#glossary">
-            <h3>I just have questions</h3>
-            <p>Words like detox, IOP, and MAT explained in plain language.</p>
-            <span class="card-link">See the glossary →</span>
-          </a>
+        <p class="sub">Tap the one that fits. Nothing you tap is saved.</p>
+        <div class="going-on">
+          <details class="go-item go-urgent">
+            <summary><span><span class="go-t">Someone might be overdosing</span><span class="go-d">What to do in the next few minutes</span></span></summary>
+            <div class="go-panel">
+              <p><strong>Signs:</strong> they won't wake up when you shout or rub their chest, their breathing is slow, stopped, or sounds like snoring or gurgling, or their lips or fingertips look blue or gray.</p>
+              <ul class="go-check">
+                <li><label><input type="checkbox"><span><strong>Call <a href="tel:911">911</a>.</strong> Say "someone is not breathing" and give the address.</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Give Narcan</strong> if you have it. One spray up one nostril.</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Lay them on their side</strong> so they don't choke.</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Wait 2 to 3 minutes.</strong> No change? Give a second spray in the other nostril.</span></label></li>
+                <li><label><input type="checkbox"><span><strong>Stay with them</strong> until help arrives. Narcan can wear off.</span></label></li>
+              </ul>
+              <p class="go-small">Illinois law protects people who call 911 for an overdose from some drug charges. Get free Narcan by mail at <a href="https://nextdistro.org" target="_blank" rel="noopener">nextdistro.org</a>.</p>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><span><span class="go-t">I'm worried about my drinking or drug use</span><span class="go-d">Your options and how to start</span></span></summary>
+            <div class="go-panel">
+              <ol>
+                <li><strong>Make one call.</strong> The Illinois Helpline at <a href="tel:8332346343">833-234-6343</a> is free, private, and open 24/7. You don't need insurance.</li>
+                <li><strong>Hear your options.</strong> Detox, live-in treatment, day programs, or medication you take at home.</li>
+                <li><strong>Pick what fits your life.</strong> Many Chicago programs take Medicaid or charge nothing.</li>
+              </ol>
+              <a class="go-more" href="#expect">What happens when you reach out →</a>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><span><span class="go-t">I'm worried about someone I love</span><span class="go-d">What to say, and support for you</span></span></summary>
+            <div class="go-panel">
+              <ul>
+                <li><strong>Pick a calm moment,</strong> not when they're using or right after a fight.</li>
+                <li><strong>Start with "I".</strong> "I've been worried about you" lands better than "You need help."</li>
+                <li><strong>Keep Narcan at home</strong> if opioids could be involved. It's free by mail.</li>
+                <li><strong>Get support for yourself.</strong> Al-Anon and NAMI Chicago (<a href="tel:3125630445">312-563-0445</a>) have groups for families.</li>
+              </ul>
+              <a class="go-more" href="#families">Family resources →</a>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><span><span class="go-t">I'm in recovery and want to stay connected</span><span class="go-d">Meetings, sober fun, and slips</span></span></summary>
+            <div class="go-panel">
+              <ul>
+                <li><strong>Meetings every day.</strong> Chicago AA has over 1,000 a week. Call <a href="tel:3123461475">312-346-1475</a> for one near you.</li>
+                <li><strong>Not into 12-step?</strong> SMART Recovery and Recovery Dharma meet in Chicago and online.</li>
+                <li><strong>Sober things to do.</strong> The Phoenix runs free workouts and events around the city.</li>
+                <li><strong>If you slipped,</strong> it doesn't erase your progress. Tell someone today.</li>
+              </ul>
+              <a class="go-more" href="chicago-resources.html#peer">Chicago meetings and groups →</a>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><span><span class="go-t">I'm looking for help in Chicago</span><span class="go-d">Free and low-cost places in Cook County</span></span></summary>
+            <div class="go-panel">
+              <p>Free treatment, AA meetings, harm reduction, housing help, and resources en español, sorted by what you need.</p>
+              <a class="go-more" href="chicago-resources.html">Chicago resources →</a>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><span><span class="go-t">I just have questions</span><span class="go-d">Words like detox, IOP and MAT, explained</span></span></summary>
+            <div class="go-panel">
+              <ul>
+                <li><strong>Detox:</strong> getting the substance out of your body safely, often with medical help. It's a first step, not the whole treatment.</li>
+                <li><strong>IOP:</strong> treatment a few hours a day, a few days a week, while you live at home.</li>
+                <li><strong>MAT:</strong> medicine like Suboxone or Vivitrol plus counseling. It works, and it isn't "trading one addiction for another."</li>
+              </ul>
+              <a class="go-more" href="#glossary">See the full glossary →</a>
+            </div>
+          </details>
         </div>
       </div>
     </section>
