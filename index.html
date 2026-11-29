@@ -266,33 +266,35 @@
       border-bottom: none;
     }
     .panel-label {
-      font-size: 10px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #B07040;
-      margin-bottom: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: #1A1A1A;
+      margin-bottom: 8px;
     }
     .crisis-line {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 0;
-      border-bottom: 1px solid rgba(196,149,106,0.2);
+      gap: 8px 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(196,149,106,0.3);
     }
     .crisis-line:last-of-type { border-bottom: none; }
-    .cl-name { font-size: 13px; font-weight: 500; color: #2A2A2A; }
+    .cl-name { font-size: 17px; font-weight: 500; color: #1A1A1A; }
     .cl-num {
-      font-size: 12px;
-      color: var(--emerald);
-      font-weight: 500;
-      background: rgba(14,158,110,0.1);
-      padding: 3px 10px;
-      border-radius: 20px;
+      font-size: 19px;
+      color: var(--emerald-dark);
+      font-weight: 700;
+      background: rgba(14,158,110,0.12);
+      padding: 6px 14px;
+      border-radius: 24px;
       text-decoration: none;
+      white-space: nowrap;
     }
-    .cl-num:hover { background: rgba(14,158,110,0.2); }
-    .panel-note { margin-top: 14px; font-size: 11px; color: var(--text-light); font-weight: 300; }
+    .cl-num:hover { background: rgba(14,158,110,0.22); }
+    .panel-note { margin-top: 12px; font-size: 14px; color: #666; font-weight: 400; }
 
     /* ── TRUST BAR ── */
     .trust-bar {
