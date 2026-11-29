@@ -7,7 +7,7 @@
   <meta name="description" content="How Not Alone In This handles your privacy: no accounts and no tracking." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -616,6 +616,17 @@
       border-radius: 12px; padding: 4px 20px; backdrop-filter: blur(2px);
     }
     .go-item:last-child { border-bottom: 0 !important; }
+  
+    /* Headline serif (from the original site): main headers and Cara's note */
+    h1, h2, .hero-note {
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+      font-weight: 600 !important; letter-spacing: -0.3px !important;
+    }
+    h1 { line-height: 1.08 !important; }
+    h2 { font-size: clamp(32px, 4vw, 42px) !important; line-height: 1.15 !important; }
+    h1 em, h2 em { font-style: italic !important; color: #5DE8B8; }
+    .hero-note { font-size: 22px !important; line-height: 1.4 !important; font-weight: 500 !important; }
+    .hero-note .lead-sig { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic !important; font-size: 24px !important; font-weight: 600 !important; }
   </style>
 </head>
 <body>
