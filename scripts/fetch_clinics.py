@@ -11,7 +11,7 @@ BASE = "https://findtreatment.gov/locator/exportsAsJson/v2"
 CENTERS = [(41.8781, -87.6298), (42.0334, -88.0834), (41.5061, -87.6356), (41.8500, -87.8800)]
 RADIUS_M = 30000
 PAGE_SIZE = 200
-# Rough Cook County bounding box
+# Rough Cook County bounding box (non-Cook towns are dropped below)
 LAT_MIN, LAT_MAX, LNG_MIN, LNG_MAX = 41.46, 42.16, -88.27, -87.52
 
 
@@ -38,8 +38,33 @@ def services(row):
     for item in row.get("services") or []:
         code = item.get("f2") or item.get("f1")
         vals = [v.strip() for v in (item.get("f3") or "").split(";") if v.strip()]
-        s[code] = {"label": item.get("f1"), "values": vals}
+        s[(item.get("f1") or code).strip()] = vals
     return s
+
+
+# Towns inside the bounding box that are not in Cook County (DuPage, Lake, Will, Kane, Indiana)
+NOT_COOK = {c.lower() for c in """Addison|Wheaton|Naperville|Lombard|Downers Grove|Glen Ellyn|Elmhurst|Villa Park|Westmont|Lisle|Woodridge|Bolingbrook|Oak Brook|Oakbrook Terrace|Bloomingdale|Carol Stream|Glendale Heights|Itasca|Wood Dale|Darien|Willowbrook|Clarendon Hills|Winfield|West Chicago|Warrenville|Lake Zurich|Deerfield|Highland Park|Lake Forest|Lake Bluff|Highwood|Waukegan|Vernon Hills|Libertyville|Mundelein|Lincolnshire|Long Grove|Joliet|New Lenox|Frankfort|Mokena|Lockport|Plainfield|Romeoville|Homer Glen|Crete|Monee|Peotone|University Park|Elgin|South Elgin|Saint Charles|St. Charles|Geneva|Batavia|Aurora|Hammond|Gary|Munster|Highland|Dyer|Schererville|East Chicago|Whiting|Merrillville|Crown Point|Hobart|Lansing IN""".split("|")}
+
+
+def vals(s, label):
+    return " | ".join(s.get(label, [])).lower()
+
+
+def flags(s):
+    setting = vals(s, "Service Setting")
+    pay = vals(s, "Payment/Insurance/Funding Accepted")
+    assist = vals(s, "Payment Assistance Available")
+    meds = vals(s, "Opioid Medications used in Treatment") + " " + vals(s, "Pharmacotherapies") + " " + vals(s, "Type of Opioid Treatment")
+    return {
+        "medicaid": "medicaid" in pay,
+        "free": "sliding fee" in assist or "payment assistance" in assist or "no payment" in pay,
+        "detox": "detox" in setting or bool(s.get("Detoxification (medical withdrawal) Services")),
+        "residential": "residential" in setting or "hospital inpatient" in setting,
+        "outpatient": "outpatient" in setting,
+        "mat": any(w in meds for w in ["buprenorphine", "methadone", "naltrexone"]),
+        "spanish": "spanish" in vals(s, "Language Services").replace("excluding spanish", ""),
+        "youth": "adolescent" in vals(s, "Age Groups Accepted"),
+    }
 
 
 def main():
@@ -52,14 +77,15 @@ def main():
                 continue
             if not (LAT_MIN <= la <= LAT_MAX and LNG_MIN <= lo <= LNG_MAX):
                 continue
+            if (r.get("city") or "").strip().lower() in NOT_COOK:
+                continue
             key = (r.get("name1"), r.get("street1"), r.get("zip"))
             if key in seen:
                 continue
             seen.add(key)
             s = services(r)
-            for c, v in s.items():
-                codes[(c, v["label"])] += 1
-            text = " | ".join(v for x in s.values() for v in x["values"]).lower()
+            for label in s:
+                codes[label] += 1
             clinics.append({
                 "name": " ".join(x for x in [r.get("name1"), r.get("name2")] if x),
                 "street": ", ".join(x for x in [r.get("street1"), r.get("street2")] if x),
@@ -69,22 +95,12 @@ def main():
                 "website": r.get("website"),
                 "lat": round(la, 5),
                 "lng": round(lo, 5),
-                "f": {
-                    "medicaid": "medicaid" in text,
-                    "free": any(w in text for w in ["sliding fee", "payment assistance", "no payment"]),
-                    "detox": "detox" in text,
-                    "residential": "residential" in text,
-                    "outpatient": "outpatient" in text,
-                    "mat": any(w in text for w in ["buprenorphine", "methadone", "naltrexone"]),
-                    "spanish": "spanish" in text,
-                    "youth": "adolescent" in text,
-                },
-                "services": {v["label"]: v["values"] for v in s.values()},
+                "f": flags(s),
             })
     clinics.sort(key=lambda c: (c["city"] or "", c["name"] or ""))
     print("service codes seen:")
-    for (c, label), n in codes.most_common():
-        print(f"  {c}: {label} ({n})")
+    for label, n in codes.most_common():
+        print(f"  {label} ({n})")
     with open("data/clinics.json", "w") as f:
         json.dump({"source": "SAMHSA FindTreatment.gov", "updated": time.strftime("%Y-%m-%d"),
                    "count": len(clinics), "clinics": clinics}, f, separators=(",", ":"))
