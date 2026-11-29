@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Glossary | Not Alone In This</title>
-  <meta name="description" content="Addiction and recovery words explained in plain language: detox, IOP, MAT, naloxone, harm reduction, relapse, sober living and more." />
+  <meta name="description" content="Addiction and recovery words explained in plain language: detox, PHP, IOP, MAT, Suboxone, methadone, naloxone, tolerance, withdrawal, harm reduction, sober living and more." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
@@ -648,6 +648,14 @@
       .nav > .nav-hamburger { display: flex !important; }
     }
     .mobile-menu a.nav-cta { color: #fff !important; font-weight: 600; }
+  
+    .gl-search-wrap { max-width: 1000px; margin: 0 auto 18px; }
+    .gl-search-wrap .cf-search-label { display: block; color: #fff; font-weight: 600; margin-bottom: 8px; font-size: 17px; }
+    .gl-search { width: 100%; font: 17px 'DM Sans', sans-serif; padding: 13px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); color: #fff; }
+    .gl-search::placeholder { color: rgba(255,255,255,0.5); }
+    .gl-search:focus { outline: 3px solid #7EE3BE; outline-offset: 1px; }
+    .gl-empty { color: rgba(255,255,255,0.75) !important; margin-top: 10px; }
+    .gl-card[hidden], .gl-empty[hidden] { display: none !important; }
   </style>
 </head>
 <body>
@@ -659,7 +667,7 @@
     <a href="/" class="nav-logo">not alone in <span>this</span></a>
     <ul class="nav-links" role="list">
       <li><a href="index.html#start">Start Here</a></li>
-      <li><a href="index.html#resources">Resources</a></li>
+      <li><a href="index.html#resources">Nationwide Resources</a></li>
       <li><a href="glossary.html" class="active">Glossary</a></li>
       <li><a href="index.html#expect">Common Questions</a></li>
       <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
@@ -674,7 +682,7 @@
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobile-menu">
     <a href="index.html#start" onclick="closeMobile()">Start Here</a>
-    <a href="index.html#resources" onclick="closeMobile()">Resources</a>
+    <a href="index.html#resources" onclick="closeMobile()">Nationwide Resources</a>
     <a href="glossary.html" onclick="closeMobile()">Glossary</a>
     <a href="index.html#expect" onclick="closeMobile()">Common Questions</a>
     <a href="chicago-resources.html" onclick="closeMobile()">Chicago IL Resources</a>
@@ -693,42 +701,131 @@
     <div class="ombre-down" aria-hidden="true"></div>
 
     <div class="content-wrap">
+        <div class="gl-search-wrap">
+          <label class="cf-search-label" for="gl-search">Look up a word</label>
+          <input id="gl-search" class="gl-search" type="search" placeholder="e.g. Suboxone, PHP, tolerance" autocomplete="off" />
+          <p class="gl-empty" id="gl-empty" hidden>No match. Try another word, or ask us with "Suggest a Resource."</p>
+        </div>
         <div class="gl-grid">
+          <div class="gl-card" id="12-step-programs">
+            <h2>AA, NA and 12-Step Programs</h2>
+            <p>Free peer support groups like Alcoholics Anonymous (AA) and Narcotics Anonymous (NA). Members work through 12 steps and lean on each other. Many people find a sponsor there, someone further along who checks in with them.</p>
+          </div>
+          <div class="gl-card" id="aftercare">
+            <h2>Aftercare</h2>
+            <p>Your plan for after treatment ends. It can include outpatient therapy, support groups, sober living, and medication check-ins. The first few months after treatment are when support matters most.</p>
+          </div>
+          <div class="gl-card" id="assessment-intake">
+            <h2>Assessment (Intake)</h2>
+            <p>Your first conversation with a program. A counselor asks about your use, health, and life so they can recommend the right level of care. It's not a test you can fail.</p>
+          </div>
+          <div class="gl-card" id="buprenorphine-suboxone">
+            <h2>Buprenorphine (Suboxone)</h2>
+            <p>A medication for opioid use disorder that eases cravings and withdrawal so you can feel steady. Doctors and nurse practitioners can prescribe it in an office or by telehealth. Suboxone is buprenorphine combined with naloxone.</p>
+          </div>
+          <div class="gl-card" id="co-occurring-disorder-dual-diagnosis">
+            <h2>Co-occurring Disorder (Dual Diagnosis)</h2>
+            <p>When addiction and a mental health condition (like depression, anxiety, or PTSD) exist at the same time. Very common. Both need to be treated together.</p>
+          </div>
           <div class="gl-card" id="detox">
             <h2>Detox</h2>
             <p>The process of clearing substances from your body, usually with medical supervision. It's the first step, not a full treatment on its own.</p>
           </div>
-          <div class="gl-card" id="inpatient-residential">
-            <h2>Inpatient / Residential</h2>
-            <p>You live at the treatment facility, usually 28–90 days. More intensive and more structured. Good for people who need to step away from their environment.</p>
+          <div class="gl-card" id="fentanyl-test-strips">
+            <h2>Fentanyl Test Strips</h2>
+            <p>Small paper strips that check a drug for fentanyl before it's used. They're a harm reduction tool and are often free from local harm reduction programs.</p>
           </div>
-          <div class="gl-card" id="outpatient-iop">
-            <h2>Outpatient (IOP)</h2>
-            <p>You go to treatment several hours a day but live at home. IOP = Intensive Outpatient Program. Works well if you have a stable home environment.</p>
-          </div>
-          <div class="gl-card" id="mat">
-            <h2>MAT</h2>
-            <p>Medication-Assisted Treatment. FDA-approved medications (like Suboxone or Vivitrol) alongside counseling. Highly effective, and not "trading one addiction for another."</p>
-          </div>
-          <div class="gl-card" id="naloxone-narcan">
-            <h2>Naloxone (Narcan)</h2>
-            <p>A medication that reverses an opioid overdose in minutes. Easy nasal spray. Everyone who knows someone using opioids should have it. Free in most states.</p>
+          <div class="gl-card" id="good-samaritan-law">
+            <h2>Good Samaritan Law</h2>
+            <p>An Illinois law that protects people who call 911 for an overdose, and the person overdosing, from being charged for having a small amount of drugs. It's there so people call for help.</p>
           </div>
           <div class="gl-card" id="harm-reduction">
             <h2>Harm Reduction</h2>
             <p>Meeting people where they are. Providing safety information and supplies, even if someone isn't ready to stop using, because their life still matters.</p>
           </div>
+          <div class="gl-card" id="inpatient-residential">
+            <h2>Inpatient / Residential</h2>
+            <p>You live at the treatment facility, usually 28–90 days. More intensive and more structured. Good for people who need to step away from their environment.</p>
+          </div>
+          <div class="gl-card" id="level-of-care">
+            <h2>Level of Care</h2>
+            <p>How intensive treatment is, from a weekly outpatient visit up to living at a residential program. A good program matches the level to what you need right now, and it can change over time.</p>
+          </div>
+          <div class="gl-card" id="mat">
+            <h2>MAT</h2>
+            <p>Medication-Assisted Treatment. FDA-approved medications (like Suboxone or Vivitrol) alongside counseling. Highly effective, and not "trading one addiction for another."</p>
+          </div>
+          <div class="gl-card" id="medicaid">
+            <h2>Medicaid</h2>
+            <p>Free or low-cost public health insurance for people with lower incomes. In Illinois, Medicaid covers addiction treatment, including medication like buprenorphine and methadone.</p>
+          </div>
+          <div class="gl-card" id="methadone">
+            <h2>Methadone</h2>
+            <p>A long-acting medication for opioid use disorder that prevents withdrawal and reduces cravings. It's given at certified clinics, usually daily at first, with take-home doses as you get steady.</p>
+          </div>
+          <div class="gl-card" id="naloxone-narcan">
+            <h2>Naloxone (Narcan)</h2>
+            <p>A medication that reverses an opioid overdose in minutes. Easy nasal spray. Everyone who knows someone using opioids should have it. Free in most states.</p>
+          </div>
+          <div class="gl-card" id="naltrexone-vivitrol">
+            <h2>Naltrexone (Vivitrol)</h2>
+            <p>A medication that blocks the effects of opioids and reduces alcohol cravings. It comes as a daily pill or a monthly shot (Vivitrol). You need to be off opioids for about 7 to 10 days before starting.</p>
+          </div>
+          <div class="gl-card" id="opioid-use-disorder-oud">
+            <h2>Opioid Use Disorder (OUD)</h2>
+            <p>The medical name for addiction to opioids like heroin, fentanyl, or pain pills. It's treatable, and medication is one of the most effective treatments.</p>
+          </div>
+          <div class="gl-card" id="outpatient-iop">
+            <h2>Outpatient (IOP)</h2>
+            <p>You go to treatment several hours a day but live at home. IOP = Intensive Outpatient Program. Works well if you have a stable home environment.</p>
+          </div>
+          <div class="gl-card" id="overdose">
+            <h2>Overdose</h2>
+            <p>Taking more of a substance than the body can handle. With opioids, breathing slows or stops. Call 911 and give naloxone if you have it.</p>
+          </div>
+          <div class="gl-card" id="partial-hospitalization-php">
+            <h2>Partial Hospitalization (PHP)</h2>
+            <p>Treatment for most of the day, usually 5 days a week, while you sleep at home. It's a step between residential treatment and IOP.</p>
+          </div>
+          <div class="gl-card" id="peer-recovery-specialist-recovery-coach">
+            <h2>Peer Recovery Specialist (Recovery Coach)</h2>
+            <p>Someone with their own lived experience of recovery who is trained to support others. They help with next steps, appointments, and staying connected.</p>
+          </div>
+          <div class="gl-card" id="recovery">
+            <h2>Recovery</h2>
+            <p>The ongoing process of getting healthier and building a life you want. It looks different for everyone, and it doesn't have to be perfect to count.</p>
+          </div>
           <div class="gl-card" id="relapse">
             <h2>Relapse</h2>
             <p>Using again after a period of not using. It's common. It's not a moral failure or a sign that recovery is impossible. Most people need multiple attempts.</p>
           </div>
-          <div class="gl-card" id="co-occurring-disorder">
-            <h2>Co-occurring Disorder</h2>
-            <p>When addiction and a mental health condition (like depression, anxiety, or PTSD) exist at the same time. Very common. Both need to be treated together.</p>
+          <div class="gl-card" id="smart-recovery">
+            <h2>SMART Recovery</h2>
+            <p>Free support meetings, in person and online, that use practical, science-based tools to manage cravings and change habits. A common alternative or add-on to 12-step groups.</p>
           </div>
           <div class="gl-card" id="sober-living">
             <h2>Sober Living</h2>
             <p>A shared housing option for people in early recovery. Structured and substance-free. A bridge between treatment and fully independent living.</p>
+          </div>
+          <div class="gl-card" id="spravato-esketamine">
+            <h2>Spravato (Esketamine)</h2>
+            <p>A nasal spray medication for depression that hasn't improved with other treatments. It's given at certified clinics, where staff monitor you for about two hours after each dose.</p>
+          </div>
+          <div class="gl-card" id="substance-use-disorder-sud">
+            <h2>Substance Use Disorder (SUD)</h2>
+            <p>The medical term for addiction. It ranges from mild to severe and is a health condition, not a character flaw.</p>
+          </div>
+          <div class="gl-card" id="telehealth">
+            <h2>Telehealth</h2>
+            <p>Getting care by video or phone instead of in person. Many programs offer therapy, check-ins, and even medication like buprenorphine this way.</p>
+          </div>
+          <div class="gl-card" id="tolerance">
+            <h2>Tolerance</h2>
+            <p>When your body needs more of a substance to feel the same effect. After a break, tolerance drops fast, so using the old amount can cause an overdose.</p>
+          </div>
+          <div class="gl-card" id="withdrawal">
+            <h2>Withdrawal</h2>
+            <p>The physical and emotional symptoms that happen when you stop or cut back. Withdrawal from alcohol or benzos can be dangerous, so it's safest with medical help.</p>
           </div>
         </div>
     </div>
@@ -763,6 +860,8 @@
             <li><a href="index.html#start">Start Here</a></li>
             <li><a href="glossary.html">Glossary</a></li>
             <li><a href="index.html#expect">Common Questions</a></li>
+            <li><a href="clinics.html">Find a Clinic</a></li>
+            <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="privacy.html">Privacy</a></li>
             <li><a href="mailto:sartecn@gmail.com?subject=Resource%20Suggestion">Suggest a Resource</a></li>
@@ -817,6 +916,17 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update);
   update();
+})();
+</script>
+<script>
+(function () {
+  var q = document.getElementById('gl-search'); if (!q) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.gl-card')), empty = document.getElementById('gl-empty');
+  q.addEventListener('input', function () {
+    var v = q.value.trim().toLowerCase(), n = 0;
+    cards.forEach(function (c) { var hit = !v || c.textContent.toLowerCase().indexOf(v) !== -1; c.hidden = !hit; if (hit) n++; });
+    empty.hidden = n !== 0;
+  });
 })();
 </script>
 </body>
