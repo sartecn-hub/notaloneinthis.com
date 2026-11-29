@@ -19,10 +19,10 @@
       --emerald: #0E9E6E;
       --emerald-dark: #0A7D57;
       --emerald-light: #ECFDF5;
-      --rose: #C4956A;
-      --rose-dark: #A87B54;
-      --rose-light: #FDF5EF;
-      --rose-bg: #F5EDE5;
+      --rose: #3E6E8E;
+      --rose-dark: #2E5570;
+      --rose-light: #EAF2F7;
+      --rose-bg: #E6F1EC;
       --blue: #3B82C4;
       --blue-dark: #2563A8;
       --blue-light: #EFF6FF;
@@ -30,10 +30,10 @@
       --text: #1A1A1A;
       --text-muted: #5C5C5C;
       --text-light: #777;
-      --border: #EDE8E3;
-      --bg: #FAF7F5;
+      --border: #DCE5E0;
+      --bg: #F3F7F4;
       --white: #ffffff;
-      --footer-bg: #FAF7F5;
+      --footer-bg: #F3F7F4;
     }
 
     html { scroll-behavior: smooth; }
@@ -259,7 +259,7 @@
 
     /* Hero panel */
     .hero-panel {
-      background: #F5EDE5;
+      background: #E6F1EC;
       border-radius: 16px 16px 0 0;
       padding: 30px 26px 26px;
       border: 1px solid var(--border);
@@ -279,7 +279,7 @@
       align-items: center;
       gap: 8px 12px;
       padding: 14px 0;
-      border-bottom: 1px solid rgba(196,149,106,0.3);
+      border-bottom: 1px solid rgba(62,110,142,0.25);
     }
     .crisis-line:last-of-type { border-bottom: none; }
     .cl-name { font-size: 17px; font-weight: 500; color: #1A1A1A; }
@@ -536,7 +536,7 @@
     .res-item:hover { border-color: var(--rose); }
     .badge {
       background: var(--rose-light);
-      color: #A8764A;
+      color: #2E5570;
       font-size: 13px;
       font-weight: 500;
       letter-spacing: 0.8px;
@@ -545,7 +545,7 @@
       border-radius: 4px;
       white-space: nowrap;
       margin-top: 2px;
-      border: 1px solid #F0DDD0;
+      border: 1px solid #D5E4EE;
       flex-shrink: 0;
     }
     .res-item h4 { font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
@@ -724,8 +724,8 @@
     .hero-text h1 { color: #fff; }
     .hero-text h1 em { color: #5DE8B8; }
     .hero-text .lead { color: rgba(255,255,255,0.75); }
-    .hero-text .eyebrow { color: #C4956A; }
-    .hero-text .eyebrow::before { background: #C4956A; }
+    .hero-text .eyebrow { color: #3E6E8E; }
+    .hero-text .eyebrow::before { background: #3E6E8E; }
     .btn-primary { background: var(--emerald); }
     .btn-outline { color: #fff; border-color: rgba(255,255,255,0.4); }
     .btn-outline:hover { background: rgba(255,255,255,0.1); }
@@ -915,6 +915,14 @@
     .lead-sig { font-style: normal; font-size: inherit; font-weight: 600; }
     .res-item h4, .res-card h4 { font-size: 19px; font-weight: 600; }
     .go-t { font-size: 20px; font-weight: 600; }
+
+    body {
+      background-color: #F3F7F4;
+      background-image: radial-gradient(rgba(10,125,87,0.09) 1px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+    #facts { background: #E3EFE8; border-top: 1px solid #CFE2D7; border-bottom: 1px solid #CFE2D7; }
+    #facts .fact { background: #fff; border-top: 3px solid var(--emerald); border-radius: 10px; padding: 18px 20px; }
 </style>
 </head>
 <body>
@@ -1310,7 +1318,7 @@
       <div class="footer-top">
         <div>
           <a href="/" class="footer-logo">not alone in <span>this</span></a>
-          <p class="footer-tagline">A free, judgment-free resource for people navigating addiction and recovery, and the people who love them. No ads. No jargon. No pressure.</p>
+          <p class="footer-tagline">A free, judgment-free resource for people navigating addiction and recovery, and the people who love them. No jargon. No pressure.</p>
           <p class="footer-disclaimer">An informational resource, not a medical provider. In an emergency, call 911.</p>
         </div>
         <div>
