@@ -259,7 +259,7 @@
 
     /* Hero panel */
     .hero-panel {
-      background: linear-gradient(145deg, #F5EDE5 0%, #EDE4F8 100%);
+      background: #F5EDE5;
       border-radius: 16px 16px 0 0;
       padding: 30px 26px 26px;
       border: 1px solid var(--border);
@@ -449,7 +449,7 @@
 
     /* ── GRADIENT BAND ── */
     .gradient-band {
-      background: linear-gradient(135deg, #0A7D57 0%, #0E9E6E 40%, #3B82C4 100%);
+      background: #0A7D57;
       padding: 60px 2rem;
     }
     .gradient-inner {
@@ -782,7 +782,7 @@
     .photo-feature-card .pf-overlay {
       position: absolute;
       top: 0; right: 0; bottom: 0; left: 0;
-      background: linear-gradient(135deg, rgba(14,158,110,0.7) 0%, rgba(59,130,196,0.4) 100%);
+      background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 70%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -915,7 +915,6 @@
     <div class="hero-wrap">
       <div class="hero">
         <div class="hero-text">
-          <div class="eyebrow" aria-hidden="true">Free · Judgment-Free · No Jargon</div>
           <h1>You don't have to figure this out <em>alone.</em></h1>
           <p class="lead">Free, plain-language help with drugs and alcohol in Chicago. <span class="lead-sig">– Cara</span></p>
           <div class="hero-btns">
@@ -942,81 +941,12 @@
       </div>
     </div>
 
-    <!-- TRUST BAR -->
-    <div class="trust-bar" aria-hidden="true">
-      <div class="trust-inner">
-        <div class="trust-item"><div class="trust-dot"></div>100% free no ads, no affiliate links</div>
-        <div class="trust-item"><div class="trust-dot"></div>Plain language no jargon</div>
-        <div class="trust-item"><div class="trust-dot"></div>No account required</div>
-        <div class="trust-item"><div class="trust-dot"></div>Cook County AA resources included</div>
-      </div>
-    </div>
 
 
-
-    <!-- PHOTO STRIP -->
-    <div class="photo-strip" aria-hidden="true">
-      <div class="photo-strip-item">
-        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600&q=70&auto=format&fit=crop" alt="Path through forest" loading="lazy" />
-        <div class="strip-overlay"><span class="strip-label">Every path is different</span></div>
-      </div>
-      <div class="photo-strip-item">
-        <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=600&q=70&auto=format&fit=crop" alt="Calm water at sunrise" loading="lazy" />
-        <div class="strip-overlay"><span class="strip-label">Recovery is possible</span></div>
-      </div>
-      <div class="photo-strip-item">
-        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&q=70&auto=format&fit=crop" alt="Open road ahead" loading="lazy" />
-        <div class="strip-overlay"><span class="strip-label">You don't have to go alone</span></div>
-      </div>
-    </div>
-
-    <!-- GRADIENT QUOTE BAND -->
-    <div class="gradient-band" role="complementary" aria-label="About addiction">
-      <div class="gradient-inner">
-        <div>
-          <blockquote>"Addiction is not a lack of willpower or a moral failure. It is a brain condition that changes how people think, feel, and make decisions."</blockquote>
-          <cite>  Not Alone In This</cite>
-        </div>
-        <div class="stats" aria-label="Key facts">
-          <div class="stat">
-            <div class="stat-num">21M</div>
-            <div class="stat-desc">Americans have at least one addiction, yet only 10% ever receive treatment.</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">74%</div>
-            <div class="stat-desc">of people with addiction also experience a co-occurring mental health condition.</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">100%</div>
-            <div class="stat-desc">free. This site costs nothing, collects nothing, and judges nothing.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- PHOTO FEATURE ROW -->
-    <div class="photo-feature" aria-hidden="true">
-      <a class="photo-feature-card" href="chicago-resources.html">
-        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=700&q=70&auto=format&fit=crop" alt="Chicago skyline" loading="lazy" />
-        <div class="pf-overlay">
-          <h4>Chicago Resources</h4>
-          <p>Free local treatment, AA meetings, and harm reduction in Cook County</p>
-        </div>
-      </a>
-      <a class="photo-feature-card" href="#glossary">
-        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=700&q=70&auto=format&fit=crop" alt="Open book" loading="lazy" />
-        <div class="pf-overlay">
-          <h4>Plain Language Glossary</h4>
-          <p>MAT, IOP, co-occurring disorder — explained without the jargon</p>
-        </div>
-      </a>
-    </div>
 
     <!-- START HERE -->
     <section id="start" aria-labelledby="start-heading">
       <div class="section">
-        <div class="section-label" aria-hidden="true">Start here</div>
         <h2 id="start-heading">What's going on?</h2>
         <p class="sub">Tap the one that fits. Nothing you tap is saved.</p>
         <div class="going-on">
@@ -1091,14 +1021,65 @@
       </div>
     </section>
 
+    <!-- PHOTO STRIP -->
+    <div class="photo-strip" aria-hidden="true">
+      <div class="photo-strip-item">
+        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600&q=70&auto=format&fit=crop" alt="Path through forest" loading="lazy" />
+      </div>
+      <div class="photo-strip-item">
+        <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=600&q=70&auto=format&fit=crop" alt="Calm water at sunrise" loading="lazy" />
+      </div>
+      <div class="photo-strip-item">
+        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&q=70&auto=format&fit=crop" alt="Open road ahead" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- GRADIENT QUOTE BAND -->
+    <div class="gradient-band" role="complementary" aria-label="About addiction">
+      <div class="gradient-inner">
+        <div>
+          <blockquote>"Addiction is not a lack of willpower or a moral failure. It is a brain condition that changes how people think, feel, and make decisions."</blockquote>
+          <cite>  Not Alone In This</cite>
+        </div>
+        <div class="stats" aria-label="Key facts">
+          <div class="stat">
+            <div class="stat-num">21M</div>
+            <div class="stat-desc">Americans have at least one addiction, yet only 10% ever receive treatment.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">74%</div>
+            <div class="stat-desc">of people with addiction also experience a co-occurring mental health condition.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- PHOTO FEATURE ROW -->
+    <div class="photo-feature" aria-hidden="true">
+      <a class="photo-feature-card" href="chicago-resources.html">
+        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=700&q=70&auto=format&fit=crop" alt="Chicago skyline" loading="lazy" />
+        <div class="pf-overlay">
+          <h4>Chicago Resources</h4>
+          <p>Free local treatment, AA meetings, and harm reduction in Cook County</p>
+        </div>
+      </a>
+      <a class="photo-feature-card" href="#glossary">
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=700&q=70&auto=format&fit=crop" alt="Open book" loading="lazy" />
+        <div class="pf-overlay">
+          <h4>Plain Language Glossary</h4>
+          <p>MAT, IOP, co-occurring disorder — explained without the jargon</p>
+        </div>
+      </a>
+    </div>
+
     <!-- RESOURCES -->
     <section id="resources" aria-labelledby="resources-heading">
       <div class="section">
         <div class="two-col">
           <div>
-            <div class="section-label" aria-hidden="true">Resource Directory</div>
-            <h2 id="resources-heading">Real resources, with real explanations</h2>
-            <p class="sub">We explain what each one actually is not just drop a link. No affiliate links. No ads. Ever.</p>
+            <h2 id="resources-heading">Resources I trust, explained</h2>
+            <p class="sub">We explain what each one actually is instead of just dropping a link. No affiliate links. No ads. Ever.</p>
             <a class="btn-primary" href="https://findtreatment.gov" target="_blank" rel="noopener">Find treatment near me →</a>
           </div>
           <div class="res-list">
@@ -1128,7 +1109,7 @@
             </a>
             <a class="res-item" href="https://www.shatterproof.org" target="_blank" rel="noopener">
               <span class="badge">For Families</span>
-              <div><h4>Shatterproof</h4><p>Practical guides for families what to say, what not to say, how to find treatment for your loved one.</p></div>
+              <div><h4>Shatterproof</h4><p>Practical guides for families: what to say, what not to say, how to find treatment for your loved one.</p></div>
             </a>
             <a class="res-item" href="https://www.nami.org/Support-Education/Support-Groups" target="_blank" rel="noopener">
               <span class="badge">Mental Health</span>
@@ -1148,17 +1129,16 @@
     <!-- GLOSSARY -->
     <section id="glossary" class="section-alt" aria-labelledby="glossary-heading">
       <div class="section">
-        <div class="section-label" aria-hidden="true">Plain Language Glossary</div>
         <h2 id="glossary-heading">Words you'll hear explained simply</h2>
         <p class="sub">The addiction world has a lot of jargon. Here's what it actually means, without the medical speak.</p>
         <div class="gloss-grid">
           <div class="gloss-card">
             <h3>Detox</h3>
-            <p>The process of clearing substances from your body, usually with medical supervision. It's the first step not a full treatment on its own.</p>
+            <p>The process of clearing substances from your body, usually with medical supervision. It's the first step, not a full treatment on its own.</p>
           </div>
           <div class="gloss-card">
             <h3>Inpatient / Residential</h3>
-            <p>You live at the treatment facility, usually 28–90 days. More intensive, more structured good for people who need to step away from their environment.</p>
+            <p>You live at the treatment facility, usually 28–90 days. More intensive and more structured. Good for people who need to step away from their environment.</p>
           </div>
           <div class="gloss-card">
             <h3>Outpatient (IOP)</h3>
@@ -1166,7 +1146,7 @@
           </div>
           <div class="gloss-card">
             <h3>MAT</h3>
-            <p>Medication-Assisted Treatment. FDA-approved medications (like Suboxone or Vivitrol) alongside counseling. Highly effective not "trading one addiction for another."</p>
+            <p>Medication-Assisted Treatment. FDA-approved medications (like Suboxone or Vivitrol) alongside counseling. Highly effective, and not "trading one addiction for another."</p>
           </div>
           <div class="gloss-card">
             <h3>Naloxone (Narcan)</h3>
@@ -1174,11 +1154,11 @@
           </div>
           <div class="gloss-card">
             <h3>Harm Reduction</h3>
-            <p>Meeting people where they are. Providing safety information and supplies even if someone isn't ready to stop using because their life still matters.</p>
+            <p>Meeting people where they are. Providing safety information and supplies, even if someone isn't ready to stop using, because their life still matters.</p>
           </div>
           <div class="gloss-card">
             <h3>Relapse</h3>
-            <p>Using again after a period of not using. It's common not a moral failure or a sign that recovery is impossible. Most people need multiple attempts.</p>
+            <p>Using again after a period of not using. It's common. It's not a moral failure or a sign that recovery is impossible. Most people need multiple attempts.</p>
           </div>
           <div class="gloss-card">
             <h3>Co-occurring Disorder</h3>
@@ -1186,7 +1166,7 @@
           </div>
           <div class="gloss-card">
             <h3>Sober Living</h3>
-            <p>A shared housing option for people in early recovery. Structured, substance-free a bridge between treatment and fully independent living.</p>
+            <p>A shared housing option for people in early recovery. Structured and substance-free. A bridge between treatment and fully independent living.</p>
           </div>
         </div>
       </div>
@@ -1195,29 +1175,24 @@
     <!-- WHAT TO EXPECT -->
     <section id="expect" aria-labelledby="expect-heading">
       <div class="section">
-        <div class="section-label" aria-hidden="true">Demystifying the process</div>
         <h2 id="expect-heading">What actually happens when you reach out</h2>
-        <p class="sub">The unknown is what stops most people. Here's what to expect no surprises.</p>
+        <p class="sub">The unknown is what stops most people. Here's what to expect.</p>
         <div class="expect-grid">
           <div class="expect-card">
-            <div class="step-num">01</div>
             <h3>What happens when you call SAMHSA?</h3>
-            <p>A real person answers not a robot. They'll ask about your location, situation, and insurance. No pressure, no record created. The call is completely confidential.</p>
+            <p>A real person answers, not a robot. They'll ask about your location, situation, and insurance. No pressure, no record created. The call is completely confidential.</p>
           </div>
           <div class="expect-card">
-            <div class="step-num">02</div>
             <h3>What does a Suboxone intake look like?</h3>
             <p>A short appointment covering your medical history and current use. Most providers can prescribe same day. Telehealth options mean you can start from home in many states.</p>
           </div>
           <div class="expect-card">
-            <div class="step-num">03</div>
             <h3>What does detox actually feel like?</h3>
             <p>Depends on the substance. Medical detox monitors you around the clock. Withdrawal is uncomfortable but manageable with support. Detox usually takes a few days to a week, and most people then move on to inpatient or outpatient treatment.</p>
           </div>
           <div class="expect-card">
-            <div class="step-num">04</div>
             <h3>What does "aftercare" actually mean?</h3>
-            <p>Outpatient therapy, sober living, peer support, MAT check-ins. The first 90 days after discharge are the hardest good programs build a real plan for this phase.</p>
+            <p>Outpatient therapy, sober living, peer support, MAT check-ins. The first 90 days after discharge are the hardest, and good programs build a real plan for this phase.</p>
           </div>
         </div>
       </div>
@@ -1231,7 +1206,6 @@
           <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=700&q=70&auto=format&fit=crop" alt="Mountain landscape" loading="lazy" />
         </div>
         <div class="about-photo-text">
-          <div class="section-label">About this site</div>
           <h2>Built by someone who works in this field every day</h2>
           <p>Not Alone In This was created by a behavioral health professional with direct clinical experience across residential SUD treatment, PHP, and IOP settings in the Chicago area. Everything here is written in plain language because good information, accessible and judgment-free, saves lives.</p>
           <a class="btn-primary" href="about.html">Read about this site</a>
@@ -1254,8 +1228,8 @@
       <div class="footer-top">
         <div>
           <a href="/" class="footer-logo">not alone in <span>this</span></a>
-          <p class="footer-tagline">A free, judgment-free resource for people navigating addiction and recovery and the people who love them. No ads. No jargon. No pressure.</p>
-          <p class="footer-disclaimer">An informational resource not a medical provider. In an emergency, call 911.</p>
+          <p class="footer-tagline">A free, judgment-free resource for people navigating addiction and recovery, and the people who love them. No ads. No jargon. No pressure.</p>
+          <p class="footer-disclaimer">An informational resource, not a medical provider. In an emergency, call 911.</p>
         </div>
         <div>
           <h4>Resources</h4>
