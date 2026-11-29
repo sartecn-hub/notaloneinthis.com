@@ -603,7 +603,20 @@
     @media (prefers-reduced-motion: reduce) {
       #start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after, .hero-wrap::before { transform: none !important; }
     }
-</style>
+
+    /* Photos stay put: fixed-size photo box pinned to the top of each section,
+       so opening a tap-to-expand item never stretches or shifts it */
+    #start::after, #facts::after, #resources::after, #expect::after, #suggest::after {
+      inset: auto !important; top: -40px !important; left: 0 !important; right: 0 !important;
+      height: 620px !important; bottom: auto !important;
+    }
+    .page-hero::after { inset: auto !important; top: -40px !important; left: 0 !important; right: 0 !important; height: calc(100% + 80px) !important; max-height: 640px; }
+    .going-on {
+      background: rgba(10, 24, 18, 0.72); border: 1px solid rgba(255,255,255,0.14) !important;
+      border-radius: 12px; padding: 4px 20px; backdrop-filter: blur(2px);
+    }
+    .go-item:last-child { border-bottom: 0 !important; }
+  </style>
 </head>
 <body>
 
@@ -828,7 +841,7 @@
     els.forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.bottom < -200 || r.top > vh + 200) return;
-      var center = r.top + r.height / 2 - vh / 2;
+      var center = r.top + 300 - vh / 2; /* based on the top edge only, so expanding content never moves the photo */
       el.style.setProperty('--py', (center * -0.12).toFixed(1) + 'px');
     });
     ticking = false;

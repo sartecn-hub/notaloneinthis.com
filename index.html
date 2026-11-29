@@ -1075,7 +1075,29 @@
     .breathe-close { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); right: 16px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35); background: rgba(0,0,0,0.3); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
     .breathe-close:focus-visible, .breathe-open:focus-visible, .breathe-done:focus-visible { outline: 3px solid #7EE3BE; outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { .breathe-circle, .breathe-circle.in, .breathe-circle.out { transition: none; transform: scale(0.8); } }
-</style>
+
+    /* Photos stay put: fixed-size photo box pinned to the top of each section,
+       so opening a tap-to-expand item never stretches or shifts it */
+    #start::after, #facts::after, #resources::after, #expect::after, #suggest::after {
+      inset: auto !important; top: -40px !important; left: 0 !important; right: 0 !important;
+      height: 620px !important; bottom: auto !important;
+    }
+    .page-hero::after { inset: auto !important; top: -40px !important; left: 0 !important; right: 0 !important; height: calc(100% + 80px) !important; max-height: 640px; }
+    .going-on {
+      background: rgba(10, 24, 18, 0.72); border: 1px solid rgba(255,255,255,0.14) !important;
+      border-radius: 12px; padding: 4px 20px; backdrop-filter: blur(2px);
+    }
+    .go-item:last-child { border-bottom: 0 !important; }
+
+    /* Compact fact cards */
+    #facts .facts-grid { gap: 14px 16px !important; }
+    #facts .fact { padding: 12px 16px !important; }
+    #facts .fact .fact-big { font-size: 30px !important; margin-bottom: 4px !important; }
+    #facts .fact p { font-size: 16px !important; line-height: 1.5 !important; margin-bottom: 6px !important; }
+    #facts .fact a { font-size: 13px !important; line-height: 1.35 !important; display: inline-block; }
+    #facts .fact p { font-size: 15px !important; }
+    #facts .fact p a { display: inline; }
+  </style>
 </head>
 <body>
 
@@ -1560,7 +1582,7 @@
     els.forEach(function (el) {
       var r = el.getBoundingClientRect();
       if (r.bottom < -200 || r.top > vh + 200) return;
-      var center = r.top + r.height / 2 - vh / 2;
+      var center = r.top + 300 - vh / 2; /* based on the top edge only, so expanding content never moves the photo */
       el.style.setProperty('--py', (center * -0.12).toFixed(1) + 'px');
     });
     ticking = false;
