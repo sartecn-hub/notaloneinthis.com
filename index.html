@@ -1152,6 +1152,27 @@
       .breathe-water .wave { animation: none; }
       .breathe-ripple { display: none; }
     }
+  
+    /* Breathe teaser: same width as the Chicago / Glossary cards */
+    #breathe-break { max-width: 1040px !important; padding: 4px 32px 20px !important; }
+    #breathe-break .sub { max-width: 560px !important; }
+    /* Cuter breathe button: soft pill with a little breathing dot */
+    #breathe-break .breathe-open {
+      display: inline-flex; align-items: center; gap: 10px;
+      border-radius: 999px !important; padding: 12px 22px 12px 16px !important;
+      background: #CFF5E6 !important; color: #0B5A40 !important; border: 0 !important;
+      font-weight: 600; box-shadow: 0 4px 14px rgba(126,227,190,0.25) !important;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    #breathe-break .breathe-open:hover { background: #E3FAF1 !important; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(126,227,190,0.35) !important; }
+    .bdot { width: 14px; height: 14px; border-radius: 50%; background: #2BB585; box-shadow: 0 0 0 0 rgba(43,181,133,0.5); animation: bdot 5s ease-in-out infinite; flex-shrink: 0; }
+    @keyframes bdot { 0%,100% { transform: scale(0.7); box-shadow: 0 0 0 0 rgba(43,181,133,0.45); } 45% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(43,181,133,0); } }
+    @media (prefers-reduced-motion: reduce) { .bdot { animation: none; } }
+    /* Breathing screen background: calm water at sunrise */
+    .breathe-overlay {
+      background: linear-gradient(rgba(8,22,18,0.55), rgba(8,22,18,0.78)),
+        url('https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=2400&q=80&auto=format&fit=crop') center/cover no-repeat, #0D1A15 !important;
+    }
   </style>
 </head>
 <body>
@@ -1325,7 +1346,7 @@
           <h2 id="breathe-heading">Need a minute?</h2>
           <p class="sub">Take 30 seconds and breathe with me. Tap start, follow the circle, and let your shoulders drop.</p>
         </div>
-        <button type="button" class="btn-primary breathe-open" id="breathe-open">Breathe with me</button>
+        <button type="button" class="btn-primary breathe-open" id="breathe-open"><span class="bdot" aria-hidden="true"></span>Breathe with me</button>
       </div>
     </section>
 
