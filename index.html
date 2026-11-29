@@ -970,6 +970,16 @@
     .section-alt { background: rgba(255,255,255,0.45) !important; border-color: rgba(10,125,87,0.12) !important; }
     .hero-wrap { background: linear-gradient(180deg, #111 0%, #111 60%, #12291F 100%) !important; }
     .about-photo-row { background: rgba(255,255,255,0.5) !important; border-color: rgba(10,125,87,0.12) !important; }
+    .hero-note { font-size: 17px !important; line-height: 1.5 !important; font-weight: 400 !important; color: rgba(255,255,255,0.88) !important; }
+    /* Resources: compact, one column header, list in two columns below */
+    #resources .two-col { display: block; }
+    #resources .sub { margin-bottom: 14px; }
+    #resources .res-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+    #resources .res-item { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 18px; }
+    #resources .res-item h4 { font-size: 18px; margin-bottom: 2px; }
+    #resources .res-item p { font-size: 15px; line-height: 1.5; }
+    @media (max-width: 900px) { #resources .res-list { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { #resources .res-list { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -1032,7 +1042,7 @@
           </div>
         </div>
         <div class="hero-side">
-          <p class="hero-note">Free, plain-language help with drugs and alcohol in Chicago. <span class="lead-sig">– Cara</span></p>
+          <p class="hero-note">Free, plain-language support for drugs and alcohol concerns in Chicago. I'm glad you're here. <span class="lead-sig">– Cara</span></p>
         <div class="hero-panel" role="complementary" aria-label="Crisis resources">
           <div class="panel-label">In crisis right now?</div>
           <div class="crisis-line">
