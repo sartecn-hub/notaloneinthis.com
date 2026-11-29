@@ -7,7 +7,7 @@
   <meta name="description" content="Free addiction and recovery resources in Chicago and Cook County hotlines, treatment centers, AA meetings, harm reduction, and more. No cost, no jargon." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -15,18 +15,18 @@
       --emerald: #0E9E6E;
       --emerald-dark: #0A7D57;
       --emerald-light: #ECFDF5;
-      --rose: #C4956A;
-      --rose-dark: #A87B54;
-      --rose-light: #FDF5EF;
-      --rose-bg: #F5EDE5;
+      --rose: #3E6E8E;
+      --rose-dark: #2E5570;
+      --rose-light: #EAF2F7;
+      --rose-bg: #E6F1EC;
       --blue: #3B82C4;
       --blue-light: #EFF6FF;
       --blue-bg: #F5F9FF;
       --text: #1A1A1A;
-      --text-muted: #777;
-      --text-light: #999;
-      --border: #EDE8E3;
-      --bg: #FAF7F5;
+      --text-muted: #5C5C5C;
+      --text-light: #777;
+      --border: #DCE5E0;
+      --bg: #F3F7F4;
       --white: #ffffff;
     }
 
@@ -35,7 +35,7 @@
       font-family: 'DM Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 15px;
+      font-size: 17px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
@@ -50,7 +50,7 @@
       color: #fff;
       padding: 8px 16px;
       border-radius: 6px;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 500;
       z-index: 9999;
       transition: top 0.2s;
@@ -71,7 +71,7 @@
       z-index: 200;
     }
     .nav-logo {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 20px;
       font-weight: 600;
       color: var(--text);
@@ -84,7 +84,7 @@
     .nav-links a {
       text-decoration: none;
       color: #666;
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 400;
       transition: color 0.2s;
     }
@@ -93,10 +93,10 @@
       background: var(--rose);
       color: var(--white);
       border: none;
-      border-radius: 30px;
+      border-radius: 8px;
       padding: 9px 20px;
       font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 500;
       cursor: pointer;
       text-decoration: none;
@@ -129,7 +129,7 @@
       gap: 14px;
     }
     .mobile-menu.open { display: flex; }
-    .mobile-menu a { text-decoration: none; color: #555; font-size: 15px; }
+    .mobile-menu a { text-decoration: none; color: #555; font-size: 17px; }
     .mobile-menu a:hover { color: var(--emerald); }
     .mobile-menu .nav-cta { text-align: center; margin-top: 4px; }
 
@@ -138,10 +138,10 @@
       background: var(--emerald);
       color: var(--white);
       border: none;
-      border-radius: 30px;
+      border-radius: 8px;
       padding: 13px 28px;
       font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 500;
       cursor: pointer;
       text-decoration: none;
@@ -153,10 +153,10 @@
       background: transparent;
       color: var(--blue);
       border: 1.5px solid var(--blue);
-      border-radius: 30px;
+      border-radius: 8px;
       padding: 12px 26px;
       font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 400;
       cursor: pointer;
       text-decoration: none;
@@ -176,7 +176,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 500;
       letter-spacing: 1.8px;
       text-transform: uppercase;
@@ -191,7 +191,7 @@
       background: var(--rose);
     }
     .page-hero h1 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 48px;
       font-weight: 600;
       line-height: 1.1;
@@ -201,9 +201,9 @@
     }
     .page-hero h1 em { font-style: italic; color: var(--emerald); }
     .page-hero .lead {
-      font-size: 15px;
+      font-size: 17px;
       color: var(--text-muted);
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.75;
       max-width: 580px;
       margin-bottom: 24px;
@@ -225,9 +225,9 @@
     }
     .jump-link {
       text-decoration: none;
-      font-size: 12px;
+      font-size: 15px;
       font-weight: 500;
-      color: #888;
+      color: #555;
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -256,7 +256,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 10px;
+      font-size: 13px;
       font-weight: 500;
       letter-spacing: 1.8px;
       text-transform: uppercase;
@@ -271,7 +271,7 @@
       background: var(--rose);
     }
     .resource-section h2 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 28px;
       font-weight: 600;
       color: var(--text);
@@ -279,9 +279,9 @@
       letter-spacing: -0.3px;
     }
     .resource-section .section-desc {
-      font-size: 14px;
+      font-size: 16px;
       color: var(--text-muted);
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.65;
       margin-bottom: 20px;
       max-width: 580px;
@@ -303,17 +303,17 @@
     }
     .res-card:hover { border-color: var(--rose); transform: translateX(2px); }
     .res-card-body { flex: 1; }
-    .res-card h4 { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
-    .res-card p { font-size: 12px; color: #888; font-weight: 300; line-height: 1.55; }
+    .res-card h4 { font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+    .res-card p { font-size: 15px; color: #555; font-weight: 400; line-height: 1.55; }
     .res-card .res-phone {
-      font-size: 12px;
+      font-size: 15px;
       color: var(--emerald);
       font-weight: 500;
       margin-top: 4px;
       display: block;
     }
     .res-card .res-url {
-      font-size: 12px;
+      font-size: 15px;
       color: var(--blue);
       font-weight: 400;
       margin-top: 2px;
@@ -322,7 +322,7 @@
 
     /* ── BADGES ── */
     .badge {
-      font-size: 10px;
+      font-size: 13px;
       font-weight: 500;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -333,11 +333,11 @@
       margin-top: 2px;
       border: 1px solid;
     }
-    .badge-rose { background: var(--rose-light); color: #A8764A; border-color: #F0DDD0; }
+    .badge-rose { background: var(--rose-light); color: #2E5570; border-color: #D5E4EE; }
     .badge-emerald { background: var(--emerald-light); color: #0A7D57; border-color: #B6E8D7; }
     .badge-blue { background: var(--blue-light); color: #2563A8; border-color: #C7DCEF; }
     .badge-purple { background: #F5F0FF; color: #6D3FB5; border-color: #DDD0F8; }
-    .badge-warn { background: #FEF9EC; color: #9A6C00; border-color: #F5E0A0; }
+    .badge-warn { background: #FDEEEC; color: #8A2A22; border-color: #F2C9C2; }
 
     /* ── SECTION DIVIDER ── */
     .section-hr {
@@ -348,13 +348,13 @@
 
     /* ── NOTE BOX ── */
     .note-box {
-      background: #FEF9EC;
-      border: 1px solid #F5E0A0;
+      background: #FDEEEC;
+      border: 1px solid #F2C9C2;
       border-radius: 10px;
       padding: 14px 18px;
-      font-size: 13px;
-      color: #7A5800;
-      font-weight: 300;
+      font-size: 16px;
+      color: #8A2A22;
+      font-weight: 400;
       line-height: 1.6;
       margin-bottom: 16px;
       display: flex;
@@ -363,7 +363,7 @@
     }
     .note-box::before {
       content: '⚠';
-      font-size: 14px;
+      font-size: 16px;
       flex-shrink: 0;
       margin-top: 1px;
     }
@@ -382,16 +382,16 @@
       border-left: 3px solid var(--emerald);
     }
     .aa-card h5 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
       font-weight: 600;
       color: var(--text);
       margin-bottom: 4px;
     }
-    .aa-card .aa-address { font-size: 11px; color: var(--text-light); margin-bottom: 6px; font-weight: 300; }
-    .aa-card .aa-phone { font-size: 13px; color: var(--emerald); font-weight: 500; text-decoration: none; display: block; }
+    .aa-card .aa-address { font-size: 14px; color: var(--text-light); margin-bottom: 6px; font-weight: 400; }
+    .aa-card .aa-phone { font-size: 16px; color: var(--emerald); font-weight: 500; text-decoration: none; display: block; }
     .aa-card .aa-phone:hover { text-decoration: underline; }
-    .aa-card .aa-note { font-size: 11px; color: #888; font-weight: 300; margin-top: 4px; }
+    .aa-card .aa-note { font-size: 14px; color: #555; font-weight: 400; margin-top: 4px; }
 
     /* ── SIDEBAR ── */
     .sidebar { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 14px; }
@@ -402,7 +402,7 @@
       padding: 20px;
     }
     .sidebar-card h4 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 17px;
       font-weight: 600;
       color: var(--text);
@@ -410,9 +410,9 @@
     }
     .sidebar-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .sidebar-list li {
-      font-size: 12px;
+      font-size: 15px;
       color: var(--text-muted);
-      font-weight: 300;
+      font-weight: 400;
       line-height: 1.5;
       display: flex;
       flex-direction: column;
@@ -421,8 +421,8 @@
       border-bottom: 1px solid var(--border);
     }
     .sidebar-list li:last-child { border-bottom: none; padding-bottom: 0; }
-    .sidebar-list li strong { font-weight: 500; color: var(--text); font-size: 13px; }
-    .sidebar-list li a { color: var(--emerald); font-weight: 500; text-decoration: none; font-size: 12px; }
+    .sidebar-list li strong { font-weight: 500; color: var(--text); font-size: 16px; }
+    .sidebar-list li a { color: var(--emerald); font-weight: 500; text-decoration: none; font-size: 15px; }
     .sidebar-list li a:hover { text-decoration: underline; }
 
     .sidebar-card.emerald {
@@ -431,7 +431,7 @@
     }
     .sidebar-card.emerald h4 { color: var(--emerald-dark); }
     .sidebar-card .sidebar-link {
-      font-size: 12px;
+      font-size: 15px;
       color: var(--blue);
       font-weight: 500;
       text-decoration: none;
@@ -448,16 +448,16 @@
       text-align: center;
     }
     .cta-band h2 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 32px;
       font-weight: 600;
       color: var(--text);
       margin-bottom: 10px;
     }
     .cta-band p {
-      font-size: 15px;
+      font-size: 17px;
       color: var(--text-muted);
-      font-weight: 300;
+      font-weight: 400;
       margin-bottom: 24px;
     }
     .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
@@ -478,7 +478,7 @@
       border-bottom: 1px solid var(--border);
     }
     .footer-logo {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 20px;
       font-weight: 600;
       color: var(--text);
@@ -487,19 +487,19 @@
       display: block;
     }
     .footer-logo span { color: var(--emerald); }
-    .footer-tagline { font-size: 13px; color: var(--text-muted); font-weight: 300; line-height: 1.65; margin-bottom: 16px; }
-    .footer-disclaimer { font-size: 12px; color: #999; }
-    footer h4 { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.4px; color: var(--rose); margin-bottom: 14px; }
+    .footer-tagline { font-size: 16px; color: var(--text-muted); font-weight: 400; line-height: 1.65; margin-bottom: 16px; }
+    .footer-disclaimer { font-size: 15px; color: #666; }
+    footer h4 { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.4px; color: var(--rose); margin-bottom: 14px; }
     footer ul { list-style: none; }
     footer ul li { margin-bottom: 8px; }
-    footer ul a { text-decoration: none; font-size: 13px; color: var(--text-muted); transition: color 0.2s; }
+    footer ul a { text-decoration: none; font-size: 16px; color: var(--text-muted); transition: color 0.2s; }
     footer ul a:hover { color: var(--rose); }
-    .footer-bottom { display: flex; justify-content: space-between; font-size: 12px; color: #999; flex-wrap: wrap; gap: 8px; }
-    .footer-bottom em { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--text-muted); }
+    .footer-bottom { display: flex; justify-content: space-between; font-size: 15px; color: #666; flex-wrap: wrap; gap: 8px; }
+    .footer-bottom em { font-family: 'DM Sans', sans-serif; font-style: italic; color: var(--text-muted); }
 
     /* ── HERO VISUAL ── */
     .page-hero {
-      background: linear-gradient(160deg, #0A7D57 0%, #0E9E6E 45%, #3B82C4 100%);
+      background: #0A7D57;
       border-bottom: none;
       padding: 0;
       overflow: hidden;
@@ -545,8 +545,8 @@
       gap: 40px;
       flex-wrap: wrap;
     }
-    .hero-stat { display: flex; align-items: center; gap: 10px; font-size: 12px; color: rgba(255,255,255,0.7); }
-    .hero-stat strong { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: #fff; line-height: 1; }
+    .hero-stat { display: flex; align-items: center; gap: 10px; font-size: 15px; color: rgba(255,255,255,0.7); }
+    .hero-stat strong { font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 600; color: #fff; line-height: 1; }
 
     /* ── SECTION BANNERS ── */
     .section-banner {
@@ -568,15 +568,15 @@
       background: rgba(255,255,255,0.07);
     }
     .banner-em { background: linear-gradient(135deg, #0A7D57, #0E9E6E); }
-    .banner-rose { background: linear-gradient(135deg, #A87B54, #C4956A); }
+    .banner-rose { background: linear-gradient(135deg, #2E5570, #3E6E8E); }
     .banner-blue { background: linear-gradient(135deg, #2563A8, #3B82C4); }
     .banner-purple { background: linear-gradient(135deg, #5B2FA0, #7C52C8); }
     .banner-teal { background: linear-gradient(135deg, #0E7A8A, #13A3B8); }
     .banner-dark { background: linear-gradient(135deg, #1E1A17, #3A3228); }
     .banner-icon { font-size: 34px; flex-shrink: 0; z-index: 1; }
     .banner-text { z-index: 1; }
-    .banner-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 2px; }
-    .banner-text p { font-size: 12px; color: rgba(255,255,255,0.72); font-weight: 300; line-height: 1.5; }
+    .banner-text h3 { font-family: 'DM Sans', sans-serif; font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+    .banner-text p { font-size: 15px; color: rgba(255,255,255,0.72); font-weight: 400; line-height: 1.5; }
 
     /* ── QUOTE STRIP ── */
     .quote-strip {
@@ -589,23 +589,23 @@
       align-items: flex-start;
     }
     .quote-strip .qs-quote {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'DM Sans', sans-serif;
       font-size: 56px;
       color: var(--emerald);
       line-height: 0.8;
       flex-shrink: 0;
       margin-top: 6px;
     }
-    .quote-strip blockquote { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; color: #fff; line-height: 1.55; }
-    .quote-strip cite { display: block; font-size: 11px; color: rgba(255,255,255,0.45); font-style: normal; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.8px; }
+    .quote-strip blockquote { font-family: 'DM Sans', sans-serif; font-size: 17px; font-style: italic; color: #fff; line-height: 1.55; }
+    .quote-strip cite { display: block; font-size: 14px; color: rgba(255,255,255,0.45); font-style: normal; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.8px; }
 
     /* ── FACT STRIP ── */
     .fact-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 0 0 28px; }
     .fact-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 18px 14px; text-align: center; }
-    .fact-card .fact-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; color: var(--emerald); line-height: 1; margin-bottom: 5px; }
+    .fact-card .fact-num { font-family: 'DM Sans', sans-serif; font-size: 32px; font-weight: 600; color: var(--emerald); line-height: 1; margin-bottom: 5px; }
     .fact-card .fact-num.rose { color: var(--rose); }
     .fact-card .fact-num.blue { color: var(--blue); }
-    .fact-card p { font-size: 11px; color: #888; line-height: 1.55; font-weight: 300; }
+    .fact-card p { font-size: 14px; color: #555; line-height: 1.55; font-weight: 400; }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 860px) {
@@ -623,6 +623,156 @@
       .footer-top { grid-template-columns: 1fr; gap: 32px; }
       .fact-strip { grid-template-columns: 1fr; }
     }
+  
+    /* Buttons: solid, squared, clear */
+    .btn-primary, .btn-rose, .btn-outline, .nav-cta {
+      border-radius: 8px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.18);
+      transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+    }
+    .btn-primary:active, .btn-rose:active, .btn-outline:active, .nav-cta:active { transform: translateY(2px); box-shadow: none; }
+    .btn-primary, .btn-rose { font-size: 16px; padding: 14px 26px; }
+    .btn-outline { font-size: 16px; padding: 13px 24px; border-width: 2px; }
+
+    .res-card h4, .res-card-body h4 { font-family: 'DM Sans', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.2; }
+    .res-card p, .res-card-body p { font-size: 16px; color: #444; line-height: 1.6; }
+
+    /* One font, one set of sizes, every page */
+    body { font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; }
+    h1 { font-size: clamp(34px, 5vw, 46px) !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: -0.5px !important; }
+    h2 { font-size: clamp(26px, 3.5vw, 32px) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.3px !important; }
+    h3 { font-size: 20px !important; font-weight: 600 !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
+    h1 em, h2 em { font-style: normal !important; }
+    blockquote { font-style: normal !important; font-weight: 500; }
+    .lead-sig { font-style: normal; font-size: inherit; font-weight: 600; }
+    .res-item h4, .res-card h4 { font-size: 19px; font-weight: 600; }
+    .go-t { font-size: 20px; font-weight: 600; }
+
+    body {
+      background-color: #F3F7F4;
+      background-image: radial-gradient(rgba(10,125,87,0.09) 1px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+
+    /* ── OMBRE: dark top fades into soft mint, footer fades back to dark ── */
+    body {
+      background-color: #EEF5F1;
+      background-image:
+        radial-gradient(rgba(10,125,87,0.08) 1px, transparent 1.2px),
+        linear-gradient(180deg, #E4EFE9 0%, #F2F7F4 30%, #EEF5F1 65%, #DCEBE3 100%);
+      background-size: 22px 22px, 100% 100%;
+    }
+    .ombre-down { height: 140px; background: linear-gradient(180deg, #12291F 0%, #1E4637 30%, #A9CDBB 70%, rgba(228,239,233,0) 100%); }
+    .ombre-up { height: 140px; margin-top: 40px; background: linear-gradient(180deg, rgba(220,235,227,0) 0%, #A9CDBB 30%, #1E4637 70%, #12291F 100%); }
+    footer { background: linear-gradient(180deg, #12291F 0%, #111 60%) !important; border-top: none !important; }
+    footer, footer p, .footer-tagline, .footer-disclaimer, .footer-bottom { color: rgba(255,255,255,0.72) !important; }
+    footer h4 { color: #8FE3C3 !important; }
+    footer ul a, .footer-bottom em { color: rgba(255,255,255,0.85) !important; }
+    footer ul a:hover { color: #5DE8B8 !important; }
+    .footer-logo { color: #fff !important; }
+    .footer-logo span { color: #5DE8B8 !important; }
+    .footer-bottom { border-top-color: rgba(255,255,255,0.12) !important; }
+    .cta-band { background: transparent !important; border-top: none !important; }
+    .section-alt { background: rgba(255,255,255,0.45) !important; border-color: rgba(10,125,87,0.12) !important; }
+
+    .page-hero { background: linear-gradient(180deg, #111 0%, #111 55%, #12291F 100%) !important; border-bottom: none !important; }
+    .page-hero h1 { color: #fff !important; }
+    .page-hero h1 em { color: #5DE8B8 !important; }
+    .page-hero .lead { color: rgba(255,255,255,0.8) !important; }
+    .hero-stat-bar { background: #12291F !important; }
+    .jump-nav { background: transparent !important; border-bottom: none !important; }
+
+    /* ── DARK THEME: whole site matches the dark top ── */
+    body {
+      background-color: #111 !important;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1.2px),
+        linear-gradient(180deg, #111 0%, #10221A 25%, #13281F 50%, #10221A 75%, #111 100%) !important;
+      background-size: 22px 22px, 100% 100% !important;
+      color: #E6EEEA;
+    }
+    .ombre-down, .ombre-up { display: none !important; }
+    .hero-wrap, .page-hero { background: transparent !important; }
+    .hero-wrap::before { display: none; }
+    footer { background: rgba(0,0,0,0.35) !important; border-top: 1px solid rgba(255,255,255,0.08) !important; }
+
+    /* text that sits on the dark background */
+    main h1, main h2, main h3, .section h2, .cta-band h2, .prose h2, .prose h3 { color: #fff !important; }
+    .sub, .section .sub, .cta-band p, .prose p, .prose li, .about-photo-text p, .page-hero .lead { color: rgba(255,255,255,0.78) !important; }
+    .prose strong { color: #fff; }
+    main a:not([class]) { color: #7EE3BE; }
+
+    /* accordions on dark */
+    .going-on, .go-item { border-color: rgba(255,255,255,0.14) !important; }
+    .go-t { color: #fff !important; }
+    .go-d { color: rgba(255,255,255,0.65) !important; }
+    .go-item summary:hover .go-t { color: #7EE3BE !important; }
+    .go-item summary::after { color: #7EE3BE !important; }
+    .go-panel, .go-panel p, .go-panel li, #glossary .go-panel p, #expect .go-panel p { color: rgba(255,255,255,0.85) !important; }
+    .go-panel a { color: #7EE3BE !important; }
+    .go-check input:checked + span { color: rgba(255,255,255,0.45) !important; }
+    .go-small { color: rgba(255,255,255,0.6) !important; }
+    .go-urgent .go-t { color: #FF9C93 !important; }
+    .go-urgent[open] { background: rgba(255,120,110,0.10) !important; }
+
+    /* bands and blocks */
+    #facts { background: rgba(255,255,255,0.04) !important; border-color: rgba(255,255,255,0.08) !important; }
+    .section-alt, .about-photo-row, .cta-band { background: transparent !important; border-color: rgba(255,255,255,0.08) !important; }
+
+    /* cards keep a light surface with dark text */
+    .res-item, .res-card, .fact, .gloss-card, .expect-card, .value-card, .sidebar-card, .aa-card, .aa-office, .info-card { color: #1A1A1A; }
+    .res-item h4, .res-card h4, .value-card h5, .sidebar-card h4 { color: #1A1A1A !important; }
+    .value-card p, .sidebar-card p, .res-item p, .res-card p, .fact p, .gloss-card p, .expect-card p { color: #3A3A3A !important; }
+    .btn-outline { color: #fff !important; border-color: rgba(255,255,255,0.5) !important; background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,0.08) !important; }
+    [class*="card"] a:not([class]), .sidebar-card a:not([class]), .res-item a:not([class]), .hero-panel a:not([class]) { color: #0A7D57 !important; }
+
+    /* Faded photo behind the page header */
+    .page-hero { position: relative; isolation: isolate; }
+    .page-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=70&auto=format&fit=crop') center/cover no-repeat; opacity: 0.22; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+
+    /* Slow parallax on background photos */
+    #start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after {
+      inset: -12% 0 !important;
+      transform: translate3d(0, var(--py, 0px), 0);
+      will-change: transform;
+    }
+    #start, #facts, #resources, #expect, #suggest, .page-hero { overflow: hidden; }
+    .hero-wrap::before { transform: translate3d(0, var(--py, 0px), 0); inset: -12% 0 !important; will-change: transform; }
+    @media (prefers-reduced-motion: reduce) {
+      #start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after, .hero-wrap::before { transform: none !important; }
+    }
+
+    /* Photos stay put: fixed-size photo box pinned to the top of each section,
+       so opening a tap-to-expand item never stretches or shifts it */
+    #start::after, #facts::after, #resources::after, #expect::after, #suggest::after {
+      inset: auto !important; top: -40px !important; left: 0 !important; right: 0 !important;
+      height: 620px !important; bottom: auto !important;
+    }
+    .page-hero::after { inset: auto !important; top: -40px !important; left: 0 !important; right: 0 !important; height: calc(100% + 80px) !important; max-height: 640px; }
+    .going-on {
+      background: rgba(10, 24, 18, 0.72); border: 1px solid rgba(255,255,255,0.14) !important;
+      border-radius: 12px; padding: 4px 20px; backdrop-filter: blur(2px);
+    }
+    .go-item:last-child { border-bottom: 0 !important; }
+  
+    /* Headline serif (from the original site): main headers and Cara's note */
+    h1, h2, .hero-note {
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+      font-weight: 600 !important; letter-spacing: -0.3px !important;
+    }
+    h1 { line-height: 1.08 !important; }
+    h2 { font-size: clamp(32px, 4vw, 42px) !important; line-height: 1.15 !important; }
+    h1 em, h2 em { font-style: italic !important; color: #5DE8B8; }
+    .hero-note { font-size: 22px !important; line-height: 1.4 !important; font-weight: 500 !important; }
+    .hero-note .lead-sig { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic !important; font-size: 24px !important; font-weight: 600 !important; }
+  
+    /* Footer: about blurb */
+    .footer-about-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: #fff; margin: 14px 0 6px; line-height: 1.2; }
+    .footer-about .footer-tagline { margin-bottom: 10px; }
+    .footer-about-link { display: inline-block; color: #7EE3BE !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 14px; }
   </style>
 </head>
 <body>
@@ -635,7 +785,7 @@
     <ul class="nav-links" role="list">
       <li><a href="index.html#start">Start Here</a></li>
       <li><a href="index.html#resources">Resources</a></li>
-      <li><a href="index.html#glossary">Glossary</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
       <li><a href="chicago-resources.html" class="active">Chicago</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
@@ -649,7 +799,7 @@
   <div class="mobile-menu" id="mobile-menu">
     <a href="index.html#start" onclick="closeMobile()">Start Here</a>
     <a href="index.html#resources" onclick="closeMobile()">Resources</a>
-    <a href="index.html#glossary" onclick="closeMobile()">Glossary</a>
+    <a href="glossary.html" onclick="closeMobile()">Glossary</a>
     <a href="chicago-resources.html" onclick="closeMobile()">Chicago Resources</a>
     <a href="about.html" onclick="closeMobile()">About</a>
     <a class="nav-cta" href="index.html#resources" onclick="closeMobile()">Find Resources</a>
@@ -661,7 +811,6 @@
     <div class="page-hero">
       <div class="page-hero-inner">
         <div class="hero-text-col">
-          <div class="eyebrow">Chicago &amp; Cook County</div>
           <h1>Free resources,<br>right <em>here in Chicago</em></h1>
           <p class="lead">Every resource on this page is free or low-cost and available to Chicago and Cook County residents. No insurance required for most. Organized by what you need right now.</p>
           <a class="btn-primary" href="tel:8332346343">IL Helpline: 833-234-6343</a>
@@ -693,22 +842,24 @@
           <div class="hero-stat"><strong>1,000+</strong>&nbsp;free AA meetings per week</div>
           <div class="hero-stat"><strong>$0</strong>&nbsp;cost to call any hotline here</div>
           <div class="hero-stat"><strong>24/7</strong>&nbsp;crisis support available now</div>
-          <div class="hero-stat"><strong>8</strong>&nbsp;sections find what you need fast</div>
+          <div class="hero-stat"><strong>8</strong>&nbsp;sections to find what you need fast</div>
         </div>
       </div>
     </div>
 
+    <div class="ombre-down" aria-hidden="true"></div>
+
     <!-- JUMP NAV -->
     <nav class="jump-nav" aria-label="Jump to section">
       <div class="jump-nav-inner">
-        <a class="jump-link" href="#hotlines">📞 Hotlines</a>
-        <a class="jump-link" href="#treatment">🏥 Free Treatment</a>
-        <a class="jump-link" href="#aa">🤝 AA Meetings</a>
-        <a class="jump-link" href="#peer">💬 Peer Support</a>
-        <a class="jump-link" href="#harmreduction">🛡️ Harm Reduction</a>
-        <a class="jump-link" href="#mental-health">🧠 Mental Health</a>
-        <a class="jump-link" href="#housing">🏠 Housing &amp; Reentry</a>
-        <a class="jump-link" href="#spanish">🌎 En Español</a>
+        <a class="jump-link" href="#hotlines">Hotlines</a>
+        <a class="jump-link" href="#treatment">Free Treatment</a>
+        <a class="jump-link" href="#aa">AA Meetings</a>
+        <a class="jump-link" href="#peer">Peer Support</a>
+        <a class="jump-link" href="#harmreduction">Harm Reduction</a>
+        <a class="jump-link" href="#mental-health">Mental Health</a>
+        <a class="jump-link" href="#housing">Housing &amp; Reentry</a>
+        <a class="jump-link" href="#spanish">En Español</a>
       </div>
     </nav>
 
@@ -720,7 +871,6 @@
         <!-- HOTLINES -->
         <section class="resource-section" id="hotlines">
           <div class="section-banner banner-rose">
-            <div class="banner-icon">📞</div>
             <div class="banner-text"><h3>Call or text right now</h3><p>All lines are free, confidential, and answered by real people. No record created. No insurance needed.</p></div>
           </div>
           <div class="res-list">
@@ -738,7 +888,7 @@
               <span class="badge badge-rose">Crisis</span>
               <div class="res-card-body">
                 <h4>988 Suicide &amp; Crisis Lifeline</h4>
-                <p>Call or text 988 any time. Works for mental health crises, substance use crises, or both. Free and confidential. A real person answers no robot.</p>
+                <p>Call or text 988 any time. Works for mental health crises, substance use crises, or both. Free and confidential. A real person answers, not a robot.</p>
                 <span class="res-phone">Call or text 988</span>
               </div>
             </a>
@@ -765,7 +915,7 @@
               <span class="badge badge-blue">General</span>
               <div class="res-card-body">
                 <h4>2-1-1 Illinois</h4>
-                <p>Call or text 211 for free, 24/7 referrals to community resources across Illinois food, housing, mental health, substance use, and more. Works in Cook County.</p>
+                <p>Call or text 211 for free, 24/7 referrals to community resources across Illinois: food, housing, mental health, substance use, and more. Works in Cook County.</p>
                 <span class="res-phone">Call or text 211 &nbsp;·&nbsp; 211illinois.org</span>
               </div>
             </a>
@@ -778,13 +928,12 @@
         <!-- FREE TREATMENT -->
         <section class="resource-section" id="treatment">
           <div class="section-banner banner-em">
-            <div class="banner-icon">🏥</div>
             <div class="banner-text"><h3>Treatment regardless of ability to pay</h3><p>Free and sliding-scale programs in Chicago. Most accept Medicaid. None will turn you away because you can't pay.</p></div>
           </div>
           <div class="fact-strip">
-            <div class="fact-card"><div class="fact-num">Free</div><p>Above &amp; Beyond serves anyone unable to pay including people experiencing homelessness</p></div>
+            <div class="fact-card"><div class="fact-num">Free</div><p>Above &amp; Beyond serves anyone unable to pay, including people experiencing homelessness</p></div>
             <div class="fact-card"><div class="fact-num rose">Medicaid</div><p>HealthChoice Illinois covers detox, inpatient, IOP, MAT, and outpatient for eligible residents</p></div>
-            <div class="fact-card"><div class="fact-num blue">100+</div><p>Thresholds locations across Chicago and Cook County outpatient, housing, crisis, and more</p></div>
+            <div class="fact-card"><div class="fact-num blue">100+</div><p>Thresholds locations across Chicago and Cook County: outpatient, housing, crisis, and more</p></div>
           </div>
           <div class="res-list">
 
@@ -821,7 +970,7 @@
               <span class="badge badge-emerald">Free / Medicaid</span>
               <div class="res-card-body">
                 <h4>Chestnut Health Systems Chicago</h4>
-                <p>Nonprofit treatment center no client is denied treatment based on inability to pay. Offers supervised detox, outpatient, and IOP services. Treatment occurs in small groups with encouragement to continue in peer support.</p>
+                <p>Nonprofit treatment center. No client is denied treatment based on inability to pay. Offers supervised detox, outpatient, and IOP services. Treatment occurs in small groups with encouragement to continue in peer support.</p>
                 <span class="res-url">chestnut.org</span>
               </div>
             </a>
@@ -852,7 +1001,6 @@
         <!-- AA MEETINGS -->
         <section class="resource-section" id="aa">
           <div class="section-banner banner-teal">
-            <div class="banner-icon">🤝</div>
             <div class="banner-text"><h3>Chicago AA 1,000+ free weekly meetings</h3><p>Three intergroup offices serve the whole city in English and Spanish, every day of the week from 6am onward.</p></div>
           </div>
           <div class="quote-strip"><div class="qs-quote">&ldquo;</div><div><blockquote>Nothing is more effective against the first drink than working with another alcoholic.<cite>  Chicago AA</cite></blockquote></div></div>
@@ -874,7 +1022,7 @@
               <h5>Comité de Intergrupos</h5>
               <div class="aa-address">2814½ W. 59th St. · Chicago, IL 60629</div>
               <a class="aa-phone" href="tel:7738630172">773-863-0172</a>
-              <div class="aa-note">Serves Spanish-speaking South Side communities Pilsen, Little Village, Bridgeport, and surrounding areas.</div>
+              <div class="aa-note">Serves Spanish-speaking South Side communities: Pilsen, Little Village, Bridgeport, and surrounding areas.</div>
             </div>
             <div class="aa-card">
               <h5>Find a Meeting By Zip Code</h5>
@@ -890,8 +1038,7 @@
         <!-- PEER SUPPORT -->
         <section class="resource-section" id="peer">
           <div class="section-banner banner-blue">
-            <div class="banner-icon">💬</div>
-            <div class="banner-text"><h3>Recovery community beyond AA</h3><p>Science-based, secular, and specialty peer support options across Chicago. Not everyone connects with 12-step and that's okay.</p></div>
+            <div class="banner-text"><h3>Recovery community beyond AA</h3><p>Science-based, secular, and specialty peer support options across Chicago. Not everyone connects with 12-step, and that's okay.</p></div>
           </div>
           <div class="res-list">
 
@@ -908,7 +1055,7 @@
               <span class="badge badge-blue">Free</span>
               <div class="res-card-body">
                 <h4>Narcotics Anonymous Chicago Chapters</h4>
-                <p>14 Chicago-based NA chapters with their own meeting schedules, plus virtual options. Modeled after AA but focused on drug use. Note: some NA groups are not accepting of Suboxone or methadone SMART Recovery may be a better fit if you are on MAT.</p>
+                <p>14 Chicago-based NA chapters with their own meeting schedules, plus virtual options. Modeled after AA but focused on drug use. Note: some NA groups are not accepting of Suboxone or methadone. SMART Recovery may be a better fit if you are on MAT.</p>
                 <span class="res-url">na.org → meeting search</span>
               </div>
             </a>
@@ -917,7 +1064,7 @@
               <span class="badge badge-emerald">Free</span>
               <div class="res-card-body">
                 <h4>The Phoenix Chicago</h4>
-                <p>A sober active community for anyone with at least 48 hours of continuous sobriety. Free fitness classes, yoga, sports, social events, and volunteer opportunities across Chicago. 49+ sober events regularly scheduled in the area no cost to participate.</p>
+                <p>A sober active community for anyone with at least 48 hours of continuous sobriety. Free fitness classes, yoga, sports, social events, and volunteer opportunities across Chicago. 49+ sober events regularly scheduled in the area, at no cost to participate.</p>
                 <span class="res-url">jointhePhoenix.org</span>
               </div>
             </a>
@@ -948,12 +1095,11 @@
         <!-- HARM REDUCTION -->
         <section class="resource-section" id="harmreduction">
           <div class="section-banner banner-purple">
-            <div class="banner-icon">🛡️</div>
-            <div class="banner-text"><h3>Safer right now no judgment</h3><p>These resources are available whether you're ready to stop or not. Your life matters right now, exactly where you are.</p></div>
+            <div class="banner-text"><h3>Safer right now, no judgment</h3><p>These resources are available whether you're ready to stop or not. Your life matters right now, exactly where you are.</p></div>
           </div>
 
           <div class="note-box">
-            Chicago Recovery Alliance (CRA) reduced staff and services as of August 2025 due to funding constraints. Their services may be limited verify before visiting. We'll update this as more information becomes available.
+            Chicago Recovery Alliance (CRA) reduced staff and services as of August 2025 due to funding constraints. Their services may be limited, so verify before visiting. We'll update this as more information becomes available.
           </div>
 
           <div class="res-list">
@@ -980,7 +1126,7 @@
               <span class="badge badge-warn">Limited services</span>
               <div class="res-card-body">
                 <h4>Chicago Recovery Alliance (CRA)</h4>
-                <p>A Chicago-based harm reduction organization offering Naloxone distribution, overdose training, safer drug use education, HIV and HCV counseling, and treatment referrals. Note: services reduced as of August 2025 due to funding cuts call before visiting.</p>
+                <p>A Chicago-based harm reduction organization offering Naloxone distribution, overdose training, safer drug use education, HIV and HCV counseling, and treatment referrals. Note: services reduced as of August 2025 due to funding cuts. Call before visiting.</p>
                 <span class="res-url">anypositivechange.org</span>
               </div>
             </a>
@@ -993,8 +1139,7 @@
         <!-- MENTAL HEALTH -->
         <section class="resource-section" id="mental-health">
           <div class="section-banner banner-blue">
-            <div class="banner-icon">🧠</div>
-            <div class="banner-text"><h3>Mental health + addiction both matter</h3><p>About 74% of people with addiction also have a mental health condition. These Chicago resources treat both together.</p></div>
+            <div class="banner-text"><h3>Mental health + addiction both matter</h3><p>About 1 in 3 adults with a mental illness also has a substance use disorder (SAMHSA, 2024). These Chicago resources treat both together.</p></div>
           </div>
           <div class="res-list">
 
@@ -1033,7 +1178,6 @@
         <!-- HOUSING & REENTRY -->
         <section class="resource-section" id="housing">
           <div class="section-banner banner-dark">
-            <div class="banner-icon">🏠</div>
             <div class="banner-text"><h3>After treatment the next step</h3><p>Stable housing is one of the strongest predictors of lasting recovery. These Chicago resources help with sober living, reentry, and what comes next.</p></div>
           </div>
           <div class="res-list">
@@ -1051,7 +1195,7 @@
               <span class="badge badge-blue">Reentry</span>
               <div class="res-card-body">
                 <h4>TASC Treatment Alternatives for Safe Communities</h4>
-                <p>Specializes in helping people navigate addiction treatment alongside legal system involvement including pre-release services for people who are incarcerated and post-release support after they return to the community. Serves Cook County.</p>
+                <p>Specializes in helping people navigate addiction treatment alongside legal system involvement, including pre-release services for people who are incarcerated and post-release support after they return to the community. Serves Cook County.</p>
                 <span class="res-url">tasc.org</span>
               </div>
             </a>
@@ -1073,7 +1217,6 @@
         <!-- SPANISH -->
         <section class="resource-section" id="spanish">
           <div class="section-banner banner-rose">
-            <div class="banner-icon">🌎</div>
             <div class="banner-text"><h3>Recursos en español Chicago</h3><p>Chicago tiene una comunidad hispana grande con recursos dedicados en español para personas que buscan ayuda con adicciones y recuperación.</p></div>
           </div>
           <div class="res-list">
@@ -1082,7 +1225,7 @@
               <span class="badge badge-emerald">Gratis</span>
               <div class="res-card-body">
                 <h4>Oficina Intergrupal de Chicago AA en Español (West Side)</h4>
-                <p>Serves Spanish-speaking AA members on Chicago's West Side Humboldt Park, Logan Square, and surrounding neighborhoods. Call for meeting times and locations near you.</p>
+                <p>Serves Spanish-speaking AA members on Chicago's West Side: Humboldt Park, Logan Square, and surrounding neighborhoods. Call for meeting times and locations near you.</p>
                 <span class="res-phone">773-489-6438 &nbsp;·&nbsp; 2536 W. North Ave., Chicago</span>
               </div>
             </a>
@@ -1091,7 +1234,7 @@
               <span class="badge badge-emerald">Gratis</span>
               <div class="res-card-body">
                 <h4>Comité de Intergrupos AA en Español (South Side)</h4>
-                <p>Serves Spanish-speaking AA members on the South Side Pilsen, Little Village, Bridgeport, and surrounding communities. Call for meeting times and locations near you.</p>
+                <p>Serves Spanish-speaking AA members on the South Side: Pilsen, Little Village, Bridgeport, and surrounding communities. Call for meeting times and locations near you.</p>
                 <span class="res-phone">773-863-0172 &nbsp;·&nbsp; 2814½ W. 59th St., Chicago</span>
               </div>
             </a>
@@ -1150,7 +1293,7 @@
             <li>
               <strong>Main Office (English)</strong>
               <a href="tel:3123461475">312-346-1475</a>
-              <span style="font-size:11px; color:#999;">chicagoaa.org</span>
+              <span style="font-size:14px; color:#666;">chicagoaa.org</span>
             </li>
             <li>
               <strong>West Side (Español)</strong>
@@ -1165,13 +1308,13 @@
 
         <div class="sidebar-card">
           <h4>What does Medicaid cover?</h4>
-          <p style="font-size:13px; color:#777; font-weight:300; line-height:1.6; margin-bottom:10px;">Illinois Medicaid (HealthChoice Illinois) covers detox, inpatient, IOP, outpatient, MAT (Suboxone, Vivitrol), and ongoing therapy for eligible residents. Income must be below ~138% of the federal poverty level.</p>
+          <p style="font-size:16px; color:#444; font-weight:400; line-height:1.6; margin-bottom:10px;">Illinois Medicaid (HealthChoice Illinois) covers detox, inpatient, IOP, outpatient, MAT (Suboxone, Vivitrol), and ongoing therapy for eligible residents. Income must be below ~138% of the federal poverty level.</p>
           <a class="sidebar-link" href="https://www.illinois.gov/content/dam/soi/en/web/idhs/docs/supr-benefits-booklet.pdf" target="_blank" rel="noopener">View IL Medicaid SUD benefits →</a>
         </div>
 
         <div class="sidebar-card">
           <h4>Suggest a resource</h4>
-          <p style="font-size:13px; color:#777; font-weight:300; line-height:1.6; margin-bottom:10px;">Know a Chicago program that should be on here? We want to hear about it.</p>
+          <p style="font-size:16px; color:#444; font-weight:400; line-height:1.6; margin-bottom:10px;">Know a Chicago program that should be on here? We want to hear about it.</p>
           <a class="sidebar-link" href="mailto:sartecn@gmail.com?subject=Chicago%20Resource%20Suggestion">Send a suggestion →</a>
         </div>
 
@@ -1185,19 +1328,22 @@
       <p>The Start Here guide walks you through your options based on where you are right now.</p>
       <div class="cta-btns">
         <a class="btn-primary" href="index.html#start">Start Here</a>
-        <a class="btn-outline" href="index.html#glossary">Read the Glossary</a>
+        <a class="btn-outline" href="glossary.html">Read the Glossary</a>
       </div>
     </div>
 
   </main>
 
   <!-- FOOTER -->
+  <div class="ombre-up" aria-hidden="true"></div>
   <footer>
     <div class="footer-inner">
       <div class="footer-top">
         <div>
           <a href="/" class="footer-logo">not alone in <span>this</span></a>
-          <p class="footer-tagline">A free, judgment-free resource for people navigating addiction and recovery and the people who love them. No ads. No jargon. No pressure.</p>
+          <div class="footer-about">
+            <p class="footer-tagline">Not Alone In This was created by a behavioral health professional with direct clinical experience across various SUD settings in the Chicago area. Everything here is written in plain language because good information, accessible and judgment-free, saves lives.</p>
+          </div>
           <p class="footer-disclaimer">Not a medical provider. In an emergency, call 911.</p>
         </div>
         <div>
@@ -1214,16 +1360,17 @@
           <h4>Site</h4>
           <ul>
             <li><a href="index.html#start">Start Here</a></li>
-            <li><a href="index.html#glossary">Glossary</a></li>
-            <li><a href="index.html#expect">What to Expect</a></li>
-            <li><a href="#">Chicago Resources</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="index.html#expect">Common Questions</a></li>
+            <li><a href="chicago-resources.html">Chicago Resources</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
             <li><a href="mailto:sartecn@gmail.com?subject=Resource%20Suggestion">Suggest a Resource</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2025 Not Alone In This · notaloneinthis.com</span>
+        <span>© 2026 Not Alone In This · notaloneinthis.com</span>
         <em>"You don't have to figure this out alone."</em>
       </div>
     </div>
@@ -1249,5 +1396,28 @@
     });
   </script>
 
+
+<script>
+/* Slow parallax: background photos drift a little slower than the page */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = Array.prototype.slice.call(document.querySelectorAll('#start, #facts, #resources, #expect, #suggest, .page-hero, .hero-wrap'));
+  if (!els.length) return;
+  var ticking = false;
+  function update() {
+    var vh = window.innerHeight;
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var center = r.top + 300 - vh / 2; /* based on the top edge only, so expanding content never moves the photo */
+      el.style.setProperty('--py', (center * -0.12).toFixed(1) + 'px');
+    });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
 </body>
 </html>
