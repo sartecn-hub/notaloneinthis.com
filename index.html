@@ -404,7 +404,12 @@
       margin-bottom: 6px;
       line-height: 1.25;
     }
-    .card p { font-size: 12px; color: #888; line-height: 1.6; font-weight: 300; }
+    .card p { font-size: 14px; color: #666; line-height: 1.6; font-weight: 400; }
+    .card.card-urgent { background: #FDF1EF; border-color: #F2C9C2; }
+    .card.card-urgent:hover { transform: none; border-color: #F2C9C2; }
+    .card.card-urgent h3 { color: #9E2B25; }
+    .card.card-urgent a { color: #9E2B25; font-weight: 500; }
+    .lead-sig { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: var(--emerald); white-space: nowrap; }
     .card .card-link {
       display: inline-block;
       margin-top: 14px;
@@ -855,7 +860,7 @@
       <li><a href="#resources">Resources</a></li>
       <li><a href="#glossary">Glossary</a></li>
       <li><a href="#expect">What to Expect</a></li>
-      <li><a href="index.html#suggest">For Families</a></li>
+      <li><a href="#families">For Families</a></li>
       <li><a href="chicago-resources.html">Chicago</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
@@ -871,7 +876,7 @@
     <a href="#resources" onclick="closeMobile()">Resources</a>
     <a href="#glossary" onclick="closeMobile()">Glossary</a>
     <a href="#expect" onclick="closeMobile()">What to Expect</a>
-    <a href="#suggest" onclick="closeMobile()">For Families</a>
+    <a href="#families" onclick="closeMobile()">For Families</a>
     <a href="chicago-resources.html" onclick="closeMobile()">Chicago Resources</a>
     <a href="about.html" onclick="closeMobile()">About</a>
     <a class="nav-cta" href="#resources" onclick="closeMobile()">Find Resources</a>
@@ -884,8 +889,8 @@
       <div class="hero">
         <div class="hero-text">
           <div class="eyebrow" aria-hidden="true">Free · Judgment-Free · No Jargon</div>
-          <h1>You don't have to<br>figure this out <em>alone</em></h1>
-          <p class="lead">Whether you're struggling yourself, supporting someone you love, or just starting to ask questions this is a place to start. No pressure, no judgment.</p>
+          <h1>You don't have to figure this out <em>alone.</em></h1>
+          <p class="lead">Free, plain-language help with drugs and alcohol in Chicago. <span class="lead-sig">– Cara</span></p>
           <div class="hero-btns">
             <a class="btn-primary" href="#start">Where do I start?</a>
             <a class="btn-outline" href="https://findtreatment.gov" target="_blank" rel="noopener">Find treatment near me</a>
@@ -981,6 +986,46 @@
       </a>
     </div>
 
+    <!-- START HERE -->
+    <section id="start" aria-labelledby="start-heading">
+      <div class="section">
+        <div class="section-label" aria-hidden="true">Start here</div>
+        <h2 id="start-heading">What's going on?</h2>
+        <p class="sub">Pick the one that fits and we'll point you to the right place.</p>
+        <div class="card-grid">
+          <div class="card card-urgent">
+            <h3>Someone might be overdosing</h3>
+            <p>Call <a href="tel:911">911</a> first. Give Narcan if you have it, lay them on their side, and stay with them until help arrives.</p>
+          </div>
+          <a class="card" href="#expect">
+            <h3>I'm worried about my own use</h3>
+            <p>What happens when you reach out, step by step, so there are no surprises.</p>
+            <span class="card-link">What to expect →</span>
+          </a>
+          <a class="card" href="#families">
+            <h3>I'm worried about someone I love</h3>
+            <p>Support groups and practical guides for families and friends.</p>
+            <span class="card-link">For families →</span>
+          </a>
+          <a class="card" href="chicago-resources.html">
+            <h3>I'm looking for help in Chicago</h3>
+            <p>Free treatment, AA meetings, and harm reduction in Cook County.</p>
+            <span class="card-link">Chicago resources →</span>
+          </a>
+          <a class="card" href="chicago-resources.html#peer">
+            <h3>I'm in recovery and want support</h3>
+            <p>Meetings, sober community, and peer support across the city.</p>
+            <span class="card-link">Find a group →</span>
+          </a>
+          <a class="card" href="#glossary">
+            <h3>I just have questions</h3>
+            <p>Words like detox, IOP, and MAT explained in plain language.</p>
+            <span class="card-link">See the glossary →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- RESOURCES -->
     <section id="resources" aria-labelledby="resources-heading">
       <div class="section">
@@ -1012,7 +1057,7 @@
               <span class="badge">Peer Support</span>
               <div><h4>SMART Recovery</h4><p>Science-based alternative to 12-step. No higher power required. Online and in-person meetings.</p></div>
             </a>
-            <a class="res-item" href="https://al-anon.org" target="_blank" rel="noopener">
+            <a class="res-item" id="families" href="https://al-anon.org" target="_blank" rel="noopener">
               <span class="badge">For Families</span>
               <div><h4>Al-Anon Family Groups</h4><p>For people whose loved ones struggle with substances. Meetings focus on your wellbeing. Online and in-person.</p></div>
             </a>
@@ -1102,7 +1147,7 @@
           <div class="expect-card">
             <div class="step-num">03</div>
             <h3>What does detox actually feel like?</h3>
-            <p>Depends on the substance. Medical detox monitors you around the clock. Withdrawal is uncomfortable but manageable with support. Most inpatient stays are 28–30 days.</p>
+            <p>Depends on the substance. Medical detox monitors you around the clock. Withdrawal is uncomfortable but manageable with support. Detox usually takes a few days to a week, and most people then move on to inpatient or outpatient treatment.</p>
           </div>
           <div class="expect-card">
             <div class="step-num">04</div>
@@ -1153,7 +1198,7 @@
             <li><a href="#resources">Find Treatment</a></li>
             <li><a href="#resources">Medication Options</a></li>
             <li><a href="#resources">Harm Reduction</a></li>
-            <li><a href="#resources">For Families</a></li>
+            <li><a href="#families">For Families</a></li>
             <li><a href="#resources">Peer Support</a></li>
             <li><a href="#resources">Mental Health + Addiction</a></li>
           </ul>
@@ -1165,13 +1210,13 @@
             <li><a href="#glossary">Glossary</a></li>
             <li><a href="#expect">What to Expect</a></li>
             <li><a href="#suggest">Suggest a Resource</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Privacy</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2025 Not Alone In This · notaloneinthis.com</span>
+        <span>© 2026 Not Alone In This · notaloneinthis.com</span>
         <em>"You don't have to figure this out alone."</em>
       </div>
     </div>
