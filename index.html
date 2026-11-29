@@ -1282,6 +1282,16 @@
     .more-q { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; max-width: 760px; }
     .more-q a { display: block; height: 100%; padding: 12px 16px; border: 1px solid rgba(126,227,190,0.35); border-radius: 12px; color: #fff !important; text-decoration: none; font-size: 16px; line-height: 1.4; background: rgba(0,0,0,0.15); }
     .more-q a:hover { border-color: #7EE3BE; background: rgba(126,227,190,0.08); }
+  
+    /* Counter teaser: matches the breathe teaser */
+    #counter-break { margin: 0 auto; max-width: 1040px; padding: 0 32px 20px; }
+    #counter-break .section { border: 1px solid rgba(126,227,190,0.25); border-radius: 16px; background: rgba(126,227,190,0.06); padding: 18px 22px !important; gap: 16px !important; }
+    #counter-break h2 { font-size: 28px !important; margin-bottom: 4px !important; }
+    #counter-break .sub { font-size: 16px !important; max-width: 560px !important; }
+    #counter-break .counter-open { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; border-radius: 999px !important; padding: 12px 22px 12px 12px !important; background: #CFF5E6 !important; color: #0B5A40 !important; border: 0 !important; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(126,227,190,0.25) !important; transition: transform .2s ease, background .2s ease; }
+    #counter-break .counter-open:hover { background: #E3FAF1 !important; transform: translateY(-1px); }
+    .cnum { width: 24px; height: 24px; border-radius: 50%; background: #2BB585; color: #fff; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+    @media (max-width: 760px) { #counter-break { padding: 0 16px 20px; } }
   </style>
 </head>
 <body>
@@ -1454,6 +1464,17 @@
           <p class="sub">Take 30 seconds and breathe with me. Tap start, follow the circle, and let your shoulders drop.</p>
         </div>
         <button type="button" class="btn-primary breathe-open" id="breathe-open"><span class="bdot" aria-hidden="true"></span>Breathe with me</button>
+      </div>
+    </section>
+
+    <!-- COUNTER TEASER -->
+    <section id="counter-break" aria-labelledby="counter-heading">
+      <div class="section breathe-teaser">
+        <div>
+          <h2 id="counter-heading">Count your days</h2>
+          <p class="sub">A private recovery day counter with milestones. It stays on your phone and nowhere else.</p>
+        </div>
+        <a class="btn-primary counter-open" href="counter.html"><span class="cnum" aria-hidden="true">1</span>Start my counter</a>
       </div>
     </section>
 
@@ -1708,6 +1729,7 @@
             <li><a href="glossary.html">Glossary</a></li>
             <li><a href="index.html#expect">Common Questions</a></li>
             <li><a href="clinics.html">Find a Clinic</a></li>
+            <li><a href="counter.html">Day Counter</a></li>
             <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="privacy.html">Privacy</a></li>
