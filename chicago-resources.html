@@ -773,6 +773,14 @@
     .footer-about-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: #fff; margin: 14px 0 6px; line-height: 1.2; }
     .footer-about .footer-tagline { margin-bottom: 10px; }
     .footer-about-link { display: inline-block; color: #7EE3BE !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 14px; }
+  
+    /* Header: same menu everywhere; switch to the menu button before links wrap */
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1140px) {
+      .nav > .nav-links, .nav > .nav-cta { display: none !important; }
+      .nav > .nav-hamburger { display: flex !important; }
+    }
+    .mobile-menu a.nav-cta { color: #fff !important; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -786,6 +794,7 @@
       <li><a href="index.html#start">Start Here</a></li>
       <li><a href="index.html#resources">Resources</a></li>
       <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="index.html#expect">Common Questions</a></li>
       <li><a href="chicago-resources.html" class="active">Chicago IL Resources</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
@@ -800,6 +809,7 @@
     <a href="index.html#start" onclick="closeMobile()">Start Here</a>
     <a href="index.html#resources" onclick="closeMobile()">Resources</a>
     <a href="glossary.html" onclick="closeMobile()">Glossary</a>
+    <a href="index.html#expect" onclick="closeMobile()">Common Questions</a>
     <a href="chicago-resources.html" onclick="closeMobile()">Chicago IL Resources</a>
     <a href="about.html" onclick="closeMobile()">About</a>
     <a class="nav-cta" href="clinics.html" onclick="closeMobile()">Find a Clinic</a>

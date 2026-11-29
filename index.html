@@ -1214,6 +1214,14 @@
   
     .expect-note { max-width: 760px; margin-top: 16px; padding: 14px 18px; border-left: 3px solid #7EE3BE; background: rgba(126,227,190,0.08); border-radius: 0 10px 10px 0; color: rgba(255,255,255,0.88) !important; font-size: 16px; line-height: 1.55; }
     .expect-note strong { color: #7EE3BE; }
+  
+    /* Header: same menu everywhere; switch to the menu button before links wrap */
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1140px) {
+      .nav > .nav-links, .nav > .nav-cta { display: none !important; }
+      .nav > .nav-hamburger { display: flex !important; }
+    }
+    .mobile-menu a.nav-cta { color: #fff !important; font-weight: 600; }
   </style>
 </head>
 <body>

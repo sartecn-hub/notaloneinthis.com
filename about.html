@@ -635,6 +635,14 @@
   
     /* About header: Cara's balcony photo instead of the stock photo */
     .page-hero::after { background-image: url('images/balcony-bench.webp') !important; opacity: 0.3 !important; }
+  
+    /* Header: same menu everywhere; switch to the menu button before links wrap */
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1140px) {
+      .nav > .nav-links, .nav > .nav-cta { display: none !important; }
+      .nav > .nav-hamburger { display: flex !important; }
+    }
+    .mobile-menu a.nav-cta { color: #fff !important; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -649,6 +657,7 @@
       <li><a href="index.html#resources">Resources</a></li>
       <li><a href="glossary.html">Glossary</a></li>
       <li><a href="index.html#expect">Common Questions</a></li>
+      <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
       <li><a href="about.html" class="active">About</a></li>
     </ul>
     <a class="nav-cta" href="clinics.html">Find a Clinic</a>
@@ -663,6 +672,7 @@
     <a href="index.html#resources" onclick="closeMobile()">Resources</a>
     <a href="glossary.html" onclick="closeMobile()">Glossary</a>
     <a href="index.html#expect" onclick="closeMobile()">Common Questions</a>
+    <a href="chicago-resources.html" onclick="closeMobile()">Chicago IL Resources</a>
     <a href="about.html" onclick="closeMobile()">About</a>
     <a class="nav-cta" href="clinics.html" onclick="closeMobile()">Find a Clinic</a>
   </div>
