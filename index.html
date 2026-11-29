@@ -422,6 +422,14 @@
     }
     .card:hover .card-link { text-decoration: underline; }
 
+    .stat-src { display: block; margin-top: 4px; font-size: 12px; color: rgba(255,255,255,0.85); text-decoration: underline; }
+    .facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; }
+    .fact { border-top: 2px solid var(--emerald); padding-top: 14px; }
+    .fact p { font-size: 15px; color: #444; margin-bottom: 8px; }
+    .fact .fact-big { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; color: var(--emerald-dark); line-height: 1.1; margin-bottom: 6px; }
+    .fact a { font-size: 13px; color: var(--text-muted); }
+    @media (max-width: 768px) { .facts-grid { grid-template-columns: 1fr; } }
+
     /* ── WHAT'S GOING ON ── */
     .going-on { border-top: 1px solid var(--border); max-width: 760px; }
     .go-item { border-bottom: 1px solid var(--border); }
@@ -496,7 +504,7 @@
       min-width: 76px;
     }
     .stat-desc {
-      font-size: 13px;
+      font-size: 15px;
       color: rgba(255,255,255,0.75);
       font-weight: 300;
       line-height: 1.55;
@@ -1045,16 +1053,56 @@
         </div>
         <div class="stats" aria-label="Key facts">
           <div class="stat">
-            <div class="stat-num">21M</div>
-            <div class="stat-desc">Americans have at least one addiction, yet only 10% ever receive treatment.</div>
+            <div class="stat-num">48M</div>
+            <div class="stat-desc">people in the U.S. had a substance use disorder in 2024. That's about 1 in 6 people age 12 and older. <a class="stat-src" href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Source: SAMHSA, 2024</a></div>
           </div>
           <div class="stat">
             <div class="stat-num">74%</div>
-            <div class="stat-desc">of people with addiction also experience a co-occurring mental health condition.</div>
+            <div class="stat-desc">of adults who have had a problem with drugs or alcohol say they are in recovery or have recovered. <a class="stat-src" href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Source: SAMHSA, 2024</a></div>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- FACTS -->
+    <section id="facts" aria-labelledby="facts-heading">
+      <div class="section">
+        <h2 id="facts-heading">What the research says</h2>
+        <p class="sub">Addiction is common, it's treatable, and people get better. Here's the proof.</p>
+        <div class="facts-grid">
+          <div class="fact">
+            <p class="fact-big">1 in 5</p>
+            <p>people who needed addiction treatment in 2024 actually got it.</p>
+            <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">SAMHSA National Survey on Drug Use and Health, 2024</a>
+          </div>
+          <div class="fact">
+            <p class="fact-big">40–60%</p>
+            <p>of people treated for addiction relapse. That's about the same as people treated for high blood pressure or asthma (50–70%). Relapse means treatment needs adjusting, not that it failed.</p>
+            <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery" target="_blank" rel="noopener">National Institute on Drug Abuse</a>
+          </div>
+          <div class="fact">
+            <p class="fact-big">59%</p>
+            <p>fewer overdose deaths among people taking methadone after an overdose, and 38% fewer with buprenorphine (Suboxone). Medication saves lives.</p>
+            <a href="https://www.nih.gov/news-events/news-releases/methadone-buprenorphine-reduce-risk-death-after-opioid-overdose" target="_blank" rel="noopener">National Institutes of Health, 2018</a>
+          </div>
+          <div class="fact">
+            <p class="fact-big">17%</p>
+            <p>of people with opioid use disorder got medication for it in 2024, even though it's one of the most effective treatments we have.</p>
+            <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">SAMHSA National Survey on Drug Use and Health, 2024</a>
+          </div>
+          <div class="fact">
+            <p class="fact-big">1 in 3</p>
+            <p>adults with a mental illness also had a substance use disorder in 2024. Treating both together works best.</p>
+            <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">SAMHSA National Survey on Drug Use and Health, 2024</a>
+          </div>
+          <div class="fact">
+            <p class="fact-big">23.5M</p>
+            <p>adults in the U.S. consider themselves in recovery or recovered. You probably know some of them.</p>
+            <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">SAMHSA National Survey on Drug Use and Health, 2024</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
 
     <!-- PHOTO FEATURE ROW -->
