@@ -425,9 +425,11 @@
     .stat-src { display: block; margin-top: 4px; font-size: 12px; color: rgba(255,255,255,0.85); text-decoration: underline; }
     .facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; }
     .fact { border-top: 2px solid var(--emerald); padding-top: 14px; }
-    .fact p { font-size: 15px; color: #444; margin-bottom: 8px; }
-    .fact .fact-big { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; color: var(--emerald-dark); line-height: 1.1; margin-bottom: 6px; }
-    .fact a { font-size: 13px; color: var(--text-muted); }
+    .fact p { font-size: 17px; line-height: 1.6; color: #2A2A2A; margin-bottom: 10px; }
+    .fact .fact-big { font-family: 'DM Sans', sans-serif; font-size: 40px; font-weight: 500; color: var(--emerald-dark); line-height: 1.1; margin-bottom: 8px; }
+    .fact a { font-size: 14px; color: #555; }
+    #facts h2 { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 32px; letter-spacing: -0.5px; }
+    #facts .sub { font-size: 17px; color: #444; }
     @media (max-width: 768px) { .facts-grid { grid-template-columns: 1fr; } }
 
     /* ── WHAT'S GOING ON ── */
@@ -1031,39 +1033,6 @@
       </div>
     </section>
 
-    <!-- PHOTO STRIP -->
-    <div class="photo-strip" aria-hidden="true">
-      <div class="photo-strip-item">
-        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600&q=70&auto=format&fit=crop" alt="Path through forest" loading="lazy" />
-      </div>
-      <div class="photo-strip-item">
-        <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=600&q=70&auto=format&fit=crop" alt="Calm water at sunrise" loading="lazy" />
-      </div>
-      <div class="photo-strip-item">
-        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&q=70&auto=format&fit=crop" alt="Open road ahead" loading="lazy" />
-      </div>
-    </div>
-
-    <!-- GRADIENT QUOTE BAND -->
-    <div class="gradient-band" role="complementary" aria-label="About addiction">
-      <div class="gradient-inner">
-        <div>
-          <blockquote>"Addiction is not a lack of willpower or a moral failure. It is a brain condition that changes how people think, feel, and make decisions."</blockquote>
-          <cite>  Not Alone In This</cite>
-        </div>
-        <div class="stats" aria-label="Key facts">
-          <div class="stat">
-            <div class="stat-num">48M</div>
-            <div class="stat-desc">people in the U.S. had a substance use disorder in 2024. That's about 1 in 6 people age 12 and older. <a class="stat-src" href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Source: SAMHSA, 2024</a></div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">74%</div>
-            <div class="stat-desc">of adults who have had a problem with drugs or alcohol say they are in recovery or have recovered. <a class="stat-src" href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Source: SAMHSA, 2024</a></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- FACTS -->
     <section id="facts" aria-labelledby="facts-heading">
       <div class="section">
@@ -1104,6 +1073,39 @@
       </div>
     </section>
 
+
+    <!-- PHOTO STRIP -->
+    <div class="photo-strip" aria-hidden="true">
+      <div class="photo-strip-item">
+        <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600&q=70&auto=format&fit=crop" alt="Path through forest" loading="lazy" />
+      </div>
+      <div class="photo-strip-item">
+        <img src="https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=600&q=70&auto=format&fit=crop" alt="Calm water at sunrise" loading="lazy" />
+      </div>
+      <div class="photo-strip-item">
+        <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&q=70&auto=format&fit=crop" alt="Open road ahead" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- GRADIENT QUOTE BAND -->
+    <div class="gradient-band" role="complementary" aria-label="About addiction">
+      <div class="gradient-inner">
+        <div>
+          <blockquote>"Addiction is not a lack of willpower or a moral failure. It is a brain condition that changes how people think, feel, and make decisions."</blockquote>
+          <cite>  Not Alone In This</cite>
+        </div>
+        <div class="stats" aria-label="Key facts">
+          <div class="stat">
+            <div class="stat-num">48M</div>
+            <div class="stat-desc">people in the U.S. had a substance use disorder in 2024. That's about 1 in 6 people age 12 and older. <a class="stat-src" href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Source: SAMHSA, 2024</a></div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">74%</div>
+            <div class="stat-desc">of adults who have had a problem with drugs or alcohol say they are in recovery or have recovered. <a class="stat-src" href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Source: SAMHSA, 2024</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- PHOTO FEATURE ROW -->
     <div class="photo-feature" aria-hidden="true">
