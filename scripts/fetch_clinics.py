@@ -1,6 +1,10 @@
 """Download substance use treatment locations near Chicago / Cook County
 from SAMHSA's FindTreatment.gov and save a compact JSON file for the site."""
 import collections
+import html
+import re
+import sys
+import urllib.parse as _up
 import json
 import time
 import urllib.parse
@@ -67,6 +71,56 @@ def flags(s):
     }
 
 
+LABELS = [("medicaid", "Medicaid"), ("free", "Sliding scale / payment help"), ("detox", "Detox"),
+          ("residential", "Residential"), ("outpatient", "Outpatient"), ("mat", "Medication (MAT)"),
+          ("spanish", "Spanish"), ("youth", "Teens")]
+
+
+def tel_href(phone):
+    parts = re.split(r"\s*(?:x|ext\.?|extension)\s*", phone or "", maxsplit=1, flags=re.I)
+    num = re.sub(r"[^0-9+]", "", parts[0])
+    ext = re.sub(r"[^0-9]", "", parts[1]) if len(parts) > 1 else ""
+    return "tel:" + num + ("," + ext if ext else "")
+
+
+def web_href(w):
+    w = (w or "").strip()
+    if not w:
+        return ""
+    if not re.match(r"^https?://", w, re.I):
+        w = "https://" + w
+    return w if re.match(r"^https?://[^\s\"<>]+$", w, re.I) else ""
+
+
+def card(c):
+    e = html.escape
+    addr = ", ".join(x for x in [c.get("street"), c.get("city"), "IL " + (c.get("zip") or "")] if x)
+    maps = "https://www.google.com/maps/search/?api=1&query=" + _up.quote(f"{c.get('name')} {addr}")
+    tags = "".join(f'<span class="cf-tag">{lbl}</span>' for k, lbl in LABELS if c["f"].get(k))
+    web = web_href(c.get("website"))
+    actions = ""
+    if c.get("phone"):
+        actions += f'<a class="cf-call" href="{e(tel_href(c["phone"]))}">Call {e(c["phone"])}</a>'
+    if web:
+        actions += f'<a class="cf-web" href="{e(web)}" target="_blank" rel="noopener">Website</a>'
+    return (f'<li class="cf-card"><h2>{e(c.get("name") or "")}</h2>'
+            f'<p class="cf-addr"><a href="{e(maps)}" target="_blank" rel="noopener">{e(addr)}</a></p>'
+            + (f'<div class="cf-tags">{tags}</div>' if tags else "")
+            + f'<div class="cf-actions">{actions}</div></li>')
+
+
+def render_html(clinics, page="clinics.html"):
+    """Write the full list into the page so it works without JavaScript and search engines can read it."""
+    ordered = sorted(clinics, key=lambda c: (c.get("city") != "Chicago", c.get("city") or "", c.get("name") or ""))
+    body = "\n" + "\n".join(card(c) for c in ordered) + "\n"
+    with open(page) as f:
+        s = f.read()
+    s = re.sub(r"<!--CLINICS-START-->.*?<!--CLINICS-END-->", lambda m: "<!--CLINICS-START-->" + body + "<!--CLINICS-END-->", s, flags=re.S)
+    with open(page, "w") as f:
+        f.write(s)
+    print(f"wrote {len(ordered)} clinics into {page}")
+
+
 def main():
     seen, clinics, codes = set(), [], collections.Counter()
     for lat, lng in CENTERS:
@@ -105,7 +159,12 @@ def main():
         json.dump({"source": "SAMHSA FindTreatment.gov", "updated": time.strftime("%Y-%m-%d"),
                    "count": len(clinics), "clinics": clinics}, f, separators=(",", ":"))
     print(f"saved {len(clinics)} clinics")
+    render_html(clinics)
 
 
 if __name__ == "__main__":
-    main()
+    if "--html-only" in sys.argv:
+        with open("data/clinics.json") as f:
+            render_html(json.load(f)["clinics"])
+    else:
+        main()
