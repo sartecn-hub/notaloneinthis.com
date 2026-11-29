@@ -587,6 +587,10 @@
     .btn-outline { color: #fff !important; border-color: rgba(255,255,255,0.5) !important; background: transparent; }
     .btn-outline:hover { background: rgba(255,255,255,0.08) !important; }
     [class*="card"] a:not([class]), .sidebar-card a:not([class]), .res-item a:not([class]), .hero-panel a:not([class]) { color: #0A7D57 !important; }
+
+    /* Faded photo behind the page header */
+    .page-hero { position: relative; isolation: isolate; }
+    .page-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=1600&q=70&auto=format&fit=crop') center/cover no-repeat; opacity: 0.22; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
 </style>
 </head>
 <body>
