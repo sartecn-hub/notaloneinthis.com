@@ -1173,6 +1173,33 @@
       background: linear-gradient(rgba(8,22,18,0.55), rgba(8,22,18,0.78)),
         url('https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=2400&q=80&auto=format&fit=crop') center/cover no-repeat, #0D1A15 !important;
     }
+  
+    /* Breathing screen: Cara's cozy room photo */
+    .breathe-overlay {
+      background: linear-gradient(rgba(8,18,14,0.45), rgba(8,18,14,0.70)),
+        url('images/breathing-bg.webp') 30% center/cover no-repeat, #0D1A15 !important;
+    }
+    .breathe-water { transform: translateY(72%); }
+    .breathe-overlay.phase-in .breathe-water { transform: translateY(46%); }
+    .breathe-water .fill { background: linear-gradient(rgba(46,170,130,0.38), rgba(10,60,45,0.78)) !important; }
+
+    /* Glossary: compact word chips with one shared explanation box */
+    .gloss-chips { display: flex; flex-wrap: wrap; gap: 10px; max-width: 860px; margin-top: 8px; }
+    .gloss-chip {
+      font: 600 16px/1.2 'DM Sans', sans-serif; color: #E7FFF5; cursor: pointer;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(126,227,190,0.35); border-radius: 999px;
+      padding: 10px 18px; transition: background .2s, color .2s, border-color .2s;
+    }
+    .gloss-chip:hover { background: rgba(126,227,190,0.14); }
+    .gloss-chip[aria-pressed="true"] { background: #CFF5E6; color: #0B5A40; border-color: #CFF5E6; }
+    .gloss-chip:focus-visible { outline: 3px solid #7EE3BE; outline-offset: 2px; }
+    .gloss-def {
+      max-width: 860px; margin-top: 16px; padding: 18px 22px; min-height: 84px;
+      background: rgba(10,24,18,0.72); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px;
+    }
+    .gloss-def h3 { font: 600 20px/1.25 'DM Sans', sans-serif; color: #7EE3BE; margin: 0 0 6px; }
+    .gloss-def p { color: rgba(255,255,255,0.9) !important; font-size: 17px; line-height: 1.55; margin: 0; }
+    .gloss-def .hint { color: rgba(255,255,255,0.6) !important; }
   </style>
 </head>
 <body>
@@ -1701,6 +1728,32 @@
   closeBtn.addEventListener('click', close);
   doneBtn.addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) close(); });
+})();
+</script>
+<script>
+/* Glossary: turn the long list into tappable word chips (list stays as-is without JS) */
+(function () {
+  var list = document.querySelector('#glossary .going-on');
+  if (!list) return;
+  var items = Array.prototype.slice.call(list.querySelectorAll('details'));
+  var chips = document.createElement('div'); chips.className = 'gloss-chips'; chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Words');
+  var def = document.createElement('div'); def.className = 'gloss-def'; def.setAttribute('aria-live', 'polite');
+  def.innerHTML = '<p class="hint">Tap a word to see what it means.</p>';
+  var btns = items.map(function (d) {
+    var term = d.querySelector('.go-t').textContent.trim();
+    var body = d.querySelector('.go-panel').innerHTML;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'gloss-chip'; b.textContent = term; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') === 'true';
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      if (on) { def.innerHTML = '<p class="hint">Tap a word to see what it means.</p>'; return; }
+      b.setAttribute('aria-pressed', 'true');
+      def.innerHTML = '<h3></h3>' + body; def.querySelector('h3').textContent = term;
+    });
+    chips.appendChild(b); return b;
+  });
+  list.parentNode.insertBefore(chips, list); list.parentNode.insertBefore(def, list);
+  list.hidden = true;
 })();
 </script>
 </body>
