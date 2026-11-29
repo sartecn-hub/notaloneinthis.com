@@ -1108,6 +1108,50 @@
     h1 em, h2 em { font-style: italic !important; color: #5DE8B8; }
     .hero-note { font-size: 22px !important; line-height: 1.4 !important; font-weight: 500 !important; }
     .hero-note .lead-sig { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic !important; font-size: 24px !important; font-weight: 600 !important; }
+  
+    /* Cara's note: smaller */
+    .hero-note { font-size: 18px !important; line-height: 1.45 !important; }
+    .hero-note .lead-sig { font-size: 20px !important; }
+
+    /* Crisis box blended with the dark top */
+    .hero-panel {
+      background: rgba(255,255,255,0.06) !important; border: 1px solid rgba(126,227,190,0.28) !important;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25) !important; backdrop-filter: blur(4px);
+    }
+    .hero-panel .panel-label { color: #fff !important; }
+    .hero-panel .cl-name { color: rgba(255,255,255,0.85) !important; }
+    .hero-panel .crisis-line { border-color: rgba(255,255,255,0.12) !important; }
+    .hero-panel .cl-num { background: rgba(126,227,190,0.14) !important; color: #7EE3BE !important; border: 1px solid rgba(126,227,190,0.35) !important; }
+    .hero-panel .cl-num:hover, .hero-panel .cl-num:focus-visible { background: rgba(126,227,190,0.26) !important; color: #fff !important; }
+    .hero-panel .panel-note { color: rgba(255,255,255,0.65) !important; }
+
+    /* Breathe teaser: smaller */
+    #breathe-break { max-width: 760px !important; padding: 4px 16px 24px !important; }
+    #breathe-break .section { padding: 18px 22px !important; gap: 16px !important; }
+    #breathe-break h2 { font-size: 28px !important; margin-bottom: 4px !important; }
+    #breathe-break .sub { font-size: 16px !important; }
+
+    /* Breathe overlay: water that rises and falls with the breath */
+    .breathe-overlay { overflow: hidden; }
+    .breathe-water { position: absolute; left: 0; right: 0; bottom: 0; height: 70vh; pointer-events: none; z-index: 0;
+      transform: translateY(62%); transition: transform 6s ease-in-out; }
+    .breathe-overlay.phase-in .breathe-water { transform: translateY(22%); transition-duration: 4s; }
+    .breathe-water .wave { position: absolute; left: 0; width: 200%; height: 90px; top: -60px; animation: wave-flow 9s linear infinite; }
+    .breathe-water .wave.w2 { top: -45px; height: 75px; animation-duration: 14s; animation-direction: reverse; opacity: 0.7; }
+    .breathe-water .fill { position: absolute; inset: 30px 0 0; background: linear-gradient(rgba(46,170,130,0.45), rgba(10,60,45,0.85)); }
+    @keyframes wave-flow { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .breathe-stage, .breathe-close, .breathe-done { z-index: 1; }
+    .breathe-done[hidden] { display: none !important; }
+    #breathe-break .sub { max-width: 440px !important; }
+    #breathe-break .breathe-open { flex-shrink: 0; }
+    .breathe-ripple { position: absolute; inset: 0; margin: auto; width: 100%; height: 100%; border-radius: 50%;
+      border: 2px solid rgba(126,227,190,0.6); transform: scale(0.45); opacity: 0.9; animation: ripple-out 4s ease-out forwards; pointer-events: none; }
+    @keyframes ripple-out { to { transform: scale(1.5); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .breathe-water, .breathe-overlay.phase-in .breathe-water { transform: translateY(45%); transition: none; }
+      .breathe-water .wave { animation: none; }
+      .breathe-ripple { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -1286,6 +1330,7 @@
     </section>
 
     <div class="breathe-overlay" id="breathe-overlay" role="dialog" aria-modal="true" aria-labelledby="breathe-word" hidden>
+      <div class="breathe-water" aria-hidden="true"><svg class="wave w2" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 Q150 5 300 45 T600 45 T900 45 T1200 45 V90 H0 Z" fill="rgba(126,227,190,0.25)"/></svg><svg class="wave w1" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 Q150 5 300 45 T600 45 T900 45 T1200 45 V90 H0 Z" fill="rgba(46,170,130,0.45)"/></svg><div class="fill"></div></div>
       <button type="button" class="breathe-close" id="breathe-close" aria-label="Close">×</button>
       <div class="breathe-stage">
         <div class="breathe-circle" id="breathe-circle"></div>
@@ -1614,7 +1659,9 @@
       closeBtn = document.getElementById('breathe-close'), doneBtn = document.getElementById('breathe-done');
   var timers = [];
   function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-  function stop() { timers.forEach(clearTimeout); timers = []; circle.className = 'breathe-circle'; }
+  function stop() { timers.forEach(clearTimeout); timers = []; circle.className = 'breathe-circle'; ov.classList.remove('phase-in');
+    Array.prototype.forEach.call(ov.querySelectorAll('.breathe-ripple'), function (r) { r.remove(); }); }
+  function ripple() { var stage = circle.parentNode; [0, 900].forEach(function (d) { later(function () { var r = document.createElement('div'); r.className = 'breathe-ripple'; stage.insertBefore(r, circle); setTimeout(function () { r.remove(); }, 4200); }, d); }); }
   function close() { stop(); ov.hidden = true; document.body.style.overflow = ''; openBtn.focus(); }
   function start() {
     stop(); ov.hidden = false; document.body.style.overflow = 'hidden'; doneBtn.hidden = true;
@@ -1622,8 +1669,8 @@
     var t = 1500, rounds = 3;
     for (var i = 0; i < rounds; i++) {
       (function (n) {
-        later(function () { circle.className = 'breathe-circle in'; word.textContent = 'Breathe in'; count.textContent = 'Round ' + n + ' of ' + rounds; }, t);
-        later(function () { circle.className = 'breathe-circle out'; word.textContent = 'Breathe out'; }, t + 4000);
+        later(function () { circle.className = 'breathe-circle in'; ov.classList.add('phase-in'); ripple(); word.textContent = 'Breathe in'; count.textContent = 'Round ' + n + ' of ' + rounds; }, t);
+        later(function () { circle.className = 'breathe-circle out'; ov.classList.remove('phase-in'); word.textContent = 'Breathe out'; }, t + 4000);
       })(i + 1);
       t += 10000;
     }
