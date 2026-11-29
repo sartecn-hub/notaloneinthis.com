@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Find a Drug or Alcohol Treatment Clinic in Cook County, IL | Not Alone In This</title>
   <meta name="description" content="Search 220+ drug and alcohol treatment programs in Chicago and Cook County. Filter by Medicaid, sliding scale, detox, residential, outpatient, MAT (Suboxone, methadone), Spanish and teens." />
+  <link rel="alternate" hreflang="en" href="https://notaloneinthis.com/clinics.html" />
+  <link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/clinics.html" />
+  <link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/clinics.html" />
   <link rel="canonical" href="https://notaloneinthis.com/clinics.html" />
   <meta name="theme-color" content="#111111" />
   <meta property="og:type" content="website" />
@@ -730,6 +733,18 @@
       .nav > .nav-hamburger { display: flex !important; }
     }
     .mobile-menu a.nav-cta { color: #fff !important; font-weight: 600; }
+  
+    /* Language switch */
+    .lang-switch { font-size: 13px; font-weight: 700; letter-spacing: .5px; text-decoration: none; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(126,227,190,0.5); color: #0B5A40; white-space: nowrap; margin-right: 10px; }
+    .lang-switch:hover { background: rgba(126,227,190,0.15); }
+    .mobile-menu a.lang-switch { border: 0; padding: 14px 24px; margin: 0; border-radius: 0; }
+    .res-phone, .res-url { white-space: normal !important; overflow-wrap: anywhere; }
+    .res-card-body { min-width: 0; }
+    .page-wrap > * { min-width: 0; }
+    @media (max-width: 1230px) {
+      .nav > .nav-links, .nav > .nav-cta, .nav > .lang-switch { display: none !important; }
+      .nav > .nav-hamburger { display: flex !important; }
+    }
   </style>
 </head>
 <body>
@@ -747,6 +762,7 @@
       <li><a href="glossary.html">Glossary</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
+    <a class="lang-switch" href="es/clinics.html" lang="es" hreflang="es" aria-label="Leer esta página en español">ES</a>
     <a class="nav-cta" href="clinics.html">Find a Clinic</a>
     <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">
       <span></span><span></span><span></span>
@@ -762,6 +778,7 @@
     <a href="glossary.html" onclick="closeMobile()">Glossary</a>
     <a href="about.html" onclick="closeMobile()">About</a>
     <a class="nav-cta" href="clinics.html" onclick="closeMobile()">Find a Clinic</a>
+    <a class="lang-switch" href="es/clinics.html" lang="es" hreflang="es">Español</a>
   </div>
 
   <main id="main">

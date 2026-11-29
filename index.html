@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Free Addiction &amp; Recovery Help in Chicago | Not Alone In This</title>
   <meta name="description" content="Free, plain-language help with drugs and alcohol in Chicago and Cook County: crisis lines, free Narcan, treatment options, sourced facts and answers to common questions." />
+  <link rel="alternate" hreflang="en" href="https://notaloneinthis.com/" />
+  <link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/" />
   <link rel="canonical" href="https://notaloneinthis.com/" />
   <meta name="theme-color" content="#111111" />
   <meta property="og:type" content="website" />
@@ -1292,6 +1295,18 @@
     #counter-break .counter-open:hover { background: #E3FAF1 !important; transform: translateY(-1px); }
     .cnum { width: 24px; height: 24px; border-radius: 50%; background: #2BB585; color: #fff; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
     @media (max-width: 760px) { #counter-break { padding: 0 16px 20px; } }
+  
+    /* Language switch */
+    .lang-switch { font-size: 13px; font-weight: 700; letter-spacing: .5px; text-decoration: none; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(126,227,190,0.5); color: #0B5A40; white-space: nowrap; margin-right: 10px; }
+    .lang-switch:hover { background: rgba(126,227,190,0.15); }
+    .mobile-menu a.lang-switch { border: 0; padding: 14px 24px; margin: 0; border-radius: 0; }
+    .res-phone, .res-url { white-space: normal !important; overflow-wrap: anywhere; }
+    .res-card-body { min-width: 0; }
+    .page-wrap > * { min-width: 0; }
+    @media (max-width: 1230px) {
+      .nav > .nav-links, .nav > .nav-cta, .nav > .lang-switch { display: none !important; }
+      .nav > .nav-hamburger { display: flex !important; }
+    }
   </style>
 </head>
 <body>
@@ -1309,6 +1324,7 @@
       <li><a href="glossary.html">Glossary</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
+    <a class="lang-switch" href="es/" lang="es" hreflang="es" aria-label="Leer esta página en español">ES</a>
     <a class="nav-cta" href="clinics.html">Find a Clinic</a>
     <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">
       <span></span><span></span><span></span>
@@ -1324,6 +1340,7 @@
     <a href="glossary.html" onclick="closeMobile()">Glossary</a>
     <a href="about.html" onclick="closeMobile()">About</a>
     <a class="nav-cta" href="clinics.html" onclick="closeMobile()">Find a Clinic</a>
+    <a class="lang-switch" href="es/" lang="es" hreflang="es">Español</a>
   </div>
 
   <main id="main">

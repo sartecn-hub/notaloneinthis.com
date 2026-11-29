@@ -71,6 +71,9 @@ def flags(s):
     }
 
 
+LABELS_ES = [("medicaid", "Medicaid"), ("free", "Tarifa según ingresos / ayuda para pagar"), ("detox", "Desintoxicación"),
+             ("residential", "Residencial"), ("outpatient", "Ambulatorio"), ("mat", "Medicamentos (MAT)"),
+             ("spanish", "En español"), ("youth", "Adolescentes")]
 LABELS = [("medicaid", "Medicaid"), ("free", "Sliding scale / payment help"), ("detox", "Detox"),
           ("residential", "Residential"), ("outpatient", "Outpatient"), ("mat", "Medication (MAT)"),
           ("spanish", "Spanish"), ("youth", "Teens")]
@@ -92,27 +95,27 @@ def web_href(w):
     return w if re.match(r"^https?://[^\s\"<>]+$", w, re.I) else ""
 
 
-def card(c):
+def card(c, es=False):
     e = html.escape
     addr = ", ".join(x for x in [c.get("street"), c.get("city"), "IL " + (c.get("zip") or "")] if x)
     maps = "https://www.google.com/maps/search/?api=1&query=" + _up.quote(f"{c.get('name')} {addr}")
-    tags = "".join(f'<span class="cf-tag">{lbl}</span>' for k, lbl in LABELS if c["f"].get(k))
+    tags = "".join(f'<span class="cf-tag">{lbl}</span>' for k, lbl in (LABELS_ES if es else LABELS) if c["f"].get(k))
     web = web_href(c.get("website"))
     actions = ""
     if c.get("phone"):
-        actions += f'<a class="cf-call" href="{e(tel_href(c["phone"]))}">Call {e(c["phone"])}</a>'
+        actions += f'<a class="cf-call" href="{e(tel_href(c["phone"]))}">{"Llamar al" if es else "Call"} {e(c["phone"])}</a>'
     if web:
-        actions += f'<a class="cf-web" href="{e(web)}" target="_blank" rel="noopener">Website</a>'
+        actions += f'<a class="cf-web" href="{e(web)}" target="_blank" rel="noopener">{"Sitio web" if es else "Website"}</a>'
     return (f'<li class="cf-card"><h2>{e(c.get("name") or "")}</h2>'
             f'<p class="cf-addr"><a href="{e(maps)}" target="_blank" rel="noopener">{e(addr)}</a></p>'
             + (f'<div class="cf-tags">{tags}</div>' if tags else "")
             + f'<div class="cf-actions">{actions}</div></li>')
 
 
-def render_html(clinics, page="clinics.html"):
+def render_html(clinics, page="clinics.html", es=False):
     """Write the full list into the page so it works without JavaScript and search engines can read it."""
     ordered = sorted(clinics, key=lambda c: (c.get("city") != "Chicago", c.get("city") or "", c.get("name") or ""))
-    body = "\n" + "\n".join(card(c) for c in ordered) + "\n"
+    body = "\n" + "\n".join(card(c, es) for c in ordered) + "\n"
     with open(page) as f:
         s = f.read()
     s = re.sub(r"<!--CLINICS-START-->.*?<!--CLINICS-END-->", lambda m: "<!--CLINICS-START-->" + body + "<!--CLINICS-END-->", s, flags=re.S)
@@ -160,11 +163,14 @@ def main():
                    "count": len(clinics), "clinics": clinics}, f, separators=(",", ":"))
     print(f"saved {len(clinics)} clinics")
     render_html(clinics)
+    render_html(clinics, "es/clinics.html", es=True)
 
 
 if __name__ == "__main__":
     if "--html-only" in sys.argv:
         with open("data/clinics.json") as f:
-            render_html(json.load(f)["clinics"])
+            data = json.load(f)["clinics"]
+        render_html(data)
+        render_html(data, "es/clinics.html", es=True)
     else:
         main()
