@@ -1205,6 +1205,12 @@
     .footer-about-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: #fff; margin: 14px 0 6px; line-height: 1.2; }
     .footer-about .footer-tagline { margin-bottom: 10px; }
     .footer-about-link { display: inline-block; color: #7EE3BE !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 14px; }
+  
+    /* Q&A inside tap-to-open answers */
+    .go-panel .qa-q { font-weight: 700; color: #7EE3BE !important; margin: 12px 0 2px !important; }
+    .go-panel .qa-q:first-child { margin-top: 0 !important; }
+    .go-panel .qa-src { font-size: 14px !important; opacity: 0.8; margin-top: 10px !important; }
+    .go-panel .qa-src a, .go-panel a { color: #7EE3BE !important; }
   </style>
 </head>
 <body>
@@ -1579,8 +1585,53 @@
             <div class="go-panel"><p>A short appointment covering your medical history and current use. Most providers can prescribe same day. Telehealth options mean you can start from home in many states.</p></div>
           </details>
           <details class="go-item">
-            <summary><span class="go-t">What does detox actually feel like?</span></summary>
-            <div class="go-panel"><p>Depends on the substance. Medical detox monitors you around the clock. Withdrawal is uncomfortable but manageable with support. Detox usually takes a few days to a week, and most people then move on to inpatient or outpatient treatment.</p></div>
+            <summary><span class="go-t">Detox: how long, how painful, and can I keep my phone?</span></summary>
+            <div class="go-panel">
+              <p class="qa-q">How long does it take?</p>
+              <p>Usually about 3 to 7 days, depending on what you were using, how much, and for how long. Detox is the first step, not the whole treatment, so the staff will help you plan what comes next.</p>
+              <p class="qa-q">Is it painful? Will they give me something?</p>
+              <p>It can be uncomfortable, but medical detox exists so you don't have to tough it out. Staff check on you around the clock and can give medication for withdrawal symptoms, like buprenorphine or methadone for opioids and other medicines for alcohol. Stopping alcohol or benzos suddenly on your own can be dangerous, so it's safest to detox with medical help.</p>
+              <p class="qa-q">Can I have my phone?</p>
+              <p>It depends on the program. Some hold phones for the first day or two, and others let you keep them with set times. Ask when you call. It's a normal question.</p>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><span class="go-t">Naloxone (Narcan): where to get it, and is it safe to use?</span></summary>
+            <div class="go-panel">
+              <p class="qa-q">Where can I get it free?</p>
+              <p>NEXT Distro mails free naloxone in Illinois (<a href="https://nextdistro.org" target="_blank" rel="noopener">nextdistro.org</a>). You can also ask at Chicago Public Library branches and local harm reduction programs. Narcan nasal spray is also sold over the counter at pharmacies with no prescription.</p>
+              <p class="qa-q">Can it hurt someone who didn't overdose?</p>
+              <p>No. Naloxone only works on opioids. If the person wasn't on opioids, it won't harm them. If you're not sure, give it and call 911.</p>
+              <p class="qa-q">Will I get in trouble for using it?</p>
+              <p>Illinois law protects people who give naloxone in good faith. The Illinois Good Samaritan Overdose Law also protects the person who calls 911 for an overdose, and the person overdosing, from being charged for having a small amount of drugs.</p>
+              <p class="qa-src">Sources: <a href="https://nida.nih.gov/publications/drugfacts/naloxone" target="_blank" rel="noopener">National Institute on Drug Abuse</a>; Illinois Controlled Substances Act, 720 ILCS 570/414</p>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><span class="go-t">Relapse: did treatment fail, and what do I do now?</span></summary>
+            <div class="go-panel">
+              <p class="qa-q">Does relapse mean treatment failed?</p>
+              <p>No. About 40 to 60% of people relapse at some point, similar to other long-term health conditions like high blood pressure or asthma. It means the plan needs adjusting, not that you failed.</p>
+              <p class="qa-q">What do I do in the first 24 hours?</p>
+              <ul>
+                <li><strong>Stay safe first.</strong> Your tolerance drops after time off, so the same amount can now cause an overdose. Don't use alone, and keep naloxone nearby.</li>
+                <li><strong>Tell one person.</strong> A counselor, sponsor, doctor, or someone you trust. You don't have to explain everything.</li>
+                <li><strong>Get back in touch with care.</strong> Call your program, or the SAMHSA Helpline at 1-800-662-4357. If you're on MAT, call your prescriber before skipping doses.</li>
+                <li><strong>Be kind to yourself.</strong> Shame makes it harder to come back. One day doesn't erase your progress.</li>
+              </ul>
+              <p class="qa-src">Source: <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery" target="_blank" rel="noopener">National Institute on Drug Abuse</a></p>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><span class="go-t">Sober living: cost, rules, and how long people stay</span></summary>
+            <div class="go-panel">
+              <p class="qa-q">How much does it cost?</p>
+              <p>It varies a lot. Shared houses where residents split rent, like Oxford Houses, are often the cheapest. Staffed homes with more support cost more. Insurance usually doesn't cover rent, so ask about the weekly cost, deposits, and what's included before you move in.</p>
+              <p class="qa-q">What are the house rules?</p>
+              <p>Most homes ask you to stay sober and agree to drug tests, pay rent on time, do chores, go to house meetings, and follow a curfew. Many also expect you to work, go to school, or stay in treatment.</p>
+              <p class="qa-q">How long do people stay?</p>
+              <p>There's usually no set limit. Many people stay several months to a year, until they feel steady enough to live on their own.</p>
+            </div>
           </details>
           <details class="go-item">
             <summary><span class="go-t">What does "aftercare" actually mean?</span></summary>
