@@ -742,6 +742,9 @@
     .ctr-about a { color: #7EE3BE; }
     .ctr-about p { margin: 0 0 12px; }
     [hidden] { display: none !important; }
+    .ctr-share { text-align: center; margin-top: 16px; }
+    .ctr-share img { width: 100%; max-width: 420px; border-radius: 16px; display: block; margin: 0 auto; }
+    .ctr-share .ctr-row { justify-content: center; }
     @media (prefers-reduced-motion: reduce) { .ctr-ring .fg { transition: none; } .ctr-ms li.new { animation: none; } }
   
     /* Language switch */
@@ -830,6 +833,7 @@
           <ul class="ctr-ms" id="ctr-ms" aria-label="Milestones"></ul>
           <p class="ctr-msg" id="ctr-msg"></p>
           <div class="ctr-row">
+            <button type="button" class="ctr-btn" id="ctr-card-btn">Make a share card</button>
             <button type="button" class="ctr-btn ghost" id="ctr-edit">Change date</button>
             <button type="button" class="ctr-btn ghost" id="ctr-restart">I'm starting again</button>
             <button type="button" class="ctr-btn ghost" id="ctr-clear">Clear</button>
@@ -844,12 +848,19 @@
           </div>
           <p class="ctr-private">🔒 Saved only on this device. Clearing your browser data will clear it too.</p>
         </div>
+        <div class="ctr-card ctr-share" id="ctr-share" hidden>
+          <img id="ctr-share-img" alt="Your recovery day card" />
+          <div class="ctr-row"><button type="button" class="ctr-btn" id="ctr-share-btn">Save or share</button></div>
+          <p class="ctr-private">On a phone you can also press and hold the picture to save it.</p>
+        </div>
+
 
         <div class="ctr-about">
           <div class="prose-block">
             <h2>Why count?</h2>
             <p>Seeing your days add up can be a quiet reminder of how far you've come, especially on hard days. Milestones like 30, 90 days and one year are often celebrated in recovery groups, but every single day matters.</p>
             <p>Counting isn't for everyone, and that's okay too. Recovery is more than a number.</p>
+            <p>Need a way to turn down a drink? Try the <a href="say-no.html">Say No Generator</a>.</p>
           </div>
         </div>
 
@@ -888,6 +899,7 @@
             <li><a href="index.html#expect">Common Questions</a></li>
             <li><a href="clinics.html">Find a Clinic</a></li>
             <li><a href="counter.html">Day Counter</a></li>
+            <li><a href="say-no.html">Say No Generator</a></li>
             <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="privacy.html">Privacy</a></li>
@@ -1042,6 +1054,84 @@
   $('ctr-today').addEventListener('click', function () { var v = load() || {}; v.start = ymd(today()); save(v); lastGot = null; render(v, true); });
   $('ctr-pick').addEventListener('click', function () { openSetup(load()); });
   $('ctr-clear').addEventListener('click', function () { if (window.confirm(T.clearQ)) { wipe(); lastGot = null; openSetup(null); } });
+  /* Share card: drawn in the browser, never uploaded anywhere. */
+  var cardBlob = null;
+  var CT = es ? {
+    top: 'MI RECUPERACIÓN', since: 'desde el ', btn: 'Crear tarjeta para compartir', file: 'mis-dias.png', title: 'Mis días en recuperación'
+  } : {
+    top: 'MY RECOVERY', since: 'since ', btn: 'Make a share card', file: 'my-recovery-days.png', title: 'My recovery days'
+  };
+  function wrapLines(x, text, maxW) {
+    var words = text.split(' '), lines = [], line = '';
+    words.forEach(function (w) { var t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function drawCard() {
+    var v = load(); if (!v) return null;
+    var start = parse(v.start), d = Math.max(0, daysBetween(start, today()));
+    var prev = 0, next = null;
+    MS.forEach(function (m) { if (d >= m[0]) prev = m[0]; else if (!next) next = m; });
+    var frac = next ? (d - prev) / (next[0] - prev) : 1;
+    var msg = MSG[0][1]; MSG.forEach(function (m) { if (d >= m[0]) msg = m[1]; });
+    var c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, '#111111'); g.addColorStop(1, '#12291F');
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+    x.textAlign = 'center';
+    x.fillStyle = '#7EE3BE'; x.font = '600 34px "DM Sans", sans-serif';
+    if ('letterSpacing' in x) x.letterSpacing = '6px';
+    x.fillText(CT.top, 540, 170);
+    if ('letterSpacing' in x) x.letterSpacing = '0px';
+    x.lineCap = 'round'; x.lineWidth = 26;
+    x.strokeStyle = 'rgba(255,255,255,0.09)'; x.beginPath(); x.arc(540, 560, 290, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = '#7EE3BE'; x.beginPath(); x.arc(540, 560, 290, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.02, frac)); x.stroke();
+    var num = d.toLocaleString(T.locale), size = 250;
+    do { x.font = '600 ' + size + 'px "Cormorant Garamond", serif'; size -= 10; } while (x.measureText(num).width > 460 && size > 90);
+    x.fillStyle = '#FFFFFF'; x.fillText(num, 540, 600);
+    x.fillStyle = 'rgba(255,255,255,0.85)'; x.font = '500 50px "DM Sans", sans-serif';
+    x.fillText(d === 1 ? T.day : T.days, 540, 690);
+    x.fillStyle = 'rgba(255,255,255,0.8)'; x.font = '400 42px "DM Sans", sans-serif';
+    x.fillText(CT.since + start.toLocaleDateString(T.locale, { month: 'long', day: 'numeric', year: 'numeric' }), 540, 960);
+    x.fillStyle = '#E8FFF6'; x.font = 'italic 500 56px "Cormorant Garamond", serif';
+    wrapLines(x, msg, 860).slice(0, 2).forEach(function (l, i) { x.fillText(l, 540, 1060 + i * 66); });
+    x.font = '600 40px "DM Sans", sans-serif';
+    var a = 'not alone in ', b = 'this', wa = x.measureText(a).width, wb = x.measureText(b).width, sx = 540 - (wa + wb) / 2;
+    x.textAlign = 'left';
+    x.fillStyle = '#FFFFFF'; x.fillText(a, sx, 1265);
+    x.fillStyle = '#7EE3BE'; x.fillText(b, sx + wa, 1265);
+    return c;
+  }
+  $('ctr-card-btn').textContent = CT.btn;
+  $('ctr-card-btn').addEventListener('click', function () {
+    var go = function () {
+      var c = drawCard(); if (!c) return;
+      c.toBlob(function (blob) {
+        cardBlob = blob;
+        var img = $('ctr-share-img'); if (img.src) URL.revokeObjectURL(img.src);
+        img.src = URL.createObjectURL(blob);
+        $('ctr-share').hidden = false;
+        $('ctr-share').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 'image/png');
+    };
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('600 100px "Cormorant Garamond"'), document.fonts.load('italic 500 56px "Cormorant Garamond"'),
+        document.fonts.load('400 40px "DM Sans"'), document.fonts.load('600 40px "DM Sans"')
+      ]).then(go, go);
+    } else go();
+  });
+  $('ctr-share-btn').addEventListener('click', function () {
+    if (!cardBlob) return;
+    var file = new File([cardBlob], CT.file, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: CT.title }).catch(function () {});
+    } else {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(cardBlob); a.download = CT.file;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+  });
+  ['ctr-edit', 'ctr-clear', 'ctr-today'].forEach(function (id) { $(id).addEventListener('click', function () { $('ctr-share').hidden = true; }); });
   var v = load();
   if (v) render(v, true); else { dateIn.value = ymd(today()); }
   /* keep it right if the page stays open past midnight */
