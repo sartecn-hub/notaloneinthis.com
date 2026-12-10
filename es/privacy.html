@@ -773,7 +773,7 @@
 
         <div class="prose-block">
           <h2>Lo que otras empresas pueden ver</h2>
-          <p>El sitio está alojado en GitHub Pages. Las fuentes vienen de Google Fonts y algunas fotos de Unsplash. Como con cualquier sitio web, estos servicios reciben datos básicos como tu dirección IP y tipo de navegador cuando se carga una página, y GitHub puede guardarlos en sus registros por seguridad. Nosotros no los vemos ni los usamos.</p>
+          <p>El sitio está alojado en GitHub Pages. Las fuentes vienen de Google Fonts, algunas fotos de Unsplash y el botón "Tip Us" se carga desde Ko-fi. Como con cualquier sitio web, estos servicios reciben datos básicos como tu dirección IP y tipo de navegador cuando se carga una página, y GitHub puede guardarlos en sus registros por seguridad. Nosotros no los vemos ni los usamos.</p>
         </div>
 
         <div class="prose-block">
@@ -846,6 +846,15 @@
         <em>"No tienes que resolver esto solo."</em>
       </div>
     </div>
+    <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+    <script>
+      kofiWidgetOverlay.draw('notaloneinthis', {
+        'type': 'floating-chat',
+        'floating-chat.donateButton.text': 'Tip Us',
+        'floating-chat.donateButton.background-color': '#5cb85c',
+        'floating-chat.donateButton.text-color': '#fff'
+      });
+    </script>
   </footer>
 
   <script>

@@ -775,7 +775,7 @@
 
         <div class="prose-block">
           <h2>What other companies can see</h2>
-          <p>The site is hosted by GitHub Pages. The fonts come from Google Fonts and some photos come from Unsplash. Like with any website, these services get basic details such as your IP address and browser type when a page loads, and GitHub may keep them in its logs for security. We don't see or use any of it.</p>
+          <p>The site is hosted by GitHub Pages. The fonts come from Google Fonts, some photos come from Unsplash, and the "Tip Us" button is loaded from Ko-fi. Like with any website, these services get basic details such as your IP address and browser type when a page loads, and GitHub may keep them in its logs for security. We don't see or use any of it.</p>
         </div>
 
         <div class="prose-block">
@@ -849,6 +849,15 @@
         <em>"You don't have to figure this out alone."</em>
       </div>
     </div>
+    <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+    <script>
+      kofiWidgetOverlay.draw('notaloneinthis', {
+        'type': 'floating-chat',
+        'floating-chat.donateButton.text': 'Tip Us',
+        'floating-chat.donateButton.background-color': '#5cb85c',
+        'floating-chat.donateButton.text-color': '#fff'
+      });
+    </script>
   </footer>
 
   <script>
