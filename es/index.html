@@ -1332,7 +1332,7 @@
     .boom-glow { position: absolute; z-index: -2; border-radius: 50%; filter: blur(80px); animation: boomFloat 14s ease-in-out infinite alternate; pointer-events: none; }
     .boom-glow.g1 { width: 60vmax; height: 60vmax; top: -28vmax; left: -22vmax; background: #0E9E6E; opacity: 0.55; }
     .boom-glow.g2 { width: 52vmax; height: 52vmax; bottom: -28vmax; right: -18vmax; background: #3B82C4; opacity: 0.45; animation-delay: -5s; }
-    .boom-glow.g3 { width: 28vmax; height: 28vmax; top: 32%; left: 58%; background: #5DE8B8; opacity: 0.22; animation-delay: -9s; }
+    .boom-glow.g3 { width: 34vmax; height: 34vmax; top: 28%; left: 56%; background: #F5A3BF; opacity: 0.32; animation-delay: -9s; }
     @keyframes boomFloat { to { transform: translate3d(7vmax, 5vmax, 0) scale(1.15); } }
 
     .boom-title { margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 700; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.045em; color: #fff; animation: boomShake 0.45s ease-out 0.95s both; }
@@ -1342,7 +1342,7 @@
     .boom-title .bw:nth-child(3) { animation-delay: 1.15s; }
     .boom-sm { font-size: clamp(30px, min(9.5vw, 8.5vh), 100px); }
     .boom-xl { font-size: clamp(84px, min(27vw, 30vh), 300px); margin: 0.02em 0 0.04em; }
-    .boom-grad { display: inline-block; padding: 0 0.04em; background: linear-gradient(100deg, #5DE8B8 0%, #A7F3D0 30%, #7CC4F5 60%, #5DE8B8 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 38px rgba(93,232,184,0.4)); animation: boomShine 5s linear 1.4s infinite; }
+    .boom-grad { display: inline-block; padding: 0 0.04em; background: linear-gradient(100deg, #5DE8B8 0%, #A7F3D0 28%, #F9CFDD 50%, #7CC4F5 72%, #5DE8B8 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 38px rgba(93,232,184,0.4)); animation: boomShine 5s linear 1.4s infinite; }
     @keyframes boomSlam { 0% { opacity: 0; transform: scale(2.4); filter: blur(14px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: scale(1); filter: blur(0); } }
     @keyframes boomShake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-7px, 4px); } 40% { transform: translate(6px, -5px); } 60% { transform: translate(-4px, 3px); } 80% { transform: translate(3px, -2px); } }
     @keyframes boomShine { to { background-position: -220% 0; } }
@@ -1366,6 +1366,7 @@
     .boom-track { display: flex; width: max-content; animation: boomMarquee 30s linear infinite; }
     .boom-track span { white-space: nowrap; padding-right: 28px; font-size: 14px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
     .boom-track b { color: #5DE8B8; font-weight: 700; padding: 0 0 0 28px; }
+    .boom-track span:nth-child(even) b { color: #F5A3BF; }
     @keyframes boomMarquee { to { transform: translateX(-50%); } }
 
     @media (max-width: 600px) {
