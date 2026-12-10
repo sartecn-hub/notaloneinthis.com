@@ -840,7 +840,8 @@
   
     /* Header: same menu everywhere; switch to the menu button before links wrap */
     .nav-links a { white-space: nowrap; }
-    @media (max-width: 1140px) {
+    @media (max-width: 1400px) { .nav { padding: 0 1.25rem; } .nav-links { gap: 18px; } .nav-logo { margin-right: 20px; } .nav > .lang-switch { margin-left: 16px; } }
+    @media (max-width: 1240px) {
       .nav > .nav-links, .nav > .nav-cta { display: none !important; }
       .nav > .nav-hamburger { display: flex !important; }
     }

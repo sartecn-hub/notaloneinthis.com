@@ -709,7 +709,8 @@
   
     /* Header: same menu everywhere; switch to the menu button before links wrap */
     .nav-links a { white-space: nowrap; }
-    @media (max-width: 1140px) {
+    @media (max-width: 1400px) { .nav { padding: 0 1.25rem; } .nav-links { gap: 18px; } .nav-logo { margin-right: 20px; } .nav > .lang-switch { margin-left: 16px; } }
+    @media (max-width: 1240px) {
       .nav > .nav-links, .nav > .nav-cta { display: none !important; }
       .nav > .nav-hamburger { display: flex !important; }
     }
@@ -763,6 +764,28 @@
     .go-panel li { margin-bottom: 8px; line-height: 1.55; }
     .go-panel a { font-weight: 500; }
     @media (prefers-reduced-motion: reduce) { .go-item summary::after { transition: none; } }
+    /* ── DRUG BUTTONS: glowing tiles ── */
+    .content-wrap { grid-template-columns: 1fr; max-width: 860px; }
+    .prose { max-width: none; }
+    .drug-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; gap: 14px; max-width: none; margin-top: 8px; background: none !important; border: 0 !important; padding: 0 !important; backdrop-filter: none !important; }
+    .drug-grid .go-item { position: relative; border: 1px solid rgba(126,227,190,0.22) !important; border-radius: 18px; background: linear-gradient(145deg, rgba(30,70,55,0.55) 0%, rgba(12,30,22,0.85) 100%); box-shadow: 0 6px 18px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06); transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s; overflow: hidden; }
+    .drug-grid .go-item:last-child { border-bottom: 1px solid rgba(126,227,190,0.22) !important; }
+    .drug-grid .go-item::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 80% at 0% 0%, rgba(93,232,184,0.16), transparent 55%); }
+    .drug-grid .go-item:hover { transform: translateY(-3px); border-color: rgba(126,227,190,0.6) !important; box-shadow: 0 10px 26px rgba(0,0,0,0.45), 0 0 0 1px rgba(126,227,190,0.15), 0 0 24px rgba(93,232,184,0.12); }
+    .drug-grid .go-item[open] { grid-column: 1 / -1; transform: none; border-color: rgba(126,227,190,0.6) !important; }
+    .drug-grid .go-item summary { justify-content: flex-start; gap: 16px; padding: 20px 20px; position: relative; }
+    .drug-grid .go-item summary::after { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; border: 1px solid rgba(126,227,190,0.4); }
+    .drug-ico { flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #5DE8B8; background: radial-gradient(circle at 35% 30%, rgba(93,232,184,0.28), rgba(14,158,110,0.12) 70%); border: 1px solid rgba(126,227,190,0.35); box-shadow: 0 0 18px rgba(93,232,184,0.15); transition: transform 0.25s; }
+    .drug-ico svg { width: 26px; height: 26px; }
+    .drug-grid .go-item:hover .drug-ico, .drug-grid .go-item[open] .drug-ico { transform: rotate(-8deg) scale(1.06); }
+    .drug-txt { display: block; min-width: 0; }
+    .drug-grid .go-panel { padding: 0 22px 22px 88px; position: relative; }
+    @media (max-width: 600px) {
+      .drug-grid { grid-template-columns: 1fr; }
+      .drug-grid .go-panel { padding: 0 20px 20px; }
+      .drug-ico { width: 46px; height: 46px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .drug-grid .go-item, .drug-ico { transition: none; } .drug-grid .go-item:hover { transform: none; } }
   </style>
 </head>
 <body>
@@ -774,6 +797,7 @@
     <a href="/" class="nav-logo">not alone in <span>this</span></a>
     <ul class="nav-links" role="list">
       <li><a href="index.html#start">Start Here</a></li>
+      <li><a href="drug-resources.html" class="active">Help by Drug</a></li>
       <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
       <li><a href="index.html#resources">Nationwide Resources</a></li>
       <li><a href="index.html#expect">Common Questions</a></li>
@@ -790,6 +814,7 @@
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
     <a href="index.html#start" onclick="closeMobile()">Start Here</a>
+    <a href="drug-resources.html" onclick="closeMobile()">Help by Drug</a>
     <a href="chicago-resources.html" onclick="closeMobile()">Chicago IL Resources</a>
     <a href="index.html#resources" onclick="closeMobile()">Nationwide Resources</a>
     <a href="index.html#expect" onclick="closeMobile()">Common Questions</a>
@@ -815,9 +840,9 @@
           <div class="ans-calls"><a href="tel:8332346343">Call 833-234-6343</a><a class="alt" href="clinics.html">Find a clinic</a></div>
         </div>
 
-        <div class="going-on">
+        <div class="going-on drug-grid">
           <details class="go-item">
-            <summary><span><span class="go-t">Alcohol</span><span class="go-d">Beer, wine, liquor</span></span></summary>
+            <summary><span class="drug-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3z"/><path d="M12 14v6M8 21h8"/></svg></span><span class="drug-txt"><span class="go-t">Alcohol</span><span class="go-d">Beer, wine, liquor</span></span></summary>
             <div class="go-panel">
               <p>If you drink heavily every day, don't stop all at once on your own. Alcohol withdrawal can cause seizures. A doctor or detox can help you stop safely.</p>
               <ul>
@@ -830,7 +855,7 @@
           </details>
 
           <details class="go-item">
-            <summary><span><span class="go-t">Opioids and fentanyl</span><span class="go-d">Heroin, pain pills, fentanyl</span></span></summary>
+            <summary><span class="drug-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/></svg></span><span class="drug-txt"><span class="go-t">Opioids and fentanyl</span><span class="go-d">Heroin, pain pills, fentanyl</span></span></summary>
             <div class="go-panel">
               <p>Fentanyl is in a lot of street drugs and fake pills. Keep Narcan close. Medication like Suboxone or methadone greatly lowers the risk of a deadly overdose.</p>
               <ul>
@@ -843,7 +868,7 @@
           </details>
 
           <details class="go-item">
-            <summary><span><span class="go-t">Meth and cocaine</span><span class="go-d">Crystal, crack, coke, other uppers</span></span></summary>
+            <summary><span class="drug-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 14h6l-1 8 8-12h-6l1-8z"/></svg></span><span class="drug-txt"><span class="go-t">Meth and cocaine</span><span class="go-d">Crystal, crack, coke, other uppers</span></span></summary>
             <div class="go-panel">
               <p>There's no pill for these yet, but counseling and support groups work. Cocaine and meth can have fentanyl in them, so carry Narcan and test strips.</p>
               <ul>
@@ -855,7 +880,7 @@
           </details>
 
           <details class="go-item">
-            <summary><span><span class="go-t">Weed</span><span class="go-d">Cannabis, vapes, edibles</span></span></summary>
+            <summary><span class="drug-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-6"/><path d="M12 15c-1-4-1-8 0-12 1 4 1 8 0 12z"/><path d="M12 15c-3-1-6-4-7-8 4 1 6 4 7 8zM12 15c3-1 6-4 7-8-4 1-6 4-7 8z"/></svg></span><span class="drug-txt"><span class="go-t">Weed</span><span class="go-d">Cannabis, vapes, edibles</span></span></summary>
             <div class="go-panel">
               <p>Legal doesn't mean easy to cut back. If you keep using more than you planned, or feel off without it, help is out there.</p>
               <ul>
@@ -866,7 +891,7 @@
           </details>
 
           <details class="go-item">
-            <summary><span><span class="go-t">Benzos</span><span class="go-d">Xanax, Klonopin, Valium, Ativan</span></span></summary>
+            <summary><span class="drug-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg></span><span class="drug-txt"><span class="go-t">Benzos</span><span class="go-d">Xanax, Klonopin, Valium, Ativan</span></span></summary>
             <div class="go-panel">
               <p>Never stop benzos suddenly. Like alcohol, quitting cold turkey can cause seizures. Talk to the doctor who prescribed them about tapering down slowly. Mixing benzos with opioids or alcohol raises the risk of overdose.</p>
               <ul>
@@ -877,7 +902,7 @@
           </details>
 
           <details class="go-item">
-            <summary><span><span class="go-t">Nicotine and vaping</span><span class="go-d">Cigarettes, vapes, pouches</span></span></summary>
+            <summary><span class="drug-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h13v3H4z"/><path d="M19 15v3M17 11c0-2 2-2 2-4M14 11c0-2 2-2 2-4"/></svg></span><span class="drug-txt"><span class="go-t">Nicotine and vaping</span><span class="go-d">Cigarettes, vapes, pouches</span></span></summary>
             <div class="go-panel">
               <p>Patches, gum, and coaching all make quitting easier, and they're often free.</p>
               <ul>

@@ -1008,7 +1008,8 @@
   
     /* Header: same menu everywhere; switch to the menu button before links wrap */
     .nav-links a { white-space: nowrap; }
-    @media (max-width: 1140px) {
+    @media (max-width: 1400px) { .nav { padding: 0 1.25rem; } .nav-links { gap: 18px; } .nav-logo { margin-right: 20px; } .nav > .lang-switch { margin-left: 16px; } }
+    @media (max-width: 1240px) {
       .nav > .nav-links, .nav > .nav-cta { display: none !important; }
       .nav > .nav-hamburger { display: flex !important; }
     }
@@ -1044,6 +1045,7 @@
     <a href="/" class="nav-logo">not alone in <span>this</span></a>
     <ul class="nav-links" role="list">
       <li><a href="index.html#start">Start Here</a></li>
+      <li><a href="drug-resources.html">Help by Drug</a></li>
       <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
       <li><a href="index.html#resources">Nationwide Resources</a></li>
       <li><a href="index.html#expect">Common Questions</a></li>
@@ -1060,6 +1062,7 @@
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
     <a href="index.html#start" onclick="closeMobile()">Start Here</a>
+    <a href="drug-resources.html" onclick="closeMobile()">Help by Drug</a>
     <a href="chicago-resources.html" onclick="closeMobile()">Chicago IL Resources</a>
     <a href="index.html#resources" onclick="closeMobile()">Nationwide Resources</a>
     <a href="index.html#expect" onclick="closeMobile()">Common Questions</a>
