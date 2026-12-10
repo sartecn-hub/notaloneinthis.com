@@ -733,6 +733,13 @@
     .ctr-extra p { margin: 0 0 12px; opacity: 0.85; }
     .ctr-extra .ctr-tip { font-size: 14px; opacity: 0.8; margin: 4px 0 0; }
     .ctr-back { text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; color: #E8FFF6; margin: 26px 0 0; }
+    .ctr-look { font-size: 17px; color: #CFF5E6; margin: 0 0 2px; }
+    .ctr-live { font-size: 14px; color: #7EE3BE; margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+    .ctr-share-h { margin: 0 0 6px; font-size: 22px; color: #fff; }
+    .ctr-share-p { margin: 0 auto 16px; max-width: 460px; opacity: 0.85; }
+    .ctr-help { font-size: 14px; opacity: 0.85; margin: 16px auto 0; max-width: 460px; }
+    .ctr .ctr-help a { color: #7EE3BE !important; font-weight: 600; white-space: nowrap; }
+    .ctr a.ctr-btn { text-decoration: none; }
     .ctr-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .ctr-ring circle { fill: none; stroke-width: 10; }
     .ctr-ring .bg { stroke: rgba(255,255,255,0.08); }
@@ -842,11 +849,13 @@
         <div class="ctr-card ctr-show" id="ctr-show" hidden aria-live="polite">
           <div class="ctr-cele" id="ctr-cele" hidden></div>
           <p class="ctr-label" id="ctr-what-out"></p>
+          <p class="ctr-look" id="ctr-look"></p>
           <div class="ctr-ring">
             <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ctr-arc" cx="60" cy="60" r="52"/></svg>
             <div class="ctr-num"><b id="ctr-days">0</b><span id="ctr-unit">días</span></div>
           </div>
           <p class="ctr-sub" id="ctr-since"></p>
+          <p class="ctr-live" id="ctr-live" aria-hidden="true"></p>
           <p class="ctr-next" id="ctr-next"></p>
           <ul class="ctr-ms" id="ctr-ms" aria-label="Metas"></ul>
           <p class="ctr-msg" id="ctr-msg"></p>
@@ -856,6 +865,7 @@
             <button type="button" class="ctr-btn" id="ctr-ck"></button>
             <p class="ctr-ckn" id="ctr-ckn"></p>
           </div>
+          <p class="ctr-help" id="ctr-help"></p>
           <div class="ctr-row">
             <button type="button" class="ctr-btn" id="ctr-card-btn">Crear tarjeta para compartir</button>
             <button type="button" class="ctr-btn ghost" id="ctr-edit">Cambiar fecha</button>
@@ -873,6 +883,8 @@
           <p class="ctr-private">🔒 Se guarda solo en este dispositivo. Si borras los datos de tu navegador, también se borra.</p>
         </div>
         <div class="ctr-card ctr-share" id="ctr-share" hidden>
+          <h3 class="ctr-share-h" id="ctr-share-h"></h3>
+          <p class="ctr-share-p" id="ctr-share-p"></p>
           <img id="ctr-share-img" alt="Tu tarjeta de días en recuperación" />
           <div class="ctr-row"><button type="button" class="ctr-btn" id="ctr-share-btn">Guardar o compartir</button></div>
           <p class="ctr-private">En el teléfono también puedes mantener presionada la imagen para guardarla.</p>
@@ -1280,8 +1292,54 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(X.tellMsg).then(done, fail); else fail();
   });
 
+  /* Live time, encouragement, share copy and a help line. */
+  var Y = es ? {
+    look: 'Mírate. Llevas', shareH: 'Tu historia puede ser el día uno de alguien',
+    shareP: 'Publica tu tarjeta en Instagram o mándala a tu chat. Cuando compartes lo lejos que has llegado, alguien que está batallando ve que sí se puede.',
+    cap: 'Copiar texto para publicar', capDone: '¡Copiado! Pégalo con tu tarjeta.',
+    caption: function (d) { return d.toLocaleString(T.locale) + (d === 1 ? ' día' : ' días') + ' en recuperación. Sigo adelante, un día a la vez. 💚 notaloneinthis.com/es/counter.html'; },
+    live: function (h, m, s) { return h + ' horas · ' + m + ' minutos · ' + s + ' segundos'; },
+    help: ['¿Necesitas hablar con alguien ahora? Llama o textea al ', ' (oprime 2 para español) o llama a la Línea de ayuda de Illinois al ', '.']
+  } : {
+    look: "Look at you. You've been going strong for", shareH: "Your story could be someone's day one",
+    shareP: "Post your card on Instagram or send it to your group chat. When you share how far you've come, someone who's struggling sees that it's possible.",
+    cap: 'Copy a caption', capDone: 'Copied! Paste it with your card.',
+    caption: function (d) { return d.toLocaleString(T.locale) + (d === 1 ? ' day' : ' days') + ' in recovery. Proud of myself and still going. 💚 notaloneinthis.com/counter.html'; },
+    live: function (h, m, s) { return h + ' hours · ' + m + ' minutes · ' + s + ' seconds'; },
+    help: ['Need to talk to someone right now? Call or text ', ' or call the Illinois Helpline at ', '.']
+  };
+  $('ctr-look').textContent = Y.look;
+  $('ctr-share-h').textContent = Y.shareH;
+  $('ctr-share-p').textContent = Y.shareP;
+  (function () {
+    var h = $('ctr-help'), a1 = document.createElement('a'), a2 = document.createElement('a');
+    a1.href = 'tel:988'; a1.textContent = '988'; a2.href = 'tel:8332346343'; a2.textContent = '833-234-6343';
+    h.appendChild(document.createTextNode(Y.help[0])); h.appendChild(a1);
+    h.appendChild(document.createTextNode(Y.help[1])); h.appendChild(a2);
+    h.appendChild(document.createTextNode(Y.help[2]));
+  })();
+  var capBtn = document.createElement('button'), capMsg = document.createElement('p');
+  capBtn.type = 'button'; capBtn.className = 'ctr-btn ghost'; capBtn.textContent = Y.cap;
+  capMsg.className = 'ctr-private'; capMsg.setAttribute('aria-live', 'polite');
+  $('ctr-share-btn').parentNode.appendChild(capBtn);
+  $('ctr-share-btn').parentNode.parentNode.insertBefore(capMsg, $('ctr-share-btn').parentNode.nextSibling);
+  capBtn.addEventListener('click', function () {
+    var v2 = load(); if (!v2) return;
+    var txt = Y.caption(Math.max(0, daysBetween(parse(v2.start), today())));
+    var ok = function () { capMsg.textContent = Y.capDone; }, no = function () { capMsg.textContent = txt; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, no); else no();
+  });
+  function tickLive() {
+    var v2 = load(), el = $('ctr-live');
+    if (!v2 || show.hidden) { el.textContent = ''; return; }
+    var ms = Math.max(0, Date.now() - parse(v2.start).getTime()), f = function (n) { return Math.floor(n).toLocaleString(T.locale); };
+    el.textContent = Y.live(f(ms / 36e5), f(ms / 6e4), f(ms / 1e3));
+  }
+  setInterval(tickLive, 1000);
+
   var v = load();
   if (v) render(v, true); else { dateIn.value = ymd(today()); }
+  tickLive();
   /* keep it right if the page stays open past midnight */
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { var v2 = load(); if (v2 && !show.hidden) render(v2, false); } });
 })();
