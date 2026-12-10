@@ -1294,6 +1294,13 @@
     #mocktail-break .mocktail-open { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; border-radius: 999px !important; padding: 12px 22px 12px 12px !important; background: #CFF5E6 !important; color: #0B5A40 !important; border: 0 !important; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(126,227,190,0.25) !important; transition: transform .2s ease, background .2s ease; }
     #mocktail-break .mocktail-open:hover { background: #E3FAF1 !important; transform: translateY(-1px); }
     @media (max-width: 760px) { #mocktail-break { padding: 0 16px 20px; } }
+    #crisis-break { margin: 0 auto; max-width: 1040px; padding: 0 32px 20px; }
+    #crisis-break .section { border: 1px solid rgba(126,227,190,0.25); border-radius: 16px; background: rgba(126,227,190,0.06); padding: 18px 22px !important; gap: 16px !important; }
+    #crisis-break h2 { font-size: 28px !important; margin-bottom: 4px !important; }
+    #crisis-break .sub { font-size: 16px !important; max-width: 560px !important; }
+    #crisis-break .crisis-open { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; border-radius: 999px !important; padding: 12px 22px 12px 12px !important; background: #CFF5E6 !important; color: #0B5A40 !important; border: 0 !important; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(126,227,190,0.25) !important; transition: transform .2s ease, background .2s ease; }
+    #crisis-break .crisis-open:hover { background: #E3FAF1 !important; transform: translateY(-1px); }
+    @media (max-width: 760px) { #crisis-break { padding: 0 16px 20px; } }
     .mkico { width: 24px; height: 24px; border-radius: 50%; background: #2BB585; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
   
     /* Language switch */
@@ -1503,6 +1510,17 @@
       </div>
     </section>
 
+    <!-- CRISIS CARD TEASER -->
+    <section id="crisis-break" aria-labelledby="crisis-heading">
+      <div class="section breathe-teaser">
+        <div>
+          <h2 id="crisis-heading">Mi tarjeta de crisis</h2>
+          <p class="sub">Tu gente, tus razones y lo que te ayuda, todo en una tarjeta. Imprímela para tu cartera o guárdala en tu teléfono.</p>
+        </div>
+        <a class="btn-primary crisis-open" href="crisis-card.html"><span class="mkico" aria-hidden="true">🌱</span>Hacer mi tarjeta</a>
+      </div>
+    </section>
+
     <!-- MOCKTAIL TEASER -->
     <section id="mocktail-break" aria-labelledby="mocktail-heading">
       <div class="section breathe-teaser">
@@ -1560,6 +1578,7 @@
             <li><a href="clinics.html">Buscar una clínica</a></li>
             <li><a href="tools.html">Herramientas de recuperación</a></li>
             <li><a href="counter.html">Contador de días</a></li>
+            <li><a href="crisis-card.html">Mi tarjeta de crisis</a></li>
             <li><a href="mocktail.html">Generador de mocktails</a></li>
             <li><a href="chicago-resources.html">Recursos en Chicago</a></li>
             <li><a href="about.html">Quiénes somos</a></li>
