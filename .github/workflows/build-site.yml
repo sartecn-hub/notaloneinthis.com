@@ -1,0 +1,42 @@
+name: Sync header, footer and sitemap
+
+# Edit partials/en/*.html or partials/es/*.html (or add a page), push to main,
+# and this copies the shared menu and footer into every page and rebuilds
+# sitemap.xml.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+      - "partials/**"
+      - "scripts/build_site.py"
+      - ".github/workflows/build-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, for each page's last-changed date
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Copy shared parts into every page and rebuild the sitemap
+        run: python scripts/build_site.py
+      - name: Save if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' sitemap.xml
+          git diff --cached --quiet || git commit -m "Sync shared header, footer and sitemap"
+          git push
