@@ -1428,6 +1428,20 @@
       .boom *, .boom-title { animation: none !important; }
     }
   </style>
+
+  <style>
+    /* ── HOME: big cards that lead to each page ── */
+    .home-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 8px; }
+    .home-card { display: flex; flex-direction: column; gap: 10px; padding: 28px 28px 24px; border-radius: 18px; text-decoration: none;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+    .home-card:hover { background: rgba(93,232,184,0.08); border-color: rgba(93,232,184,0.45); transform: translateY(-2px); }
+    .home-card h3 { font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 34px !important; font-weight: 600 !important; line-height: 1.1 !important; color: #fff !important; }
+    .home-card p { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.75); flex: 1; }
+    .home-card .hc-more { font-size: 15px; font-weight: 600; color: #5DE8B8; }
+    .home-extra { margin-top: 26px; font-size: 16px; line-height: 1.9; color: rgba(255,255,255,0.7); }
+    .home-extra a { color: #5DE8B8; }
+    @media (max-width: 768px) { .home-cards { grid-template-columns: 1fr; } .home-card { padding: 22px 20px 20px; } .home-card h3 { font-size: 30px !important; } }
+  </style>
 </head>
 <body>
 
@@ -1437,10 +1451,10 @@
   <nav class="nav" aria-label="Navegación principal">
     <a href="./" class="nav-logo">not alone in <span>this</span></a>
     <ul class="nav-links" role="list">
-      <li><a href="#start">Empieza aquí</a></li>
+      <li><a href="start-here.html">Empieza aquí</a></li>
       <li><a href="chicago-resources.html">Recursos en Chicago</a></li>
-      <li><a href="#resources">Recursos nacionales</a></li>
-      <li><a href="#expect">Preguntas comunes</a></li>
+      <li><a href="resources.html">Recursos nacionales</a></li>
+      <li><a href="questions.html">Preguntas comunes</a></li>
       <li><a href="glossary.html">Glosario</a></li>
       <li><a href="about.html">Quiénes somos</a></li>
     </ul>
@@ -1453,10 +1467,10 @@
 
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Navegación móvil">
-    <a href="#start" onclick="closeMobile()">Empieza aquí</a>
+    <a href="start-here.html" onclick="closeMobile()">Empieza aquí</a>
     <a href="chicago-resources.html" onclick="closeMobile()">Recursos en Chicago</a>
-    <a href="#resources" onclick="closeMobile()">Recursos nacionales</a>
-    <a href="#expect" onclick="closeMobile()">Preguntas comunes</a>
+    <a href="resources.html" onclick="closeMobile()">Recursos nacionales</a>
+    <a href="questions.html" onclick="closeMobile()">Preguntas comunes</a>
     <a href="glossary.html" onclick="closeMobile()">Glosario</a>
     <a href="about.html" onclick="closeMobile()">Quiénes somos</a>
     <a class="nav-cta" href="clinics.html" onclick="closeMobile()">Buscar una clínica</a>
@@ -1489,12 +1503,12 @@
       </p>
       <p class="boom-sub">La adicción es difícil. Encontrar ayuda no debería serlo.</p>
       <div class="boom-btns">
-        <a class="boom-btn go" href="#start">Encuentra tu próximo paso</a>
+        <a class="boom-btn go" href="start-here.html">Encuentra tu próximo paso</a>
         <a class="boom-btn call" href="tel:988">Llama o textea al 988</a>
       </div>
       <p class="boom-fine">Sin recopilación de datos, sin rastreo. El <a href="counter.html">contador de días</a> solo se guarda en tu propio teléfono o computadora. Este sitio no reemplaza a un médico ni a un proveedor de salud. En una emergencia, llama al <a href="tel:911">911</a>. <a href="privacy.html">Privacidad</a></p>
       <a class="boom-cue" href="#intro">Desliza<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
-      <div class="boom-ticker" aria-hidden="true"><div class="boom-track"><span>Gratis<b>✦</b></span><span>Sin juicios<b>✦</b></span><span>Confidencial<b>✦</b></span><span>Sin anuncios<b>✦</b></span><span>Herramientas de recuperación<b>✦</b></span><span>Chicago y todo el país<b>✦</b></span><span>Gratis<b>✦</b></span><span>Sin juicios<b>✦</b></span><span>Confidencial<b>✦</b></span><span>Sin anuncios<b>✦</b></span><span>Herramientas de recuperación<b>✦</b></span><span>Chicago y todo el país<b>✦</b></span></div></div>
+      <div class="boom-ticker" aria-hidden="true"><div class="boom-track"><span>Gratis<b>✦</b></span><span>Sin juicios<b>✦</b></span><span>Confidencial<b>✦</b></span><span>Lenguaje sencillo<b>✦</b></span><span>Herramientas de recuperación<b>✦</b></span><span>Chicago y todo el país<b>✦</b></span><span>Gratis<b>✦</b></span><span>Sin juicios<b>✦</b></span><span>Confidencial<b>✦</b></span><span>Lenguaje sencillo<b>✦</b></span><span>Herramientas de recuperación<b>✦</b></span><span>Chicago y todo el país<b>✦</b></span></div></div>
     </section>
 
     <!-- HERO -->
@@ -1503,27 +1517,19 @@
         <div class="hero-text">
           <h1>No tienes que resolver esto <em>solo.</em></h1>
           <blockquote class="hero-quote">"La adicción no es falta de fuerza de voluntad ni una falla moral. Es una condición del cerebro que cambia cómo las personas piensan, sienten y toman decisiones."<cite>Not Alone In This</cite></blockquote>
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <div class="hs-num">48M</div>
-              <p>personas en EE. UU. tuvieron un trastorno por uso de sustancias en 2024. Eso es más o menos 1 de cada 6 personas de 12 años o más.</p>
-              <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Fuente: SAMHSA, 2024</a>
-            </div>
-            <div class="hero-stat">
-              <div class="hs-num">74%</div>
-              <p>de los adultos que han tenido un problema con las drogas o el alcohol dicen que están en recuperación o ya se recuperaron.</p>
-              <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Fuente: SAMHSA, 2024</a>
-            </div>
-          </div>
           <div class="hero-btns">
-            <a class="btn-primary" href="#start">¿Por dónde empiezo?</a>
+            <a class="btn-primary" href="start-here.html">¿Por dónde empiezo?</a>
             <a class="btn-outline" href="clinics.html">Buscar tratamiento cerca de mí</a>
           </div>
         </div>
         <div class="hero-side">
           <p class="hero-note">Apoyo gratuito y en palabras sencillas sobre drogas y alcohol en Chicago. Me alegra que estés aquí. <span class="lead-sig">– Cara</span></p>
         <div class="hero-panel" role="complementary" aria-label="Recursos de crisis">
-          <div class="panel-label">¿Estás en crisis ahora mismo?</div>
+          <div class="panel-label">¿Necesitas ayuda ahora?</div>
+          <div class="crisis-line">
+            <span class="cl-name">¿Alguien tiene una sobredosis?</span>
+            <a class="cl-num" href="tel:911">Llama al 911</a>
+          </div>
           <div class="crisis-line">
             <span class="cl-name">Línea de ayuda de SAMHSA (en español)</span>
             <a class="cl-num" href="tel:18006624357">1-800-662-4357</a>
@@ -1547,197 +1553,20 @@
 
     <div class="ombre-down" aria-hidden="true"></div>
 
-    <!-- START HERE -->
-    <section id="start" aria-labelledby="start-heading">
+    <!-- WHERE TO GO -->
+    <section id="paths" aria-labelledby="paths-heading">
       <div class="section">
-        <h2 id="start-heading">¿Qué está pasando?</h2>
-        <p class="sub">Elige lo que más se acerque. Lo que elijas se queda en este dispositivo y nadie más lo ve.</p>
-        <div class="going-on">
-          <details class="go-item go-urgent">
-            <summary><span><span class="go-t">Alguien podría estar teniendo una sobredosis</span><span class="go-d">Qué hacer en los próximos minutos</span></span></summary>
-            <div class="go-panel">
-              <p><strong>Señales:</strong> no despierta aunque le grites o le frotes el pecho, respira lento, no respira, o hace un ruido como ronquido o gorgoteo, o tiene los labios o las puntas de los dedos azules o grises.</p>
-              <ul class="go-check">
-                <li><label><input type="checkbox"><span><strong>Llama al <a href="tel:911">911</a>.</strong> Di "alguien no está respirando" y da la dirección.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Dale Narcan</strong> si lo tienes. Un disparo en una fosa nasal.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Acuéstala de lado</strong> para que no se ahogue.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Espera de 2 a 3 minutos.</strong> ¿No hay cambio? Dale un segundo disparo en la otra fosa nasal.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Quédate con la persona</strong> hasta que llegue ayuda. El efecto del Narcan se puede pasar.</span></label></li>
-              </ul>
-              <p class="go-small">La ley de Illinois protege de algunos cargos por drogas a quien llama al 911 por una sobredosis. Pide Narcan gratis por correo en <a href="https://nextdistro.org" target="_blank" rel="noopener">nextdistro.org</a>.</p>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span><span class="go-t">Me preocupa lo que bebo o las drogas que uso</span><span class="go-d">Tus opciones y cómo empezar</span></span></summary>
-            <div class="go-panel">
-              <ol>
-                <li><strong>Haz una sola llamada.</strong> La Línea de ayuda de Illinois, <a href="tel:8332346343">833-234-6343</a>, es gratis, privada y está abierta 24/7. No necesitas seguro médico.</li>
-                <li><strong>Escucha tus opciones.</strong> Desintoxicación, tratamiento donde vives un tiempo, programas de día, o medicamentos que tomas en casa.</li>
-                <li><strong>Elige lo que funcione para tu vida.</strong> Muchos programas de Chicago aceptan Medicaid o no cobran nada.</li>
-              </ol>
-              <a class="go-more" href="#expect">Qué pasa cuando pides ayuda →</a>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span><span class="go-t">Me preocupa alguien que quiero</span><span class="go-d">Qué decir, y apoyo para ti</span></span></summary>
-            <div class="go-panel">
-              <ul>
-                <li><strong>Escoge un momento tranquilo,</strong> no cuando esté usando ni justo después de una pelea.</li>
-                <li><strong>Empieza con "yo".</strong> "Yo he estado preocupado por ti" se recibe mejor que "Tú necesitas ayuda".</li>
-                <li><strong>Ten Narcan en casa</strong> si podría haber opioides de por medio. Es gratis por correo.</li>
-                <li><strong>Busca apoyo para ti.</strong> Al-Anon y NAMI Chicago (<a href="tel:3125630445">312-563-0445</a>) tienen grupos para familias.</li>
-              </ul>
-              <a class="go-more" href="#families">Recursos para familias →</a>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span><span class="go-t">Estoy en recuperación y quiero seguir conectado</span><span class="go-d">Reuniones, diversión sin alcohol ni drogas, y recaídas</span></span></summary>
-            <div class="go-panel">
-              <ul>
-                <li><strong>Reuniones todos los días.</strong> AA de Chicago tiene más de 1,000 por semana. Llama al <a href="tel:3123461475">312-346-1475</a> para encontrar una cerca de ti. Para reuniones en español, llama a la Oficina Intergrupal al <a href="tel:7734896438">773-489-6438</a>.</li>
-                <li><strong>¿Los 12 pasos no son para ti?</strong> SMART Recovery y Recovery Dharma se reúnen en Chicago y en línea.</li>
-                <li><strong>Cosas que hacer sin alcohol ni drogas.</strong> The Phoenix ofrece ejercicio y eventos gratis por toda la ciudad.</li>
-                <li><strong>Si recaíste,</strong> eso no borra tu progreso. Cuéntaselo a alguien hoy.</li>
-              </ul>
-              <a class="go-more" href="chicago-resources.html#peer">Reuniones y grupos en Chicago →</a>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span><span class="go-t">Busco ayuda en Chicago</span><span class="go-d">Lugares gratis y de bajo costo en el condado de Cook</span></span></summary>
-            <div class="go-panel">
-              <p>Tratamiento gratis, reuniones de AA, reducción de daños, ayuda con vivienda y recursos en español, ordenados según lo que necesitas.</p>
-              <a class="go-more" href="chicago-resources.html">Recursos en Chicago →</a>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span><span class="go-t">Solo tengo preguntas</span><span class="go-d">Palabras como desintoxicación, IOP y MAT, explicadas</span></span></summary>
-            <div class="go-panel">
-              <ul>
-                <li><strong>Desintoxicación (detox):</strong> sacar la sustancia de tu cuerpo de forma segura, muchas veces con ayuda médica. Es un primer paso, no todo el tratamiento.</li>
-                <li><strong>IOP:</strong> tratamiento unas horas al día, unos días a la semana, mientras vives en casa.</li>
-                <li><strong>MAT:</strong> medicamentos como Suboxone o Vivitrol junto con consejería. Funciona, y no es "cambiar una adicción por otra".</li>
-              </ul>
-              <a class="go-more" href="glossary.html">Ver el glosario completo →</a>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span><span class="go-t">Estoy bien y solo quiero algunas herramientas</span><span class="go-d">Pequeñas ayudas gratis para la recuperación de cada día</span></span></summary>
-            <div class="go-panel">
-              <ul>
-                <li><a href="counter.html"><strong>Contador de días:</strong></a> mira cómo se suman tus días y marca tu check-in diario.</li>
-                <li><a href="mocktail.html"><strong>Generador de mocktails:</strong></a> algo rico para tomar en tu próxima fiesta.</li>
-                <li><a href="#breathe-break" onclick="var b=document.getElementById('breathe-open'); if (b) { b.click(); return false; }"><strong>Respira conmigo:</strong></a> 30 segundos para calmarte cuando todo se siente pesado.</li>
-              </ul>
-              <a class="go-more" href="counter.html">Empieza tu contador de días →</a>
-            </div>
-          </details>
+        <h2 id="paths-heading">¿A dónde quieres ir?</h2>
+        <p class="sub">Cada tema tiene ahora su propia página, para que vayas directo a lo que necesitas.</p>
+        <div class="home-cards">
+          <a class="home-card" href="start-here.html"><h3>Empieza aquí</h3><p>Cuéntame qué está pasando y te muestro un próximo paso. Sobredosis, preocupación por tu consumo, familia, recuperación.</p><span class="hc-more">Ver más →</span></a>
+          <a class="home-card" href="resources.html"><h3>Recursos nacionales</h3><p>Líneas de ayuda, buscadores de tratamiento, Narcan gratis y grupos de apoyo, con una nota sencilla sobre cada uno.</p><span class="hc-more">Ver más →</span></a>
+          <a class="home-card" href="questions.html"><h3>Preguntas comunes</h3><p>Cómo es la desintoxicación, cómo funciona el Narcan, qué hacer después de una recaída y lo que dice la investigación.</p><span class="hc-more">Ver más →</span></a>
+          <a class="home-card" href="tools.html"><h3>Herramientas</h3><p>Una pausa para respirar, un contador de días privado e ideas de mocktails.</p><span class="hc-more">Ver más →</span></a>
         </div>
+        <p class="home-extra">También aquí: <a href="chicago-resources.html">Recursos en Chicago</a> · <a href="glossary.html">Glosario de palabras como desintoxicación, IOP y MAT</a> · <a href="clinics.html">Buscar una clínica en el condado de Cook</a></p>
       </div>
     </section>
-
-
-    <!-- BREATHE BREAK -->
-    <section id="breathe-break" aria-labelledby="breathe-heading">
-      <div class="section breathe-teaser">
-        <div>
-          <h2 id="breathe-heading">¿Necesitas un minuto?</h2>
-          <p class="sub">Tómate 30 segundos y respira conmigo. Toca empezar, sigue el círculo y deja que tus hombros se relajen.</p>
-        </div>
-        <button type="button" class="btn-primary breathe-open" id="breathe-open"><span class="bdot" aria-hidden="true"></span>Respira conmigo</button>
-      </div>
-    </section>
-
-    <!-- COUNTER TEASER -->
-    <section id="counter-break" aria-labelledby="counter-heading">
-      <div class="section breathe-teaser">
-        <div>
-          <h2 id="counter-heading">Cuenta tus días</h2>
-          <p class="sub">Un contador privado de días en recuperación, con metas. Se queda en tu teléfono y en ningún otro lugar.</p>
-        </div>
-        <a class="btn-primary counter-open" href="counter.html"><span class="cnum" aria-hidden="true">1</span>Empezar mi contador</a>
-      </div>
-    </section>
-
-    <!-- MOCKTAIL TEASER -->
-    <section id="mocktail-break" aria-labelledby="mocktail-heading">
-      <div class="section breathe-teaser">
-        <div>
-          <h2 id="mocktail-heading">¿Algo rico para brindar?</h2>
-          <p class="sub">Elige un estilo y te damos una bebida sin alcohol fácil de hacer. Perfecta para las fiestas.</p>
-        </div>
-        <a class="btn-primary mocktail-open" href="mocktail.html"><span class="mkico" aria-hidden="true">🍹</span>Dame un mocktail</a>
-      </div>
-    </section>
-
-    <div class="breathe-overlay" id="breathe-overlay" role="dialog" aria-modal="true" aria-labelledby="breathe-word" hidden>
-      <div class="breathe-water" aria-hidden="true"><svg class="wave w2" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 Q150 5 300 45 T600 45 T900 45 T1200 45 V90 H0 Z" fill="rgba(126,227,190,0.25)"/></svg><svg class="wave w1" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 Q150 5 300 45 T600 45 T900 45 T1200 45 V90 H0 Z" fill="rgba(46,170,130,0.45)"/></svg><div class="fill"></div></div>
-      <button type="button" class="breathe-close" id="breathe-close" aria-label="Cerrar">×</button>
-      <div class="breathe-stage">
-        <div class="breathe-circle" id="breathe-circle"></div>
-        <p class="breathe-word" id="breathe-word" aria-live="polite">Ponte cómodo</p>
-        <p class="breathe-count" id="breathe-count"></p>
-      </div>
-      <button type="button" class="btn-outline breathe-done" id="breathe-done" hidden>Ya terminé</button>
-    </div>
-
-    <!-- PHOTO FEATURE ROW -->
-    <div class="photo-feature" aria-hidden="true">
-      <a class="photo-feature-card" href="chicago-resources.html">
-        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=700&q=70&auto=format&fit=crop" alt="Horizonte de Chicago" loading="lazy" />
-        <div class="pf-overlay">
-          <h4>Recursos en Chicago</h4>
-          <p>Tratamiento local gratis, reuniones de AA y reducción de daños en el condado de Cook</p>
-        </div>
-      </a>
-      <a class="photo-feature-card" href="glossary.html">
-        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=700&q=70&auto=format&fit=crop" alt="Libro abierto" loading="lazy" />
-        <div class="pf-overlay">
-          <h4>Glosario en palabras sencillas</h4>
-          <p>MAT, IOP, trastornos concurrentes: explicado sin palabras complicadas</p>
-        </div>
-      </a>
-    </div>
-
-    <!-- FACTS -->
-    <section id="facts" aria-labelledby="facts-heading">
-      <div class="section">
-        <h2 id="facts-heading">Lo que dice la investigación</h2>
-        <p class="sub">La adicción es común, tiene tratamiento, y la gente se recupera. Aquí están las pruebas.</p>
-        <div class="facts-grid">
-          <div class="fact">
-            <p class="fact-big">1 de cada 5</p>
-            <p>personas que necesitaban tratamiento para la adicción en 2024 lo recibieron.</p>
-            <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Encuesta Nacional sobre el Uso de Drogas y la Salud de SAMHSA, 2024</a>
-          </div>
-          <div class="fact">
-            <p class="fact-big">40–60%</p>
-            <p>de las personas en tratamiento por adicción tienen una recaída. Es casi igual que en personas tratadas por presión alta o asma (50–70%). Una recaída significa que hay que ajustar el tratamiento, no que falló.</p>
-            <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery" target="_blank" rel="noopener">Instituto Nacional sobre el Abuso de Drogas (NIDA)</a>
-          </div>
-          <div class="fact">
-            <p class="fact-big">59%</p>
-            <p>menos muertes por sobredosis en personas que toman metadona después de una sobredosis, y 38% menos con buprenorfina (Suboxone). Los medicamentos salvan vidas.</p>
-            <a href="https://www.nih.gov/news-events/news-releases/methadone-buprenorphine-reduce-risk-death-after-opioid-overdose" target="_blank" rel="noopener">Institutos Nacionales de la Salud (NIH), 2018</a>
-          </div>
-          <div class="fact">
-            <p class="fact-big">17%</p>
-            <p>de las personas con trastorno por uso de opioides recibieron medicamento para tratarlo en 2024, aunque es uno de los tratamientos más eficaces que existen.</p>
-            <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Encuesta Nacional sobre el Uso de Drogas y la Salud de SAMHSA, 2024</a>
-          </div>
-          <div class="fact">
-            <p class="fact-big">1 de cada 3</p>
-            <p>adultos con una enfermedad mental también tuvieron un trastorno por uso de sustancias en 2024. Tratar ambos a la vez funciona mejor.</p>
-            <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Encuesta Nacional sobre el Uso de Drogas y la Salud de SAMHSA, 2024</a>
-          </div>
-          <div class="fact">
-            <p class="fact-big">23.5M</p>
-            <p>adultos en EE. UU. se consideran en recuperación o recuperados. Seguro conoces a algunos.</p>
-            <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Encuesta Nacional sobre el Uso de Drogas y la Salud de SAMHSA, 2024</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
 
     <!-- PHOTO STRIP -->
     <div class="photo-strip" aria-hidden="true">
@@ -1751,135 +1580,6 @@
         <img src="../images/stacked-stones.jpg" alt="" loading="lazy" />
       </div>
     </div>
-
-<!-- RESOURCES -->
-    <section id="resources" aria-labelledby="resources-heading">
-      <div class="section">
-        <div class="two-col">
-          <div>
-            <h2 id="resources-heading">Recursos y herramientas</h2>
-            <p class="sub">Qué es realmente cada herramienta. Sin enlaces a ciegas.</p>
-            <a class="btn-primary" href="clinics.html">Buscar tratamiento cerca de mí →</a>
-          </div>
-          <div class="res-list">
-            <a class="res-item" href="https://www.samhsa.gov/find-help/national-helpline" target="_blank" rel="noopener">
-              <span class="badge">Crisis</span>
-              <div><h4>Línea Nacional de Ayuda de SAMHSA</h4><p>Referidos a tratamiento gratis, confidenciales, 24/7, también en español. Contesta una persona de verdad. No se crea ningún registro. 1-800-662-4357</p></div>
-            </a>
-            <a class="res-item" href="https://findtreatment.gov" target="_blank" rel="noopener">
-              <span class="badge">Tratamiento</span>
-              <div><h4>Buscador de tratamiento de SAMHSA</h4><p>Busca por código postal. Filtra por tipo (desintoxicación, internado, ambulatorio), forma de pago y Medicaid. findtreatment.gov</p></div>
-            </a>
-            <a class="res-item" href="https://www.buppractice.com/find-a-doctor" target="_blank" rel="noopener">
-              <span class="badge">Medicamentos</span>
-              <div><h4>Encuentra un médico que recete buprenorfina</h4><p>Suboxone necesita receta. Muchos proveedores ofrecen telemedicina para que empieces desde casa.</p></div>
-            </a>
-            <a class="res-item" href="https://nextdistro.org" target="_blank" rel="noopener">
-              <span class="badge">Reducción de daños</span>
-              <div><h4>Naloxona gratis de NEXT Distro</h4><p>Narcan por correo, directo a tu puerta. Sin preguntas. Gratis en la mayoría de los estados.</p></div>
-            </a>
-            <a class="res-item" href="https://www.smartrecovery.org" target="_blank" rel="noopener">
-              <span class="badge">Apoyo entre pares</span>
-              <div><h4>SMART Recovery</h4><p>Alternativa a los 12 pasos basada en la ciencia. No hace falta creer en un poder superior. Reuniones en línea y en persona.</p></div>
-            </a>
-            <a class="res-item" id="families" href="https://al-anon.org" target="_blank" rel="noopener">
-              <span class="badge">Para familias</span>
-              <div><h4>Grupos de Familia Al-Anon</h4><p>Para personas cuyos seres queridos tienen problemas con sustancias. Las reuniones se enfocan en tu bienestar. En línea y en persona, también en español.</p></div>
-            </a>
-            <a class="res-item" href="https://www.shatterproof.org" target="_blank" rel="noopener">
-              <span class="badge">Para familias</span>
-              <div><h4>Shatterproof</h4><p>Guías prácticas para familias: qué decir, qué no decir y cómo encontrar tratamiento para tu ser querido (en inglés).</p></div>
-            </a>
-            <a class="res-item" href="https://www.nami.org/Support-Education/Support-Groups" target="_blank" rel="noopener">
-              <span class="badge">Salud mental</span>
-              <div><h4>Grupos de apoyo de NAMI</h4><p>Grupos gratis dirigidos por pares para personas con condiciones de salud mental, incluida la adicción concurrente.</p></div>
-            </a>
-            <a class="res-item" href="https://www.intherooms.com" target="_blank" rel="noopener">
-              <span class="badge">Recuperación en línea</span>
-              <div><h4>In The Rooms</h4><p>Comunidad de recuperación en línea con reuniones virtuales 24/7 de AA, NA y muchos otros programas (mayormente en inglés).</p></div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr />
-
-    <!-- GLOSSARY -->
-
-    <!-- WHAT TO EXPECT -->
-    <section id="expect" aria-labelledby="expect-heading">
-      <div class="section">
-        <h2 id="expect-heading">Preguntas comunes</h2>
-        <p class="sub">Lo desconocido es lo que más detiene a la gente. Esto es lo que puedes esperar.</p>
-        <div class="going-on">
-          <details class="go-item">
-            <summary><span class="go-t">¿Qué pasa cuando llamas a SAMHSA?</span></summary>
-            <div class="go-panel"><p>Contesta una persona de verdad, no un robot. Te preguntarán dónde vives, tu situación y tu seguro. Sin presión, sin crear ningún registro. La llamada es totalmente confidencial, y puedes pedir hablar en español.</p></div>
-          </details>
-          <details class="go-item">
-            <summary><span class="go-t">¿Cómo es una primera cita para Suboxone?</span></summary>
-            <div class="go-panel"><p>Una cita corta sobre tu historial médico y lo que usas ahora. La mayoría de los proveedores pueden recetar el mismo día. Con la telemedicina, en muchos estados puedes empezar desde casa.</p></div>
-          </details>
-          <details class="go-item">
-            <summary><span class="go-t">Desintoxicación: cuánto dura, si duele, y si puedo tener mi teléfono</span></summary>
-            <div class="go-panel">
-              <p class="qa-q">¿Cuánto dura?</p>
-              <p>Normalmente de 3 a 7 días, según lo que usabas, cuánto y por cuánto tiempo. La desintoxicación es el primer paso, no todo el tratamiento, así que el personal te ayudará a planear lo que sigue.</p>
-              <p class="qa-q">¿Duele? ¿Me darán algo?</p>
-              <p>Puede ser incómodo, pero la desintoxicación médica existe para que no tengas que aguantarlo solo. El personal te revisa día y noche y puede darte medicamentos para los síntomas de abstinencia, como buprenorfina o metadona para los opioides y otros medicamentos para el alcohol. Dejar el alcohol o las benzodiacepinas de golpe por tu cuenta puede ser peligroso, así que lo más seguro es desintoxicarte con ayuda médica.</p>
-              <p class="qa-q">¿Puedo tener mi teléfono?</p>
-              <p>Depende del programa. Algunos guardan los teléfonos el primer día o dos, y otros te dejan tenerlo a ciertas horas. Pregunta cuando llames. Es una pregunta normal.</p>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span class="go-t">Naloxona (Narcan): dónde conseguirla y si es segura</span></summary>
-            <div class="go-panel">
-              <p class="qa-q">¿Dónde la consigo gratis?</p>
-              <p>NEXT Distro envía naloxona gratis por correo en Illinois (<a href="https://nextdistro.org" target="_blank" rel="noopener">nextdistro.org</a>). También puedes pedirla en las bibliotecas públicas de Chicago y en programas locales de reducción de daños. El Narcan en aerosol nasal también se vende sin receta en las farmacias.</p>
-              <p class="qa-q">¿Le puede hacer daño a alguien que no tuvo una sobredosis?</p>
-              <p>No. La naloxona solo actúa sobre los opioides. Si la persona no había usado opioides, no le hará daño. Si no estás seguro, dásela y llama al 911.</p>
-              <p class="qa-q">¿Me puedo meter en problemas por usarla?</p>
-              <p>La ley de Illinois protege a quien da naloxona de buena fe. La Ley del Buen Samaritano de Illinois para sobredosis también protege a quien llama al 911 por una sobredosis, y a la persona que la sufre, de cargos por tener una cantidad pequeña de drogas.</p>
-              <p class="qa-src">Fuentes: <a href="https://nida.nih.gov/publications/drugfacts/naloxone" target="_blank" rel="noopener">Instituto Nacional sobre el Abuso de Drogas (NIDA)</a>; Ley de Sustancias Controladas de Illinois, 720 ILCS 570/414</p>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span class="go-t">Recaída: ¿falló el tratamiento y qué hago ahora?</span></summary>
-            <div class="go-panel">
-              <p class="qa-q">¿Una recaída significa que el tratamiento falló?</p>
-              <p>No. Entre el 40 y el 60% de las personas recaen en algún momento, igual que con otras condiciones de salud de largo plazo como la presión alta o el asma. Significa que hay que ajustar el plan, no que fallaste.</p>
-              <p class="qa-q">¿Qué hago en las primeras 24 horas?</p>
-              <ul>
-                <li><strong>Primero, mantente a salvo.</strong> Tu tolerancia baja después de un tiempo sin usar, así que la misma cantidad ahora puede causar una sobredosis. No uses a solas, y ten naloxona cerca.</li>
-                <li><strong>Cuéntaselo a una persona.</strong> Un consejero, tu padrino o madrina, un médico o alguien de confianza. No tienes que explicarlo todo.</li>
-                <li><strong>Vuelve a conectar con tu tratamiento.</strong> Llama a tu programa, o a la Línea de ayuda de SAMHSA al 1-800-662-4357. Si estás en MAT, llama a quien te receta antes de saltarte dosis.</li>
-                <li><strong>Sé amable contigo.</strong> La vergüenza hace más difícil volver. Un día no borra tu progreso.</li>
-              </ul>
-              <p class="qa-src">Fuente: <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery" target="_blank" rel="noopener">Instituto Nacional sobre el Abuso de Drogas (NIDA)</a></p>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span class="go-t">Vivienda sobria: costo, reglas y cuánto tiempo se queda la gente</span></summary>
-            <div class="go-panel">
-              <p class="qa-q">¿Cuánto cuesta?</p>
-              <p>Varía mucho. Las casas compartidas donde los residentes dividen la renta, como las Oxford Houses, suelen ser las más baratas. Las casas con personal y más apoyo cuestan más. El seguro casi nunca cubre la renta, así que pregunta por el costo semanal, el depósito y qué incluye antes de mudarte.</p>
-              <p class="qa-q">¿Cuáles son las reglas de la casa?</p>
-              <p>La mayoría te pide mantenerte sobrio y aceptar pruebas de drogas, pagar la renta a tiempo, hacer tareas, ir a las reuniones de la casa y cumplir un horario de llegada. Muchas también esperan que trabajes, estudies o sigas en tratamiento.</p>
-              <p class="qa-q">¿Cuánto tiempo se queda la gente?</p>
-              <p>Normalmente no hay un límite fijo. Mucha gente se queda de varios meses a un año, hasta que se siente lo bastante estable para vivir por su cuenta.</p>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span class="go-t">¿Qué significa realmente "cuidado posterior" (aftercare)?</span></summary>
-            <div class="go-panel"><p>Terapia ambulatoria, vivienda sobria, apoyo entre pares, citas de seguimiento de MAT. Los primeros 90 días después de salir son los más difíciles, y los buenos programas hacen un plan real para esa etapa.</p></div>
-          </details>
-        </div>
-        <p class="expect-note"><strong>Bueno saber:</strong> cada programa es un poco diferente. Los costos, las reglas, el tiempo de estancia y cosas como el uso del teléfono cambian, así que confirma los detalles cuando llames o contactes al lugar. Está bien hacer todas las preguntas que necesites.</p>
-        <h3 class="more-q-title">Más respuestas para Chicago</h3>
-        <ul class="more-q" role="list"><li><a href="free-narcan-chicago.html">¿Dónde consigo Narcan gratis en Chicago?</a></li><li><a href="illinois-medicaid-rehab.html">¿Medicaid de Illinois cubre la rehabilitación?</a></li><li><a href="detox-no-insurance-chicago.html">¿Cómo entro a desintoxicación sin seguro médico?</a></li><li><a href="suboxone-mat-chicago.html">¿Dónde consigo Suboxone o metadona en Chicago?</a></li></ul>
-      </div>
-    </section>
 
 
     <!-- CTA BAND -->
@@ -1906,20 +1606,21 @@
         <div>
           <h4>Recursos</h4>
           <ul>
-            <li><a href="index.html#resources">Buscar tratamiento</a></li>
-            <li><a href="index.html#resources">Opciones de medicamentos</a></li>
-            <li><a href="index.html#resources">Reducción de daños</a></li>
-            <li><a href="index.html#resources">Apoyo entre pares</a></li>
-            <li><a href="index.html#resources">Salud mental y adicción</a></li>
+            <li><a href="resources.html">Buscar tratamiento</a></li>
+            <li><a href="resources.html">Opciones de medicamentos</a></li>
+            <li><a href="resources.html">Reducción de daños</a></li>
+            <li><a href="resources.html">Apoyo entre pares</a></li>
+            <li><a href="resources.html">Salud mental y adicción</a></li>
           </ul>
         </div>
         <div>
           <h4>Sitio</h4>
           <ul>
-            <li><a href="index.html#start">Empieza aquí</a></li>
+            <li><a href="start-here.html">Empieza aquí</a></li>
             <li><a href="glossary.html">Glosario</a></li>
-            <li><a href="index.html#expect">Preguntas comunes</a></li>
+            <li><a href="questions.html">Preguntas comunes</a></li>
             <li><a href="clinics.html">Buscar una clínica</a></li>
+            <li><a href="tools.html">Herramientas</a></li>
             <li><a href="counter.html">Contador de días</a></li>
             <li><a href="mocktail.html">Generador de mocktails</a></li>
             <li><a href="chicago-resources.html">Recursos en Chicago</a></li>

@@ -79,8 +79,29 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/privacy.html" />
   </url>
   <url>
+    <loc>https://notaloneinthis.com/questions.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notaloneinthis.com/questions.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/questions.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/questions.html" />
+  </url>
+  <url>
+    <loc>https://notaloneinthis.com/resources.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notaloneinthis.com/resources.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/resources.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/resources.html" />
+  </url>
+  <url>
     <loc>https://notaloneinthis.com/say-no.html</loc>
     <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://notaloneinthis.com/start-here.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notaloneinthis.com/start-here.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/start-here.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/start-here.html" />
   </url>
   <url>
     <loc>https://notaloneinthis.com/suboxone-mat-chicago.html</loc>
@@ -88,6 +109,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://notaloneinthis.com/suboxone-mat-chicago.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/suboxone-mat-chicago.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/suboxone-mat-chicago.html" />
+  </url>
+  <url>
+    <loc>https://notaloneinthis.com/tools.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notaloneinthis.com/tools.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/tools.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/tools.html" />
   </url>
   <url>
     <loc>https://notaloneinthis.com/es/about.html</loc>
@@ -167,10 +195,38 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/privacy.html" />
   </url>
   <url>
+    <loc>https://notaloneinthis.com/es/questions.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notaloneinthis.com/questions.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/questions.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/questions.html" />
+  </url>
+  <url>
+    <loc>https://notaloneinthis.com/es/resources.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notaloneinthis.com/resources.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/resources.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/resources.html" />
+  </url>
+  <url>
+    <loc>https://notaloneinthis.com/es/start-here.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notaloneinthis.com/start-here.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/start-here.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/start-here.html" />
+  </url>
+  <url>
     <loc>https://notaloneinthis.com/es/suboxone-mat-chicago.html</loc>
     <lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://notaloneinthis.com/suboxone-mat-chicago.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/suboxone-mat-chicago.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/suboxone-mat-chicago.html" />
+  </url>
+  <url>
+    <loc>https://notaloneinthis.com/es/tools.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://notaloneinthis.com/tools.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/tools.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/tools.html" />
   </url>
 </urlset>

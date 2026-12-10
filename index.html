@@ -1428,6 +1428,20 @@
       .boom *, .boom-title { animation: none !important; }
     }
   </style>
+
+  <style>
+    /* ── HOME: big cards that lead to each page ── */
+    .home-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 8px; }
+    .home-card { display: flex; flex-direction: column; gap: 10px; padding: 28px 28px 24px; border-radius: 18px; text-decoration: none;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+    .home-card:hover { background: rgba(93,232,184,0.08); border-color: rgba(93,232,184,0.45); transform: translateY(-2px); }
+    .home-card h3 { font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 34px !important; font-weight: 600 !important; line-height: 1.1 !important; color: #fff !important; }
+    .home-card p { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,0.75); flex: 1; }
+    .home-card .hc-more { font-size: 15px; font-weight: 600; color: #5DE8B8; }
+    .home-extra { margin-top: 26px; font-size: 16px; line-height: 1.9; color: rgba(255,255,255,0.7); }
+    .home-extra a { color: #5DE8B8; }
+    @media (max-width: 768px) { .home-cards { grid-template-columns: 1fr; } .home-card { padding: 22px 20px 20px; } .home-card h3 { font-size: 30px !important; } }
+  </style>
 </head>
 <body>
 
@@ -1437,10 +1451,10 @@
   <nav class="nav" aria-label="Main navigation">
     <a href="/" class="nav-logo">not alone in <span>this</span></a>
     <ul class="nav-links" role="list">
-      <li><a href="#start">Start Here</a></li>
+      <li><a href="start-here.html">Start Here</a></li>
       <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
-      <li><a href="#resources">Nationwide Resources</a></li>
-      <li><a href="#expect">Common Questions</a></li>
+      <li><a href="resources.html">Nationwide Resources</a></li>
+      <li><a href="questions.html">Common Questions</a></li>
       <li><a href="glossary.html">Glossary</a></li>
       <li><a href="about.html">About</a></li>
     </ul>
@@ -1453,10 +1467,10 @@
 
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
-    <a href="#start" onclick="closeMobile()">Start Here</a>
+    <a href="start-here.html" onclick="closeMobile()">Start Here</a>
     <a href="chicago-resources.html" onclick="closeMobile()">Chicago IL Resources</a>
-    <a href="#resources" onclick="closeMobile()">Nationwide Resources</a>
-    <a href="#expect" onclick="closeMobile()">Common Questions</a>
+    <a href="resources.html" onclick="closeMobile()">Nationwide Resources</a>
+    <a href="questions.html" onclick="closeMobile()">Common Questions</a>
     <a href="glossary.html" onclick="closeMobile()">Glossary</a>
     <a href="about.html" onclick="closeMobile()">About</a>
     <a class="nav-cta" href="clinics.html" onclick="closeMobile()">Find a Clinic</a>
@@ -1489,12 +1503,12 @@
       </p>
       <p class="boom-sub">Addiction is hard. Finding help shouldn't be.</p>
       <div class="boom-btns">
-        <a class="boom-btn go" href="#start">Find my next step</a>
+        <a class="boom-btn go" href="start-here.html">Find my next step</a>
         <a class="boom-btn call" href="tel:988">Call or text 988</a>
       </div>
       <p class="boom-fine">No data collection, no tracking. The <a href="counter.html">Recovery Day Counter</a> only saves on your own phone or computer. This site is not a substitute for a doctor or medical provider. In an emergency, call <a href="tel:911">911</a>. <a href="privacy.html">Privacy</a></p>
       <a class="boom-cue" href="#intro">Scroll<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
-      <div class="boom-ticker" aria-hidden="true"><div class="boom-track"><span>Free<b>✦</b></span><span>No judgment<b>✦</b></span><span>Confidential<b>✦</b></span><span>No ads<b>✦</b></span><span>Recovery tools<b>✦</b></span><span>Chicago + nationwide<b>✦</b></span><span>Free<b>✦</b></span><span>No judgment<b>✦</b></span><span>Confidential<b>✦</b></span><span>No ads<b>✦</b></span><span>Recovery tools<b>✦</b></span><span>Chicago + nationwide<b>✦</b></span></div></div>
+      <div class="boom-ticker" aria-hidden="true"><div class="boom-track"><span>Free<b>✦</b></span><span>No judgment<b>✦</b></span><span>Confidential<b>✦</b></span><span>Plain language<b>✦</b></span><span>Recovery tools<b>✦</b></span><span>Chicago + nationwide<b>✦</b></span><span>Free<b>✦</b></span><span>No judgment<b>✦</b></span><span>Confidential<b>✦</b></span><span>Plain language<b>✦</b></span><span>Recovery tools<b>✦</b></span><span>Chicago + nationwide<b>✦</b></span></div></div>
     </section>
 
     <!-- HERO -->
@@ -1503,27 +1517,19 @@
         <div class="hero-text">
           <h1>You don't have to figure this out <em>alone.</em></h1>
           <blockquote class="hero-quote">"Addiction is not a lack of willpower or a moral failure. It is a brain condition that changes how people think, feel, and make decisions."<cite>Not Alone In This</cite></blockquote>
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <div class="hs-num">48M</div>
-              <p>people in the U.S. had a substance use disorder in 2024. That's about 1 in 6 people age 12 and older.</p>
-              <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Source: SAMHSA, 2024</a>
-            </div>
-            <div class="hero-stat">
-              <div class="hs-num">74%</div>
-              <p>of adults who have had a problem with drugs or alcohol say they are in recovery or have recovered.</p>
-              <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">Source: SAMHSA, 2024</a>
-            </div>
-          </div>
           <div class="hero-btns">
-            <a class="btn-primary" href="#start">Where do I start?</a>
+            <a class="btn-primary" href="start-here.html">Where do I start?</a>
             <a class="btn-outline" href="clinics.html">Find treatment near me</a>
           </div>
         </div>
         <div class="hero-side">
           <p class="hero-note">Free, plain-language support for drugs and alcohol concerns in Chicago. I'm glad you're here. <span class="lead-sig">– Cara</span></p>
         <div class="hero-panel" role="complementary" aria-label="Crisis resources">
-          <div class="panel-label">In crisis right now?</div>
+          <div class="panel-label">Need help now?</div>
+          <div class="crisis-line">
+            <span class="cl-name">Someone overdosing?</span>
+            <a class="cl-num" href="tel:911">Call 911</a>
+          </div>
           <div class="crisis-line">
             <span class="cl-name">SAMHSA Helpline</span>
             <a class="cl-num" href="tel:18006624357">1-800-662-4357</a>
@@ -1547,198 +1553,20 @@
 
     <div class="ombre-down" aria-hidden="true"></div>
 
-    <!-- START HERE -->
-    <section id="start" aria-labelledby="start-heading">
+    <!-- WHERE TO GO -->
+    <section id="paths" aria-labelledby="paths-heading">
       <div class="section">
-        <h2 id="start-heading">What's going on?</h2>
-        <p class="sub">Pick whatever feels closest. Your choices stay on this device and nobody else sees them.</p>
-        <div class="going-on">
-          <details class="go-item go-urgent">
-            <summary><span><span class="go-t">Someone might be overdosing</span><span class="go-d">What to do in the next few minutes</span></span></summary>
-            <div class="go-panel">
-              <p><strong>Signs:</strong> they won't wake up when you shout or rub their chest, their breathing is slow, stopped, or sounds like snoring or gurgling, or their lips or fingertips look blue or gray.</p>
-              <ul class="go-check">
-                <li><label><input type="checkbox"><span><strong>Call <a href="tel:911">911</a>.</strong> Say "someone is not breathing" and give the address.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Give Narcan</strong> if you have it. One spray up one nostril.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Lay them on their side</strong> so they don't choke.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Wait 2 to 3 minutes.</strong> No change? Give a second spray in the other nostril.</span></label></li>
-                <li><label><input type="checkbox"><span><strong>Stay with them</strong> until help arrives. Narcan can wear off.</span></label></li>
-              </ul>
-              <p class="go-small">Illinois law protects people who call 911 for an overdose from some drug charges. Get free Narcan by mail at <a href="https://nextdistro.org" target="_blank" rel="noopener">nextdistro.org</a>.</p>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span><span class="go-t">I'm worried about my drinking or drug use</span><span class="go-d">Your options and how to start</span></span></summary>
-            <div class="go-panel">
-              <ol>
-                <li><strong>Make one call.</strong> The Illinois Helpline at <a href="tel:8332346343">833-234-6343</a> is free, private, and open 24/7. You don't need insurance.</li>
-                <li><strong>Hear your options.</strong> Detox, live-in treatment, day programs, or medication you take at home.</li>
-                <li><strong>Pick what fits your life.</strong> Many Chicago programs take Medicaid or charge nothing.</li>
-              </ol>
-              <a class="go-more" href="#expect">What happens when you reach out →</a>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span><span class="go-t">I'm worried about someone I love</span><span class="go-d">What to say, and support for you</span></span></summary>
-            <div class="go-panel">
-              <ul>
-                <li><strong>Pick a calm moment,</strong> not when they're using or right after a fight.</li>
-                <li><strong>Start with "I".</strong> "I've been worried about you" lands better than "You need help."</li>
-                <li><strong>Keep Narcan at home</strong> if opioids could be involved. It's free by mail.</li>
-                <li><strong>Get support for yourself.</strong> Al-Anon and NAMI Chicago (<a href="tel:3125630445">312-563-0445</a>) have groups for families.</li>
-              </ul>
-              <a class="go-more" href="#families">Family resources →</a>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span><span class="go-t">I'm in recovery and want to stay connected</span><span class="go-d">Meetings, sober fun, and slips</span></span></summary>
-            <div class="go-panel">
-              <ul>
-                <li><strong>Meetings every day.</strong> Chicago AA has over 1,000 a week. Call <a href="tel:3123461475">312-346-1475</a> for one near you.</li>
-                <li><strong>Not into 12-step?</strong> SMART Recovery and Recovery Dharma meet in Chicago and online.</li>
-                <li><strong>Sober things to do.</strong> The Phoenix runs free workouts and events around the city.</li>
-                <li><strong>If you slipped,</strong> it doesn't erase your progress. Tell someone today.</li>
-              </ul>
-              <a class="go-more" href="chicago-resources.html#peer">Chicago meetings and groups →</a>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span><span class="go-t">I'm looking for help in Chicago</span><span class="go-d">Free and low-cost places in Cook County</span></span></summary>
-            <div class="go-panel">
-              <p>Free treatment, AA meetings, harm reduction, housing help, and resources en español, sorted by what you need.</p>
-              <a class="go-more" href="chicago-resources.html">Chicago resources →</a>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span><span class="go-t">I just have questions</span><span class="go-d">Words like detox, IOP and MAT, explained</span></span></summary>
-            <div class="go-panel">
-              <ul>
-                <li><strong>Detox:</strong> getting the substance out of your body safely, often with medical help. It's a first step, not the whole treatment.</li>
-                <li><strong>IOP:</strong> treatment a few hours a day, a few days a week, while you live at home.</li>
-                <li><strong>MAT:</strong> medicine like Suboxone or Vivitrol plus counseling. It works, and it isn't "trading one addiction for another."</li>
-              </ul>
-              <a class="go-more" href="glossary.html">See the full glossary →</a>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span><span class="go-t">I'm doing okay and just want some tools</span><span class="go-d">Free little helpers for everyday recovery</span></span></summary>
-            <div class="go-panel">
-              <ul>
-                <li><a href="counter.html"><strong>Day Counter:</strong></a> watch your days add up and check in daily.</li>
-                <li><a href="say-no.html"><strong>Say No Generator:</strong></a> a line ready for when someone offers you a drink.</li>
-                <li><a href="mocktail.html"><strong>Mocktail Generator:</strong></a> something good to sip at your next party.</li>
-                <li><a href="#breathe-break" onclick="var b=document.getElementById('breathe-open'); if (b) { b.click(); return false; }"><strong>Breathe with me:</strong></a> 30 seconds to reset when things feel like a lot.</li>
-              </ul>
-              <a class="go-more" href="counter.html">Start your day counter →</a>
-            </div>
-          </details>
+        <h2 id="paths-heading">Where would you like to go?</h2>
+        <p class="sub">Everything has its own page now, so you can go straight to what you need.</p>
+        <div class="home-cards">
+          <a class="home-card" href="start-here.html"><h3>Start here</h3><p>Tell me what's going on, and I'll point you to a next step. Overdose help, worry about drinking, family, recovery.</p><span class="hc-more">See more →</span></a>
+          <a class="home-card" href="resources.html"><h3>Nationwide resources</h3><p>Helplines, treatment finders, free Narcan, and support groups, with a plain note on what each one is.</p><span class="hc-more">See more →</span></a>
+          <a class="home-card" href="questions.html"><h3>Common questions</h3><p>What detox is like, how Narcan works, what to do after a relapse, and what the research says.</p><span class="hc-more">See more →</span></a>
+          <a class="home-card" href="tools.html"><h3>Tools</h3><p>A breathing break, a private day counter, a Say No generator, and mocktail ideas.</p><span class="hc-more">See more →</span></a>
         </div>
+        <p class="home-extra">Also here: <a href="chicago-resources.html">Chicago IL resources</a> · <a href="glossary.html">Glossary of words like detox, IOP and MAT</a> · <a href="clinics.html">Find a clinic in Cook County</a></p>
       </div>
     </section>
-
-
-    <!-- BREATHE BREAK -->
-    <section id="breathe-break" aria-labelledby="breathe-heading">
-      <div class="section breathe-teaser">
-        <div>
-          <h2 id="breathe-heading">Need a minute?</h2>
-          <p class="sub">Take 30 seconds and breathe with me. Tap start, follow the circle, and let your shoulders drop.</p>
-        </div>
-        <button type="button" class="btn-primary breathe-open" id="breathe-open"><span class="bdot" aria-hidden="true"></span>Breathe with me</button>
-      </div>
-    </section>
-
-    <!-- COUNTER TEASER -->
-    <section id="counter-break" aria-labelledby="counter-heading">
-      <div class="section breathe-teaser">
-        <div>
-          <h2 id="counter-heading">Count your days</h2>
-          <p class="sub">A private recovery day counter with milestones. It stays on your phone and nowhere else.</p>
-        </div>
-        <a class="btn-primary counter-open" href="counter.html"><span class="cnum" aria-hidden="true">1</span>Start my counter</a>
-      </div>
-    </section>
-
-    <!-- MOCKTAIL TEASER -->
-    <section id="mocktail-break" aria-labelledby="mocktail-heading">
-      <div class="section breathe-teaser">
-        <div>
-          <h2 id="mocktail-heading">Something good to sip</h2>
-          <p class="sub">Pick a vibe and get an easy alcohol-free drink you can make at home. Perfect for the holidays.</p>
-        </div>
-        <a class="btn-primary mocktail-open" href="mocktail.html"><span class="mkico" aria-hidden="true">🍹</span>Get a mocktail</a>
-      </div>
-    </section>
-
-    <div class="breathe-overlay" id="breathe-overlay" role="dialog" aria-modal="true" aria-labelledby="breathe-word" hidden>
-      <div class="breathe-water" aria-hidden="true"><svg class="wave w2" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 Q150 5 300 45 T600 45 T900 45 T1200 45 V90 H0 Z" fill="rgba(126,227,190,0.25)"/></svg><svg class="wave w1" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45 Q150 5 300 45 T600 45 T900 45 T1200 45 V90 H0 Z" fill="rgba(46,170,130,0.45)"/></svg><div class="fill"></div></div>
-      <button type="button" class="breathe-close" id="breathe-close" aria-label="Close">×</button>
-      <div class="breathe-stage">
-        <div class="breathe-circle" id="breathe-circle"></div>
-        <p class="breathe-word" id="breathe-word" aria-live="polite">Get comfortable</p>
-        <p class="breathe-count" id="breathe-count"></p>
-      </div>
-      <button type="button" class="btn-outline breathe-done" id="breathe-done" hidden>I'm done</button>
-    </div>
-
-    <!-- PHOTO FEATURE ROW -->
-    <div class="photo-feature" aria-hidden="true">
-      <a class="photo-feature-card" href="chicago-resources.html">
-        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=700&q=70&auto=format&fit=crop" alt="Chicago skyline" loading="lazy" />
-        <div class="pf-overlay">
-          <h4>Chicago Resources</h4>
-          <p>Free local treatment, AA meetings, and harm reduction in Cook County</p>
-        </div>
-      </a>
-      <a class="photo-feature-card" href="glossary.html">
-        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=700&q=70&auto=format&fit=crop" alt="Open book" loading="lazy" />
-        <div class="pf-overlay">
-          <h4>Plain Language Glossary</h4>
-          <p>MAT, IOP, co-occurring disorder — explained without the jargon</p>
-        </div>
-      </a>
-    </div>
-
-    <!-- FACTS -->
-    <section id="facts" aria-labelledby="facts-heading">
-      <div class="section">
-        <h2 id="facts-heading">What the research says</h2>
-        <p class="sub">Addiction is common, it's treatable, and people get better. Here's the proof.</p>
-        <div class="facts-grid">
-          <div class="fact">
-            <p class="fact-big">1 in 5</p>
-            <p>people who needed addiction treatment in 2024 actually got it.</p>
-            <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">SAMHSA National Survey on Drug Use and Health, 2024</a>
-          </div>
-          <div class="fact">
-            <p class="fact-big">40–60%</p>
-            <p>of people treated for addiction relapse. That's about the same as people treated for high blood pressure or asthma (50–70%). Relapse means treatment needs adjusting, not that it failed.</p>
-            <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery" target="_blank" rel="noopener">National Institute on Drug Abuse</a>
-          </div>
-          <div class="fact">
-            <p class="fact-big">59%</p>
-            <p>fewer overdose deaths among people taking methadone after an overdose, and 38% fewer with buprenorphine (Suboxone). Medication saves lives.</p>
-            <a href="https://www.nih.gov/news-events/news-releases/methadone-buprenorphine-reduce-risk-death-after-opioid-overdose" target="_blank" rel="noopener">National Institutes of Health, 2018</a>
-          </div>
-          <div class="fact">
-            <p class="fact-big">17%</p>
-            <p>of people with opioid use disorder got medication for it in 2024, even though it's one of the most effective treatments we have.</p>
-            <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">SAMHSA National Survey on Drug Use and Health, 2024</a>
-          </div>
-          <div class="fact">
-            <p class="fact-big">1 in 3</p>
-            <p>adults with a mental illness also had a substance use disorder in 2024. Treating both together works best.</p>
-            <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">SAMHSA National Survey on Drug Use and Health, 2024</a>
-          </div>
-          <div class="fact">
-            <p class="fact-big">23.5M</p>
-            <p>adults in the U.S. consider themselves in recovery or recovered. You probably know some of them.</p>
-            <a href="https://www.samhsa.gov/data/sites/default/files/reports/rpt56287/2024-nsduh-annual-national-report.pdf" target="_blank" rel="noopener">SAMHSA National Survey on Drug Use and Health, 2024</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
 
     <!-- PHOTO STRIP -->
     <div class="photo-strip" aria-hidden="true">
@@ -1752,135 +1580,6 @@
         <img src="images/stacked-stones.jpg" alt="" loading="lazy" />
       </div>
     </div>
-
-<!-- RESOURCES -->
-    <section id="resources" aria-labelledby="resources-heading">
-      <div class="section">
-        <div class="two-col">
-          <div>
-            <h2 id="resources-heading">Resources and tools</h2>
-            <p class="sub">What each tool actually is. No blind links.</p>
-            <a class="btn-primary" href="clinics.html">Find treatment near me →</a>
-          </div>
-          <div class="res-list">
-            <a class="res-item" href="https://www.samhsa.gov/find-help/national-helpline" target="_blank" rel="noopener">
-              <span class="badge">Crisis</span>
-              <div><h4>SAMHSA National Helpline</h4><p>Free, confidential, 24/7 treatment referral. A real person answers. No record created. 1-800-662-4357</p></div>
-            </a>
-            <a class="res-item" href="https://findtreatment.gov" target="_blank" rel="noopener">
-              <span class="badge">Treatment</span>
-              <div><h4>SAMHSA Treatment Locator</h4><p>Search by zip code. Filter by type (detox, inpatient, outpatient), payment, and Medicaid. findtreatment.gov</p></div>
-            </a>
-            <a class="res-item" href="https://www.buppractice.com/find-a-doctor" target="_blank" rel="noopener">
-              <span class="badge">Medication</span>
-              <div><h4>Find a Buprenorphine Doctor</h4><p>Suboxone requires a prescription. Many providers offer telehealth you can start from home.</p></div>
-            </a>
-            <a class="res-item" href="https://nextdistro.org" target="_blank" rel="noopener">
-              <span class="badge">Harm Reduction</span>
-              <div><h4>Next Distro Free Naloxone</h4><p>Mail-order Narcan delivered to your door. No questions asked. Free in most states.</p></div>
-            </a>
-            <a class="res-item" href="https://www.smartrecovery.org" target="_blank" rel="noopener">
-              <span class="badge">Peer Support</span>
-              <div><h4>SMART Recovery</h4><p>Science-based alternative to 12-step. No higher power required. Online and in-person meetings.</p></div>
-            </a>
-            <a class="res-item" id="families" href="https://al-anon.org" target="_blank" rel="noopener">
-              <span class="badge">For Families</span>
-              <div><h4>Al-Anon Family Groups</h4><p>For people whose loved ones struggle with substances. Meetings focus on your wellbeing. Online and in-person.</p></div>
-            </a>
-            <a class="res-item" href="https://www.shatterproof.org" target="_blank" rel="noopener">
-              <span class="badge">For Families</span>
-              <div><h4>Shatterproof</h4><p>Practical guides for families: what to say, what not to say, how to find treatment for your loved one.</p></div>
-            </a>
-            <a class="res-item" href="https://www.nami.org/Support-Education/Support-Groups" target="_blank" rel="noopener">
-              <span class="badge">Mental Health</span>
-              <div><h4>NAMI Support Groups</h4><p>Free peer-led groups for people with mental health conditions, including co-occurring addiction.</p></div>
-            </a>
-            <a class="res-item" href="https://www.intherooms.com" target="_blank" rel="noopener">
-              <span class="badge">Online Recovery</span>
-              <div><h4>In The Rooms</h4><p>Online recovery community with 24/7 virtual meetings for AA, NA, and many other programs.</p></div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <hr />
-
-    <!-- GLOSSARY -->
-
-    <!-- WHAT TO EXPECT -->
-    <section id="expect" aria-labelledby="expect-heading">
-      <div class="section">
-        <h2 id="expect-heading">Common questions</h2>
-        <p class="sub">The unknown is what stops most people. Here's what to expect.</p>
-        <div class="going-on">
-          <details class="go-item">
-            <summary><span class="go-t">What happens when you call SAMHSA?</span></summary>
-            <div class="go-panel"><p>A real person answers, not a robot. They'll ask about your location, situation, and insurance. No pressure, no record created. The call is completely confidential.</p></div>
-          </details>
-          <details class="go-item">
-            <summary><span class="go-t">What does a Suboxone intake look like?</span></summary>
-            <div class="go-panel"><p>A short appointment covering your medical history and current use. Most providers can prescribe same day. Telehealth options mean you can start from home in many states.</p></div>
-          </details>
-          <details class="go-item">
-            <summary><span class="go-t">Detox: how long, how painful, and can I keep my phone?</span></summary>
-            <div class="go-panel">
-              <p class="qa-q">How long does it take?</p>
-              <p>Usually about 3 to 7 days, depending on what you were using, how much, and for how long. Detox is the first step, not the whole treatment, so the staff will help you plan what comes next.</p>
-              <p class="qa-q">Is it painful? Will they give me something?</p>
-              <p>It can be uncomfortable, but medical detox exists so you don't have to tough it out. Staff check on you around the clock and can give medication for withdrawal symptoms, like buprenorphine or methadone for opioids and other medicines for alcohol. Stopping alcohol or benzos suddenly on your own can be dangerous, so it's safest to detox with medical help.</p>
-              <p class="qa-q">Can I have my phone?</p>
-              <p>It depends on the program. Some hold phones for the first day or two, and others let you keep them with set times. Ask when you call. It's a normal question.</p>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span class="go-t">Naloxone (Narcan): where to get it, and is it safe to use?</span></summary>
-            <div class="go-panel">
-              <p class="qa-q">Where can I get it free?</p>
-              <p>NEXT Distro mails free naloxone in Illinois (<a href="https://nextdistro.org" target="_blank" rel="noopener">nextdistro.org</a>). You can also ask at Chicago Public Library branches and local harm reduction programs. Narcan nasal spray is also sold over the counter at pharmacies with no prescription.</p>
-              <p class="qa-q">Can it hurt someone who didn't overdose?</p>
-              <p>No. Naloxone only works on opioids. If the person wasn't on opioids, it won't harm them. If you're not sure, give it and call 911.</p>
-              <p class="qa-q">Will I get in trouble for using it?</p>
-              <p>Illinois law protects people who give naloxone in good faith. The Illinois Good Samaritan Overdose Law also protects the person who calls 911 for an overdose, and the person overdosing, from being charged for having a small amount of drugs.</p>
-              <p class="qa-src">Sources: <a href="https://nida.nih.gov/publications/drugfacts/naloxone" target="_blank" rel="noopener">National Institute on Drug Abuse</a>; Illinois Controlled Substances Act, 720 ILCS 570/414</p>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span class="go-t">Relapse: did treatment fail, and what do I do now?</span></summary>
-            <div class="go-panel">
-              <p class="qa-q">Does relapse mean treatment failed?</p>
-              <p>No. About 40 to 60% of people relapse at some point, similar to other long-term health conditions like high blood pressure or asthma. It means the plan needs adjusting, not that you failed.</p>
-              <p class="qa-q">What do I do in the first 24 hours?</p>
-              <ul>
-                <li><strong>Stay safe first.</strong> Your tolerance drops after time off, so the same amount can now cause an overdose. Don't use alone, and keep naloxone nearby.</li>
-                <li><strong>Tell one person.</strong> A counselor, sponsor, doctor, or someone you trust. You don't have to explain everything.</li>
-                <li><strong>Get back in touch with care.</strong> Call your program, or the SAMHSA Helpline at 1-800-662-4357. If you're on MAT, call your prescriber before skipping doses.</li>
-                <li><strong>Be kind to yourself.</strong> Shame makes it harder to come back. One day doesn't erase your progress.</li>
-              </ul>
-              <p class="qa-src">Source: <a href="https://nida.nih.gov/publications/drugs-brains-behavior-science-addiction/treatment-recovery" target="_blank" rel="noopener">National Institute on Drug Abuse</a></p>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span class="go-t">Sober living: cost, rules, and how long people stay</span></summary>
-            <div class="go-panel">
-              <p class="qa-q">How much does it cost?</p>
-              <p>It varies a lot. Shared houses where residents split rent, like Oxford Houses, are often the cheapest. Staffed homes with more support cost more. Insurance usually doesn't cover rent, so ask about the weekly cost, deposits, and what's included before you move in.</p>
-              <p class="qa-q">What are the house rules?</p>
-              <p>Most homes ask you to stay sober and agree to drug tests, pay rent on time, do chores, go to house meetings, and follow a curfew. Many also expect you to work, go to school, or stay in treatment.</p>
-              <p class="qa-q">How long do people stay?</p>
-              <p>There's usually no set limit. Many people stay several months to a year, until they feel steady enough to live on their own.</p>
-            </div>
-          </details>
-          <details class="go-item">
-            <summary><span class="go-t">What does "aftercare" actually mean?</span></summary>
-            <div class="go-panel"><p>Outpatient therapy, sober living, peer support, MAT check-ins. The first 90 days after discharge are the hardest, and good programs build a real plan for this phase.</p></div>
-          </details>
-        </div>
-        <p class="expect-note"><strong>Good to know:</strong> every program is a little different. Costs, rules, length of stay, and things like phone policies vary, so confirm the details when you call or contact the place. It's okay to ask as many questions as you need.</p>
-        <h3 class="more-q-title">More answers for Chicago</h3>
-        <ul class="more-q" role="list"><li><a href="free-narcan-chicago.html">Where can I get free Narcan in Chicago?</a></li><li><a href="illinois-medicaid-rehab.html">Does Illinois Medicaid cover rehab?</a></li><li><a href="detox-no-insurance-chicago.html">How do I get into detox with no insurance?</a></li><li><a href="suboxone-mat-chicago.html">Where can I get Suboxone or methadone in Chicago?</a></li></ul>
-      </div>
-    </section>
 
 
     <!-- CTA BAND -->
@@ -1907,20 +1606,21 @@
         <div>
           <h4>Resources</h4>
           <ul>
-            <li><a href="index.html#resources">Find Treatment</a></li>
-            <li><a href="index.html#resources">Medication Options</a></li>
-            <li><a href="index.html#resources">Harm Reduction</a></li>
-            <li><a href="index.html#resources">Peer Support</a></li>
-            <li><a href="index.html#resources">Mental Health + Addiction</a></li>
+            <li><a href="resources.html">Find Treatment</a></li>
+            <li><a href="resources.html">Medication Options</a></li>
+            <li><a href="resources.html">Harm Reduction</a></li>
+            <li><a href="resources.html">Peer Support</a></li>
+            <li><a href="resources.html">Mental Health + Addiction</a></li>
           </ul>
         </div>
         <div>
           <h4>Site</h4>
           <ul>
-            <li><a href="index.html#start">Start Here</a></li>
+            <li><a href="start-here.html">Start Here</a></li>
             <li><a href="glossary.html">Glossary</a></li>
-            <li><a href="index.html#expect">Common Questions</a></li>
+            <li><a href="questions.html">Common Questions</a></li>
             <li><a href="clinics.html">Find a Clinic</a></li>
+            <li><a href="tools.html">Tools</a></li>
             <li><a href="counter.html">Day Counter</a></li>
             <li><a href="say-no.html">Say No Generator</a></li>
             <li><a href="mocktail.html">Mocktail Generator</a></li>
