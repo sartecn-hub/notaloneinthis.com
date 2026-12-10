@@ -720,13 +720,25 @@
     .ctr-err { color: #FFB4A8; font-size: 15px; margin: 8px 0 0; min-height: 1em; }
     .ctr-show { text-align: center; }
     .ctr-label { font-size: 14px; letter-spacing: 1.6px; text-transform: uppercase; color: #7EE3BE; font-weight: 600; margin: 0 0 6px; }
-    .ctr-ring { position: relative; width: 220px; height: 220px; margin: 8px auto 10px; }
+    .ctr-ring { position: relative; width: 270px; height: 270px; margin: 8px auto 10px; }
+    .ctr-cele { margin: 0 0 18px; padding: 12px 16px; border-radius: 14px; background: linear-gradient(90deg, rgba(126,227,190,0.22), rgba(124,200,242,0.18)); color: #E8FFF6; font-weight: 600; }
+    .ctr-daily { margin: 18px auto 4px; max-width: 460px; padding: 18px; border-radius: 16px; background: rgba(0,0,0,0.22); border: 1px solid rgba(126,227,190,0.18); }
+    .ctr-daily .k { font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: #7EE3BE; font-weight: 600; margin: 0 0 4px; }
+    .ctr-daily .q { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 23px; line-height: 1.35; color: #fff; margin: 0 0 16px; }
+    .ctr-ckn { font-size: 15px; line-height: 1.35; opacity: 0.88; margin: 12px 0 0; }
+    .ctr-ckn b { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 600; color: #7EE3BE; margin-right: 6px; vertical-align: -5px; }
+    .ctr-btn.done { background: rgba(126,227,190,0.14); color: #CFF5E6; box-shadow: none; cursor: default; transform: none; }
+    .ctr-extra { margin-top: 16px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .ctr-extra h3 { margin: 0 0 6px; font-size: 20px; color: #fff; }
+    .ctr-extra p { margin: 0 0 12px; opacity: 0.85; }
+    .ctr-extra .ctr-tip { font-size: 14px; opacity: 0.8; margin: 4px 0 0; }
+    .ctr-back { text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; color: #E8FFF6; margin: 26px 0 0; }
     .ctr-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
     .ctr-ring circle { fill: none; stroke-width: 10; }
     .ctr-ring .bg { stroke: rgba(255,255,255,0.08); }
     .ctr-ring .fg { stroke: #7EE3BE; stroke-linecap: round; transition: stroke-dashoffset 1.2s ease; }
     .ctr-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .ctr-num b { font-family: 'Cormorant Garamond', serif; font-size: 72px; line-height: 1; font-weight: 600; color: #fff; }
+    .ctr-num b { font-family: 'Cormorant Garamond', serif; font-size: 104px; line-height: 1; font-weight: 600; color: #fff; text-shadow: 0 0 32px rgba(126,227,190,0.4); }
     .ctr-num span { font-size: 16px; opacity: 0.85; margin-top: 4px; }
     .ctr-sub { font-size: 17px; opacity: 0.9; margin: 0 0 4px; }
     .ctr-next { font-size: 15px; opacity: 0.75; margin: 0 0 18px; }
@@ -828,6 +840,7 @@
         </div>
 
         <div class="ctr-card ctr-show" id="ctr-show" hidden aria-live="polite">
+          <div class="ctr-cele" id="ctr-cele" hidden></div>
           <p class="ctr-label" id="ctr-what-out"></p>
           <div class="ctr-ring">
             <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="ctr-arc" cx="60" cy="60" r="52"/></svg>
@@ -837,6 +850,12 @@
           <p class="ctr-next" id="ctr-next"></p>
           <ul class="ctr-ms" id="ctr-ms" aria-label="Milestones"></ul>
           <p class="ctr-msg" id="ctr-msg"></p>
+          <div class="ctr-daily">
+            <p class="k" id="ctr-rk"></p>
+            <p class="q" id="ctr-quote"></p>
+            <button type="button" class="ctr-btn" id="ctr-ck"></button>
+            <p class="ctr-ckn" id="ctr-ckn"></p>
+          </div>
           <div class="ctr-row">
             <button type="button" class="ctr-btn" id="ctr-card-btn">Make a share card</button>
             <button type="button" class="ctr-btn ghost" id="ctr-edit">Change date</button>
@@ -859,6 +878,29 @@
           <p class="ctr-private">On a phone you can also press and hold the picture to save it.</p>
         </div>
 
+
+        <div id="ctr-more" hidden>
+          <div class="ctr-extra">
+            <div class="ctr-card">
+              <h3 id="ctr-tell-h"></h3>
+              <p id="ctr-tell-p"></p>
+              <button type="button" class="ctr-btn ghost" id="ctr-tell"></button>
+              <p class="ctr-tip" id="ctr-tell-msg" aria-live="polite"></p>
+            </div>
+            <div class="ctr-card">
+              <h3 id="ctr-home-h"></h3>
+              <p id="ctr-home-p"></p>
+              <p class="ctr-tip" id="ctr-home-ios"></p>
+              <p class="ctr-tip" id="ctr-home-and"></p>
+            </div>
+            <div class="ctr-card" id="ctr-give" hidden>
+              <h3 id="ctr-give-h"></h3>
+              <p id="ctr-give-p"></p>
+              <a class="ctr-btn" id="ctr-give-btn" target="_blank" rel="noopener"></a>
+            </div>
+          </div>
+          <p class="ctr-back" id="ctr-back"></p>
+        </div>
 
         <div class="ctr-about">
           <div class="prose-block">
@@ -968,13 +1010,13 @@
 (function () {
   var es = (document.documentElement.lang || '').slice(0, 2) === 'es';
   var T = es ? {
-    day: 'día', days: 'días', since: 'Desde el ', next: function (n, l) { return 'Faltan ' + n + (n === 1 ? ' día' : ' días') + ' para ' + l; },
+    day: 'día', days: 'días', since: 'Desde el ', next: function (n, l) { return n === 1 ? '¡Mañana cumples ' + l + '! Vuelve a celebrarlo.' : 'Solo faltan ' + n + ' días para ' + l + '. Tú puedes.'; },
     allDone: 'Has pasado todas las metas de esta lista. Increíble.', future: 'Elige una fecha de hoy o del pasado.', empty: 'Elige una fecha para empezar.',
     wk: function (w, d) { return w + (w === 1 ? ' semana' : ' semanas') + (d ? ' y ' + d + (d === 1 ? ' día' : ' días') : ''); },
     ym: function (y, m) { return (y ? y + (y === 1 ? ' año' : ' años') : '') + (y && m ? ' y ' : '') + (m ? m + (m === 1 ? ' mes' : ' meses') : ''); },
     clearQ: '¿Borrar tu contador de este dispositivo?', locale: 'es-US'
   } : {
-    day: 'day', days: 'days', since: 'Since ', next: function (n, l) { return n + (n === 1 ? ' day' : ' days') + ' until ' + l; },
+    day: 'day', days: 'days', since: 'Since ', next: function (n, l) { return n === 1 ? 'Tomorrow you hit ' + l + '! Come back and celebrate.' : 'Only ' + n + ' days until ' + l + ". You've got this."; },
     allDone: "You've passed every milestone on this list. Amazing.", future: 'Pick today or a date in the past.', empty: 'Pick a date to start.',
     wk: function (w, d) { return w + (w === 1 ? ' week' : ' weeks') + (d ? ', ' + d + (d === 1 ? ' day' : ' days') : ''); },
     ym: function (y, m) { return (y ? y + (y === 1 ? ' year' : ' years') : '') + (y && m ? ', ' : '') + (m ? m + (m === 1 ? ' month' : ' months') : ''); },
@@ -1160,6 +1202,85 @@
     }
   });
   ['ctr-edit', 'ctr-clear', 'ctr-today'].forEach(function (id) { $(id).addEventListener('click', function () { $('ctr-share').hidden = true; }); });
+  /* Daily reminder, check-ins, sharing and support. Check-ins are also saved only in this browser. */
+  var DONATE_URL = ''; /* paste the Ko-fi link here to show the "Help keep this free" box */
+  var X = es ? {
+    rk: 'El recordatorio de hoy', ck: 'Hoy cumplí conmigo 💪', ckDone: '✓ Listo. ¡Nos vemos mañana!',
+    ckn: function (n) { return n === 1 ? 'día que cumpliste contigo' : 'días que cumpliste contigo'; },
+    cele: function (l) { return '🎉 ¡Hoy cumples ' + l + '! Lo lograste. Celébralo y crea tu tarjeta para compartir.'; },
+    tellH: '¿Conoces a alguien que lo necesite?', tellP: 'Compartir el contador no cuesta nada y puede ser el empujón que necesita.',
+    tellBtn: 'Copiar un mensaje para un amigo', copied: '¡Copiado! Pégalo en un mensaje.',
+    tellMsg: 'Hola, he estado usando este contador gratis de días en recuperación y pensé en ti. Sin registro, sin presión. 💚 https://notaloneinthis.com/es/counter.html',
+    homeH: 'Tenlo a un toque', homeP: 'Agrega el contador a tu pantalla de inicio para que tus días te esperen cada mañana.',
+    ios: 'iPhone: toca Compartir y luego “Agregar a inicio”.', and: 'Android: toca el menú ⋮ y luego “Agregar a la pantalla principal”.',
+    giveH: 'Ayuda a que siga siendo gratis 💚', giveP: 'Este sitio lo construye y mantiene una sola persona en Chicago. Sin anuncios, sin registro. Un pequeño café ayuda a que siga para la próxima persona.',
+    giveBtn: 'Invítame un café', back: 'Vuelve mañana. Tu nuevo número te estará esperando.'
+  } : {
+    rk: "Today's reminder", ck: 'I showed up today 💪', ckDone: '✓ Checked in. See you tomorrow!',
+    ckn: function (n) { return n === 1 ? 'day you showed up for yourself' : 'days you showed up for yourself'; },
+    cele: function (l) { return '🎉 ' + l + ' today! You did that. Be proud of yourself, then make your share card.'; },
+    tellH: 'Know someone who needs this?', tellP: 'Sharing the counter costs nothing and might be the nudge they need.',
+    tellBtn: 'Copy a message for a friend', copied: 'Copied! Paste it in a text or DM.',
+    tellMsg: "Hey, I've been using this free recovery day counter and thought of you. No sign-up, no pressure. 💚 https://notaloneinthis.com/counter.html",
+    homeH: 'Keep it one tap away', homeP: 'Add the counter to your home screen so your days are waiting for you every morning.',
+    ios: 'iPhone: tap Share, then “Add to Home Screen”.', and: 'Android: tap the ⋮ menu, then “Add to Home screen”.',
+    giveH: 'Help keep this free 💚', giveP: 'This site is built and run by one person in Chicago. No ads, no sign-ups. A small coffee keeps it going for the next person.',
+    giveBtn: 'Buy me a coffee', back: 'Come back tomorrow. Your new number will be waiting.'
+  };
+  var QUOTES = es ? [
+    'No llegaste hasta aquí solo para llegar hasta aquí.', 'Los días difíciles también cuentan. Sigues aquí.', 'Cada día que te eliges es una victoria.',
+    'Progreso, no perfección.', 'Tu yo del día uno estaría muy orgulloso de ti.', 'Los antojos pasan. Tú te quedas.',
+    'No estás empezando de cero. Estás construyendo sobre cada día que ya ganaste.', 'Descansa si lo necesitas. Solo no te rindas.',
+    'Un día más. Eso es todo lo que tienes que hacer.', 'No estás solo en esto. Ni un poquito.', 'Tu yo del futuro te está dando las gracias.',
+    'Sanar no es una línea recta, y está bien.', 'Mira qué fuerte eres. En serio, mira.', 'Pasos pequeños cada día te llevan lejos.',
+    'Ser honesto contigo es lo más valiente que puedes hacer.', 'Hoy tienes permiso de sentirte orgulloso.', 'Lo más difícil era empezar. Eso ya lo hiciste.',
+    'Eres la prueba de que el cambio es posible.', 'Sigue adelante. El número de mañana te está esperando.', 'Hoy también cuenta.'
+  ] : [
+    "You didn't come this far to only come this far.", "Hard days still count. You're still here.", 'Every day you choose yourself is a win.',
+    'Progress, not perfection.', 'The version of you from day one would be so proud right now.', 'Cravings pass. You stay.',
+    "You're not starting over. You're building on every day you've already won.", "Rest if you need to. Just don't give up.",
+    "One more day. That's all you have to do.", 'You are not alone in this. Not even a little bit.', 'Your future self is thanking you right now.',
+    "Healing isn't a straight line, and that's okay.", 'Look how strong you are. Seriously, look.', 'Small steps every day still take you far.',
+    'Being honest with yourself is the bravest thing you can do.', "You're allowed to be proud of yourself today.", 'The hardest part was starting. You already did that.',
+    "You're proof that change is possible.", "Keep going. Tomorrow's number is waiting for you.", 'Today counts too.'
+  ];
+  var CKEY = 'nait-checkins';
+  function loadCk() { try { var a = JSON.parse(localStorage.getItem(CKEY) || '[]'); return Array.isArray(a) ? a.filter(function (s) { return typeof s === 'string'; }) : []; } catch (e) { return []; } }
+  var ck = loadCk();
+  ['rk', 'tell-h', 'tell-p', 'tell', 'home-h', 'home-p', 'home-ios', 'home-and', 'give-h', 'give-p', 'give-btn', 'back'].forEach(function (k) {
+    var map = { 'rk': X.rk, 'tell-h': X.tellH, 'tell-p': X.tellP, 'tell': X.tellBtn, 'home-h': X.homeH, 'home-p': X.homeP, 'home-ios': X.ios, 'home-and': X.and, 'give-h': X.giveH, 'give-p': X.giveP, 'give-btn': X.giveBtn, 'back': X.back };
+    $('ctr-' + k).textContent = map[k];
+  });
+  if (DONATE_URL) { $('ctr-give-btn').href = DONATE_URL; $('ctr-give').hidden = false; }
+  function extras() {
+    var v = load(); if (!v) { $('ctr-more').hidden = true; return; }
+    var d = Math.max(0, daysBetween(parse(v.start), today())), hit = null;
+    MS.forEach(function (m) { if (m[0] === d) hit = m; });
+    $('ctr-cele').hidden = !hit;
+    if (hit) $('ctr-cele').textContent = X.cele(hit[1]);
+    $('ctr-quote').textContent = QUOTES[d % QUOTES.length];
+    var did = ck.indexOf(ymd(today())) > -1;
+    $('ctr-ck').textContent = did ? X.ckDone : X.ck;
+    $('ctr-ck').className = 'ctr-btn' + (did ? ' done' : '');
+    var out = $('ctr-ckn'), b = document.createElement('b');
+    b.textContent = ck.length.toLocaleString(T.locale);
+    out.textContent = ''; out.appendChild(b); out.appendChild(document.createTextNode(' ' + X.ckn(ck.length)));
+    $('ctr-more').hidden = show.hidden;
+  }
+  var render0 = render; render = function (v, a) { render0(v, a); extras(); };
+  var open0 = openSetup; openSetup = function (v) { open0(v); $('ctr-more').hidden = true; $('ctr-cele').hidden = true; };
+  $('ctr-ck').addEventListener('click', function () {
+    var t = ymd(today()); if (ck.indexOf(t) > -1) return;
+    ck.push(t); ck = ck.slice(-4000);
+    try { localStorage.setItem(CKEY, JSON.stringify(ck)); } catch (e) {}
+    extras();
+  });
+  $('ctr-tell').addEventListener('click', function () {
+    var msg = $('ctr-tell-msg');
+    var done = function () { msg.textContent = X.copied; }, fail = function () { msg.textContent = X.tellMsg; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(X.tellMsg).then(done, fail); else fail();
+  });
+
   var v = load();
   if (v) render(v, true); else { dateIn.value = ymd(today()); }
   /* keep it right if the page stays open past midnight */
