@@ -82,9 +82,23 @@ def render(partial, name, page, lang):
     return out
 
 
+# The splash-green look and small touches, loaded last in every page's <head>.
+SPLASH_TAGS = (
+    '  <link rel="stylesheet" href="{p}assets/splash.css" />\n'
+    '  <script src="{p}assets/splash.js" defer></script>\n'
+)
+
+
+def add_splash(html, lang):
+    if "assets/splash.css" in html:
+        return html
+    tags = SPLASH_TAGS.format(p="" if lang == "en" else "../")
+    return html.replace("</head>", tags + "</head>", 1)
+
+
 def sync_page(page, lang, partials, write):
     html = page.read_text(encoding="utf-8")
-    new = html
+    new = add_splash(html, lang)
     for name, pattern in BLOCKS:
         found = pattern.findall(new)
         if len(found) != 1:
