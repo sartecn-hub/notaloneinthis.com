@@ -1340,8 +1340,8 @@
     .boom-title .bw:nth-child(1) { animation-delay: 0.1s; }
     .boom-title .bw:nth-child(2) { animation-delay: 0.6s; animation-duration: 0.55s; }
     .boom-title .bw:nth-child(3) { animation-delay: 1.15s; }
-    .boom-sm { font-size: clamp(30px, min(9.5vw, 10vh), 100px); }
-    .boom-xl { font-size: clamp(84px, min(27vw, 35vh), 300px); margin: 0.02em 0 0.04em; }
+    .boom-sm { font-size: clamp(30px, min(9.5vw, 8.5vh), 100px); }
+    .boom-xl { font-size: clamp(84px, min(27vw, 30vh), 300px); margin: 0.02em 0 0.04em; }
     .boom-grad { display: inline-block; padding: 0 0.04em; background: linear-gradient(100deg, #5DE8B8 0%, #A7F3D0 30%, #7CC4F5 60%, #5DE8B8 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 38px rgba(93,232,184,0.4)); animation: boomShine 5s linear 1.4s infinite; }
     @keyframes boomSlam { 0% { opacity: 0; transform: scale(2.4); filter: blur(14px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: scale(1); filter: blur(0); } }
     @keyframes boomShake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-7px, 4px); } 40% { transform: translate(6px, -5px); } 60% { transform: translate(-4px, 3px); } 80% { transform: translate(3px, -2px); } }
@@ -1375,6 +1375,9 @@
       .boom-cue { bottom: 62px; }
     }
     @media (max-height: 640px) { .boom-cue { display: none; } }
+    .boom-fine { max-width: 520px; margin: 22px auto 0; font-size: 12.5px; line-height: 1.55; color: rgba(255,255,255,0.58); animation: boomUp 0.7s ease-out 1.95s both; }
+    .boom-fine a { color: rgba(255,255,255,0.82); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    @media (max-width: 600px) { .boom-fine { font-size: 12px; max-width: 340px; } }
     @media (prefers-reduced-motion: reduce) {
       .boom *, .boom-title { animation: none !important; }
     }
@@ -1431,6 +1434,7 @@
         <a class="boom-btn go" href="#start">Empieza aquí</a>
         <a class="boom-btn call" href="tel:988">Llama o textea al 988</a>
       </div>
+      <p class="boom-fine">Nada de lo que tocas o escribes aquí se recopila ni se rastrea. El <a href="counter.html">contador de días</a> solo se guarda en tu propio teléfono o computadora. Este sitio comparte información y no reemplaza a un médico ni a un proveedor de salud. En una emergencia, llama al <a href="tel:911">911</a>.</p>
       <a class="boom-cue" href="#intro">Desliza<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
       <div class="boom-ticker" aria-hidden="true"><div class="boom-track"><span>Gratis<b>✦</b></span><span>Sin juicios<b>✦</b></span><span>Confidencial<b>✦</b></span><span>Responde una persona real<b>✦</b></span><span>Chicago y todo el país<b>✦</b></span><span>Aquí perteneces<b>✦</b></span><span>Gratis<b>✦</b></span><span>Sin juicios<b>✦</b></span><span>Confidencial<b>✦</b></span><span>Responde una persona real<b>✦</b></span><span>Chicago y todo el país<b>✦</b></span><span>Aquí perteneces<b>✦</b></span></div></div>
     </section>
