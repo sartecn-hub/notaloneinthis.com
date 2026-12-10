@@ -70,9 +70,11 @@
  ]
 }
   </script>
+  <link rel="preconnect" href="https://images.unsplash.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" /></noscript>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -775,7 +777,7 @@
       content: '';
       position: absolute;
       top: 0; right: 0; bottom: 0; left: 0;
-      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=80&auto=format&fit=crop');
+      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=60&auto=format&fit=crop');
       background-size: cover;
       background-position: center 60%;
       opacity: 0.18;
@@ -1090,15 +1092,15 @@
 
     /* Faded photo backgrounds behind sections */
     #start { position: relative; isolation: isolate; }
-    #start::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=1600&q=70&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+    #start::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=1200&q=55&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
     #facts { position: relative; isolation: isolate; }
-    #facts::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=1600&q=70&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+    #facts::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=1200&q=55&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
     #resources { position: relative; isolation: isolate; }
-    #resources::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=70&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+    #resources::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&q=55&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
     #expect { position: relative; isolation: isolate; }
-    #expect::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=1600&q=70&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+    #expect::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=1200&q=55&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
     #suggest { position: relative; isolation: isolate; }
-    #suggest::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=70&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+    #suggest::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=55&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
     /* cara's own photos */
     #start::after { background-image: url('../images/balcony-bench.webp') !important; opacity: 0.2 !important; }
     #facts::after { background-image: url('../images/stacked-stones.jpg') !important; opacity: 0.3 !important; }
@@ -1229,11 +1231,6 @@
     .bdot { width: 14px; height: 14px; border-radius: 50%; background: #2BB585; box-shadow: 0 0 0 0 rgba(43,181,133,0.5); animation: bdot 5s ease-in-out infinite; flex-shrink: 0; }
     @keyframes bdot { 0%,100% { transform: scale(0.7); box-shadow: 0 0 0 0 rgba(43,181,133,0.45); } 45% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(43,181,133,0); } }
     @media (prefers-reduced-motion: reduce) { .bdot { animation: none; } }
-    /* Breathing screen background: calm water at sunrise */
-    .breathe-overlay {
-      background: linear-gradient(rgba(8,22,18,0.55), rgba(8,22,18,0.78)),
-        url('https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=2400&q=80&auto=format&fit=crop') center/cover no-repeat, #0D1A15 !important;
-    }
   
     /* Breathing screen: Cara's cozy room photo */
     .breathe-overlay {
@@ -1381,6 +1378,11 @@
     .boom-fine a { color: #fff !important; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.7); text-underline-offset: 2px; }
     .boom-fine a:hover { color: #5DE8B8; }
     @media (max-width: 600px) { .boom-fine { font-size: 12px; max-width: 320px; } }
+    /* soft hand-off from the splash's green ticker into the section below */
+    .hero-wrap::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 180px; z-index: 0; pointer-events: none;
+      background: linear-gradient(180deg, #086044 0%, rgba(8,96,68,0.82) 14%, rgba(8,96,68,0.55) 34%, rgba(8,96,68,0.28) 56%, rgba(8,96,68,0.1) 78%, rgba(8,96,68,0) 100%); }
+    .boom-ticker { border-bottom: 0; background: linear-gradient(180deg, rgba(8,96,68,0.6) 0%, rgba(8,96,68,0.92) 55%, #086044 100%); }
+    @media (max-width: 600px) { .hero-wrap::after { height: 140px; } }
     /* hand-drawn flowers on the splash */
     .boom-flowers { position: absolute; z-index: -1; pointer-events: none; opacity: 0; animation: boomBloom 1.2s ease-out 2s forwards; }
     .boom-flowers svg { display: block; width: 100%; height: auto; transform-origin: 25% 100%; animation: boomSway 7s ease-in-out 3s infinite alternate; }
@@ -1899,7 +1901,7 @@
           <div class="footer-about">
             <p class="footer-tagline">Not Alone In This fue creado por una profesional de salud conductual con experiencia clínica directa en distintos entornos de tratamiento de adicciones en el área de Chicago. Todo aquí está escrito en palabras sencillas porque la buena información, accesible y sin juicios, salva vidas.</p>
           </div>
-          <p class="footer-disclaimer">Un recurso informativo, no un proveedor médico. En una emergencia, llama al 911.</p>
+          <p class="footer-disclaimer">No somos un proveedor médico. En una emergencia, llama al 911.</p>
         </div>
         <div>
           <h4>Recursos</h4>

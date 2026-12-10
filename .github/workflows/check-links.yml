@@ -1,0 +1,43 @@
+name: Check links and phone numbers
+
+# Runs on the 1st of every month (and on demand from the Actions tab).
+# If anything is broken it opens an issue, or updates the open one, with the
+# full report. Close the issue once you've fixed things.
+
+on:
+  schedule:
+    - cron: "17 14 1 * *"   # 1st of the month, morning in Chicago
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check every page
+        id: check
+        continue-on-error: true
+        run: python scripts/check_links.py
+      - name: Show the report on the run page
+        if: always()
+        run: cat link-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update an issue if something is broken
+        if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Broken links or phone numbers found"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file link-report.md
+            gh issue comment "$number" --body "Checked again on $(date -u +%F). The report above is up to date."
+          else
+            gh issue create --title "$title" --body-file link-report.md
+          fi
