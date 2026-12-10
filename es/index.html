@@ -1325,6 +1325,59 @@
     .hero-note .lead-sig { font-family: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive !important; font-style: normal !important; font-size: 30px !important; font-weight: 600 !important; }
     @media (max-width: 600px) { .hero-note { font-size: 24px !important; } .hero-note .lead-sig { font-size: 27px !important; } }
     .hero-note .lead-sig { display: block; text-align: right; margin-top: 2px; padding-right: 8px; white-space: nowrap; }
+
+    /* ── BOOM SPLASH: big first screen before the info ── */
+    .boom { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); padding: 40px 20px 150px; background: radial-gradient(ellipse at 50% 115%, rgba(14,158,110,0.45), transparent 60%), #0A0D0C; }
+    .boom::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1.3px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%); }
+    .boom-glow { position: absolute; z-index: -2; border-radius: 50%; filter: blur(80px); animation: boomFloat 14s ease-in-out infinite alternate; pointer-events: none; }
+    .boom-glow.g1 { width: 60vmax; height: 60vmax; top: -28vmax; left: -22vmax; background: #0E9E6E; opacity: 0.55; }
+    .boom-glow.g2 { width: 52vmax; height: 52vmax; bottom: -28vmax; right: -18vmax; background: #3B82C4; opacity: 0.45; animation-delay: -5s; }
+    .boom-glow.g3 { width: 28vmax; height: 28vmax; top: 32%; left: 58%; background: #5DE8B8; opacity: 0.22; animation-delay: -9s; }
+    @keyframes boomFloat { to { transform: translate3d(7vmax, 5vmax, 0) scale(1.15); } }
+
+    .boom-title { margin: 0; font-family: 'DM Sans', sans-serif; font-weight: 700; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.045em; color: #fff; animation: boomShake 0.45s ease-out 0.95s both; }
+    .boom-title .bw { display: block; animation: boomSlam 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+    .boom-title .bw:nth-child(1) { animation-delay: 0.1s; }
+    .boom-title .bw:nth-child(2) { animation-delay: 0.6s; animation-duration: 0.55s; }
+    .boom-title .bw:nth-child(3) { animation-delay: 1.15s; }
+    .boom-sm { font-size: clamp(30px, min(9.5vw, 10vh), 100px); }
+    .boom-xl { font-size: clamp(84px, min(27vw, 35vh), 300px); margin: 0.02em 0 0.04em; }
+    .boom-grad { display: inline-block; padding: 0 0.04em; background: linear-gradient(100deg, #5DE8B8 0%, #A7F3D0 30%, #7CC4F5 60%, #5DE8B8 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 38px rgba(93,232,184,0.4)); animation: boomShine 5s linear 1.4s infinite; }
+    @keyframes boomSlam { 0% { opacity: 0; transform: scale(2.4); filter: blur(14px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: scale(1); filter: blur(0); } }
+    @keyframes boomShake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-7px, 4px); } 40% { transform: translate(6px, -5px); } 60% { transform: translate(-4px, 3px); } 80% { transform: translate(3px, -2px); } }
+    @keyframes boomShine { to { background-position: -220% 0; } }
+
+    .boom-sub { max-width: 560px; margin: 26px auto 0; font-size: clamp(17px, 2.2vw, 21px); line-height: 1.5; color: rgba(255,255,255,0.86); animation: boomUp 0.7s ease-out 1.55s both; }
+    .boom-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 28px; animation: boomUp 0.7s ease-out 1.75s both; }
+    .boom-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px; border-radius: 999px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 17px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s, background 0.2s; }
+    .boom-btn.go { background: #5DE8B8; color: #06281C; box-shadow: 0 0 0 0 rgba(93,232,184,0.6); animation: boomPulse 2.4s ease-out 2.6s infinite; }
+    .boom-btn.go:hover { transform: translateY(-2px) scale(1.03); background: #7DF0C6; }
+    .boom-btn.call { color: #fff; border: 2px solid rgba(255,255,255,0.55); background: rgba(255,255,255,0.04); }
+    .boom-btn.call:hover { border-color: #fff; background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+    @keyframes boomPulse { 0% { box-shadow: 0 0 0 0 rgba(93,232,184,0.55); } 70% { box-shadow: 0 0 0 18px rgba(93,232,184,0); } 100% { box-shadow: 0 0 0 0 rgba(93,232,184,0); } }
+    @keyframes boomUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+    .boom-cue { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; color: rgba(255,255,255,0.6); font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; animation: boomUp 0.7s ease-out 2.1s both; }
+    .boom-cue svg { animation: boomBounce 1.6s ease-in-out infinite; }
+    .boom-cue:hover { color: #5DE8B8; }
+    @keyframes boomBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+
+    .boom-ticker { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; padding: 13px 0; border-top: 1px solid rgba(93,232,184,0.25); background: rgba(0,0,0,0.35); }
+    .boom-track { display: flex; width: max-content; animation: boomMarquee 30s linear infinite; }
+    .boom-track span { white-space: nowrap; padding-right: 28px; font-size: 14px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
+    .boom-track b { color: #5DE8B8; font-weight: 700; padding: 0 0 0 28px; }
+    @keyframes boomMarquee { to { transform: translateX(-50%); } }
+
+    @media (max-width: 600px) {
+      .boom { padding-bottom: 140px; }
+      .boom-btns { flex-direction: column; width: 100%; max-width: 340px; }
+      .boom-btn { width: 100%; }
+      .boom-cue { bottom: 62px; }
+    }
+    @media (max-height: 640px) { .boom-cue { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .boom *, .boom-title { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1363,8 +1416,27 @@
 
   <main id="main">
 
+    <!-- BOOM SPLASH -->
+    <section class="boom" aria-label="Bienvenida">
+      <div class="boom-glow g1" aria-hidden="true"></div>
+      <div class="boom-glow g2" aria-hidden="true"></div>
+      <div class="boom-glow g3" aria-hidden="true"></div>
+      <p class="boom-title">
+        <span class="bw boom-sm">No estás</span>
+        <span class="bw boom-xl"><span class="boom-grad">solo</span></span>
+        <span class="bw boom-sm">en esto.</span>
+      </p>
+      <p class="boom-sub">Ayuda gratis y sin juicios sobre drogas y alcohol. Recursos reales para Chicago y más allá.</p>
+      <div class="boom-btns">
+        <a class="boom-btn go" href="#start">Empieza aquí</a>
+        <a class="boom-btn call" href="tel:988">Llama o textea al 988</a>
+      </div>
+      <a class="boom-cue" href="#intro">Desliza<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      <div class="boom-ticker" aria-hidden="true"><div class="boom-track"><span>Gratis<b>✦</b></span><span>Sin juicios<b>✦</b></span><span>Confidencial<b>✦</b></span><span>Responde una persona real<b>✦</b></span><span>Chicago y todo el país<b>✦</b></span><span>Aquí perteneces<b>✦</b></span><span>Gratis<b>✦</b></span><span>Sin juicios<b>✦</b></span><span>Confidencial<b>✦</b></span><span>Responde una persona real<b>✦</b></span><span>Chicago y todo el país<b>✦</b></span><span>Aquí perteneces<b>✦</b></span></div></div>
+    </section>
+
     <!-- HERO -->
-    <div class="hero-wrap">
+    <div class="hero-wrap" id="intro">
       <div class="hero">
         <div class="hero-text">
           <h1>No tienes que resolver esto <em>solo.</em></h1>
