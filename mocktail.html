@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>Mocktail Generator | Not Alone In This</title>
+  <meta name="description" content="Free mocktail generator. Pick a vibe (fizzy, fruity, cozy, creamy or fancy) and get an easy alcohol-free drink recipe with grocery store ingredients. No sign-up." />
+  <link rel="alternate" hreflang="en" href="https://notaloneinthis.com/mocktail.html" />
+  <link rel="alternate" hreflang="es" href="https://notaloneinthis.com/es/mocktail.html" />
+  <link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/mocktail.html" />
+  <link rel="canonical" href="https://notaloneinthis.com/mocktail.html" />
+  <meta name="theme-color" content="#111111" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Not Alone In This" />
+  <meta property="og:title" content="Mocktail Generator | Not Alone In This" />
+  <meta property="og:description" content="Free mocktail generator. Pick a vibe (fizzy, fruity, cozy, creamy or fancy) and get an easy alcohol-free drink recipe with grocery store ingredients. No sign-up." />
+  <meta property="og:url" content="https://notaloneinthis.com/mocktail.html" />
+  <meta property="og:image" content="https://notaloneinthis.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Not Alone In This: You don't have to figure this out alone." />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mocktail Generator | Not Alone In This" />
+  <meta name="twitter:description" content="Free mocktail generator. Pick a vibe (fizzy, fruity, cozy, creamy or fancy) and get an easy alcohol-free drink recipe with grocery store ingredients. No sign-up." />
+  <meta name="twitter:image" content="https://notaloneinthis.com/images/og-image.jpg" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://notaloneinthis.com/#org",
+   "name": "Not Alone In This",
+   "url": "https://notaloneinthis.com/",
+   "logo": "https://notaloneinthis.com/images/og-image.jpg",
+   "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Cook County, Illinois"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://notaloneinthis.com/mocktail.html#app",
+   "name": "Mocktail Generator",
+   "url": "https://notaloneinthis.com/mocktail.html",
+   "description": "Free mocktail generator. Pick a vibe (fizzy, fruity, cozy, creamy or fancy) and get an easy alcohol-free drink recipe with grocery store ingredients. No sign-up.",
+   "applicationCategory": "LifestyleApplication",
+   "operatingSystem": "Any",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://notaloneinthis.com/#org"
+   },
+   "inLanguage": "en-US"
+  }
+ ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --emerald: #0E9E6E;
+      --emerald-dark: #0A7D57;
+      --emerald-light: #ECFDF5;
+      --rose: #3E6E8E;
+      --rose-dark: #2E5570;
+      --rose-light: #EAF2F7;
+      --rose-bg: #E6F1EC;
+      --blue: #3B82C4;
+      --blue-light: #EFF6FF;
+      --blue-bg: #F5F9FF;
+      --text: #1A1A1A;
+      --text-muted: #5C5C5C;
+      --text-light: #777;
+      --border: #DCE5E0;
+      --bg: #F3F7F4;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    /* ── SKIP NAV ── */
+    .skip-nav {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--emerald);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-nav:focus { top: 1rem; }
+
+    /* ── NAV ── */
+    .nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .nav-logo {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .nav-logo span { color: var(--emerald); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: #666;
+      font-size: 16px;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--emerald); }
+    .nav-cta {
+      background: var(--rose);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--rose-dark); }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem 1.5rem;
+      gap: 14px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      text-decoration: none;
+      color: #555;
+      font-size: 17px;
+    }
+    .mobile-menu a:hover { color: var(--emerald); }
+    .mobile-menu .nav-cta { text-align: center; margin-top: 4px; }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 13px 28px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--emerald-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      border: 1.5px solid var(--blue);
+      border-radius: 8px;
+      padding: 12px 26px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: var(--blue-light); }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 2rem 56px;
+    }
+    .page-hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--rose);
+    }
+    .page-hero h1 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+    .page-hero h1 em {
+      font-style: italic;
+      color: var(--emerald);
+    }
+    .page-hero .lead {
+      font-size: 18px;
+      color: var(--text-muted);
+      font-weight: 400;
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .content-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 60px 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* ── PROSE ── */
+    .prose { max-width: 620px; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 10px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: var(--rose);
+    }
+    .prose h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+    .prose p {
+      font-size: 17px;
+      color: #555;
+      font-weight: 400;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 500; color: var(--text); }
+
+    .prose-block {
+      margin-bottom: 52px;
+    }
+    .prose-block:last-child { margin-bottom: 0; }
+
+    /* ── CREDENTIAL CHIPS ── */
+    .cred-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+    .cred-chip {
+      background: var(--rose-light);
+      color: #2E5570;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid #D5E4EE;
+    }
+    .cred-chip.blue {
+      background: var(--blue-light);
+      color: #2563A8;
+      border-color: #C7DCEF;
+    }
+    .cred-chip.green {
+      background: var(--emerald-light);
+      color: #0A7D57;
+      border-color: #B6E8D7;
+    }
+
+    /* ── DIVIDER ── */
+    .prose-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 82px; }
+
+    .sidebar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .sidebar-card h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .sidebar-card p {
+      font-size: 16px;
+      color: var(--text-muted);
+      font-weight: 400;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .sidebar-card .sidebar-link {
+      font-size: 16px;
+      color: var(--blue);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .sidebar-card .sidebar-link:hover { text-decoration: underline; }
+
+    .sidebar-card.emerald {
+      background: var(--emerald-light);
+      border-color: #B6E8D7;
+    }
+    .sidebar-card.emerald h4 { color: var(--emerald-dark); }
+    .sidebar-card.emerald p { color: #2D6B56; }
+
+    .sidebar-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 16px;
+      color: var(--text-muted);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .sidebar-list li::before {
+      content: '→';
+      color: var(--rose);
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── VALUES GRID ── */
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .value-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      border-left: 3px solid var(--emerald);
+    }
+    .value-card h5 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .value-card p { font-size: 15px; color: #555; line-height: 1.55; font-weight: 400; margin: 0; }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--rose-bg);
+      border-top: 1px solid var(--border);
+      padding: 52px 2rem;
+      text-align: center;
+    }
+    .cta-band h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .cta-band p {
+      font-size: 17px;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 52px 2rem 28px;
+    }
+    .footer-inner { max-width: 1040px; margin: 0 auto; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-logo {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+      text-decoration: none;
+      display: block;
+    }
+    .footer-logo span { color: var(--emerald); }
+    .footer-tagline {
+      font-size: 16px;
+      color: var(--text-muted);
+      font-weight: 400;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .footer-disclaimer { font-size: 15px; color: #666; }
+    footer h4 {
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--rose);
+      margin-bottom: 14px;
+    }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 8px; }
+    footer ul a {
+      text-decoration: none;
+      font-size: 16px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    footer ul a:hover { color: var(--rose); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      color: #666;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-bottom em {
+      font-family: 'DM Sans', sans-serif;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .page-hero h1 { font-size: 36px; }
+      .content-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .sidebar { position: static; }
+      .values-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  
+    /* Buttons: solid, squared, clear */
+    .btn-primary, .btn-rose, .btn-outline, .nav-cta {
+      border-radius: 8px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.18);
+      transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+    }
+    .btn-primary:active, .btn-rose:active, .btn-outline:active, .nav-cta:active { transform: translateY(2px); box-shadow: none; }
+    .btn-primary, .btn-rose { font-size: 16px; padding: 14px 26px; }
+    .btn-outline { font-size: 16px; padding: 13px 24px; border-width: 2px; }
+
+    /* One font, one set of sizes, every page */
+    body { font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; }
+    h1 { font-size: clamp(34px, 5vw, 46px) !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: -0.5px !important; }
+    h2 { font-size: clamp(26px, 3.5vw, 32px) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.3px !important; }
+    h3 { font-size: 20px !important; font-weight: 600 !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
+    h1 em, h2 em { font-style: normal !important; }
+    blockquote { font-style: normal !important; font-weight: 500; }
+    .lead-sig { font-style: normal; font-size: inherit; font-weight: 600; }
+    .res-item h4, .res-card h4 { font-size: 19px; font-weight: 600; }
+    .go-t { font-size: 20px; font-weight: 600; }
+
+    body {
+      background-color: #F3F7F4;
+      background-image: radial-gradient(rgba(10,125,87,0.09) 1px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+
+    /* ── OMBRE: dark top fades into soft mint, footer fades back to dark ── */
+    body {
+      background-color: #EEF5F1;
+      background-image:
+        radial-gradient(rgba(10,125,87,0.08) 1px, transparent 1.2px),
+        linear-gradient(180deg, #E4EFE9 0%, #F2F7F4 30%, #EEF5F1 65%, #DCEBE3 100%);
+      background-size: 22px 22px, 100% 100%;
+    }
+    .ombre-down { height: 140px; background: linear-gradient(180deg, #12291F 0%, #1E4637 30%, #A9CDBB 70%, rgba(228,239,233,0) 100%); }
+    .ombre-up { height: 140px; margin-top: 40px; background: linear-gradient(180deg, rgba(220,235,227,0) 0%, #A9CDBB 30%, #1E4637 70%, #12291F 100%); }
+    footer { background: linear-gradient(180deg, #12291F 0%, #111 60%) !important; border-top: none !important; }
+    footer, footer p, .footer-tagline, .footer-disclaimer, .footer-bottom { color: rgba(255,255,255,0.72) !important; }
+    footer h4 { color: #8FE3C3 !important; }
+    footer ul a, .footer-bottom em { color: rgba(255,255,255,0.85) !important; }
+    footer ul a:hover { color: #5DE8B8 !important; }
+    .footer-logo { color: #fff !important; }
+    .footer-logo span { color: #5DE8B8 !important; }
+    .footer-bottom { border-top-color: rgba(255,255,255,0.12) !important; }
+    .cta-band { background: transparent !important; border-top: none !important; }
+    .section-alt { background: rgba(255,255,255,0.45) !important; border-color: rgba(10,125,87,0.12) !important; }
+
+    .page-hero { background: linear-gradient(180deg, #111 0%, #111 55%, #12291F 100%) !important; border-bottom: none !important; }
+    .page-hero h1 { color: #fff !important; }
+    .page-hero h1 em { color: #5DE8B8 !important; }
+    .page-hero .lead { color: rgba(255,255,255,0.8) !important; }
+
+    /* ── DARK THEME: whole site matches the dark top ── */
+    body {
+      background-color: #111 !important;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1.2px),
+        linear-gradient(180deg, #111 0%, #10221A 25%, #13281F 50%, #10221A 75%, #111 100%) !important;
+      background-size: 22px 22px, 100% 100% !important;
+      color: #E6EEEA;
+    }
+    .ombre-down, .ombre-up { display: none !important; }
+    .hero-wrap, .page-hero { background: transparent !important; }
+    .hero-wrap::before { display: none; }
+    footer { background: rgba(0,0,0,0.35) !important; border-top: 1px solid rgba(255,255,255,0.08) !important; }
+
+    /* text that sits on the dark background */
+    main h1, main h2, main h3, .section h2, .cta-band h2, .prose h2, .prose h3 { color: #fff !important; }
+    .sub, .section .sub, .cta-band p, .prose p, .prose li, .about-photo-text p, .page-hero .lead { color: rgba(255,255,255,0.78) !important; }
+    .prose strong { color: #fff; }
+    main a:not([class]) { color: #7EE3BE; }
+
+    /* accordions on dark */
+    .going-on, .go-item { border-color: rgba(255,255,255,0.14) !important; }
+    .go-t { color: #fff !important; }
+    .go-d { color: rgba(255,255,255,0.65) !important; }
+    .go-item summary:hover .go-t { color: #7EE3BE !important; }
+    .go-item summary::after { color: #7EE3BE !important; }
+    .go-panel, .go-panel p, .go-panel li, #glossary .go-panel p, #expect .go-panel p { color: rgba(255,255,255,0.85) !important; }
+    .go-panel a { color: #7EE3BE !important; }
+    .go-check input:checked + span { color: rgba(255,255,255,0.45) !important; }
+    .go-small { color: rgba(255,255,255,0.6) !important; }
+    .go-urgent .go-t { color: #FF9C93 !important; }
+    .go-urgent[open] { background: rgba(255,120,110,0.10) !important; }
+
+    /* bands and blocks */
+    #facts { background: rgba(255,255,255,0.04) !important; border-color: rgba(255,255,255,0.08) !important; }
+    .section-alt, .about-photo-row, .cta-band { background: transparent !important; border-color: rgba(255,255,255,0.08) !important; }
+
+    /* cards keep a light surface with dark text */
+    .res-item, .res-card, .fact, .gloss-card, .expect-card, .value-card, .sidebar-card, .aa-card, .aa-office, .info-card { color: #1A1A1A; }
+    .res-item h4, .res-card h4, .value-card h5, .sidebar-card h4 { color: #1A1A1A !important; }
+    .value-card p, .sidebar-card p, .res-item p, .res-card p, .fact p, .gloss-card p, .expect-card p { color: #3A3A3A !important; }
+    .btn-outline { color: #fff !important; border-color: rgba(255,255,255,0.5) !important; background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,0.08) !important; }
+    [class*="card"] a:not([class]), .sidebar-card a:not([class]), .res-item a:not([class]), .hero-panel a:not([class]) { color: #0A7D57 !important; }
+
+    /* Faded photo behind the page header */
+    .page-hero { position: relative; isolation: isolate; }
+    .page-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=1600&q=70&auto=format&fit=crop') center/cover no-repeat; opacity: 0.22; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+
+    /* Slow parallax on background photos */
+    #start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after {
+      inset: -12% 0 !important;
+      transform: translate3d(0, var(--py, 0px), 0);
+      will-change: transform;
+    }
+    #start, #facts, #resources, #expect, #suggest, .page-hero { overflow: hidden; }
+    .hero-wrap::before { transform: translate3d(0, var(--py, 0px), 0); inset: -12% 0 !important; will-change: transform; }
+    @media (prefers-reduced-motion: reduce) {
+      #start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after, .hero-wrap::before { transform: none !important; }
+    }
+
+    /* Photos stay put: fixed-size photo box pinned to the top of each section,
+       so opening a tap-to-expand item never stretches or shifts it */
+    #start::after, #facts::after, #resources::after, #expect::after, #suggest::after {
+      inset: auto !important; top: -40px !important; left: 0 !important; right: 0 !important;
+      height: 620px !important; bottom: auto !important;
+    }
+    .page-hero::after { inset: auto !important; top: -40px !important; left: 0 !important; right: 0 !important; height: calc(100% + 80px) !important; max-height: 640px; }
+    .going-on {
+      background: rgba(10, 24, 18, 0.72); border: 1px solid rgba(255,255,255,0.14) !important;
+      border-radius: 12px; padding: 4px 20px; backdrop-filter: blur(2px);
+    }
+    .go-item:last-child { border-bottom: 0 !important; }
+  
+    /* Headline serif (from the original site): main headers and Cara's note */
+    h1, h2, .hero-note {
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+      font-weight: 600 !important; letter-spacing: -0.3px !important;
+    }
+    h1 { line-height: 1.08 !important; }
+    h2 { font-size: clamp(32px, 4vw, 42px) !important; line-height: 1.15 !important; }
+    h1 em, h2 em { font-style: italic !important; color: #5DE8B8; }
+    .hero-note { font-size: 22px !important; line-height: 1.4 !important; font-weight: 500 !important; }
+    .hero-note .lead-sig { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic !important; font-size: 24px !important; font-weight: 600 !important; }
+  
+    /* Footer: about blurb */
+    .footer-about-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: #fff; margin: 14px 0 6px; line-height: 1.2; }
+    .footer-about .footer-tagline { margin-bottom: 10px; }
+    .footer-about-link { display: inline-block; color: #7EE3BE !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 14px; }
+  
+    /* Header: same menu everywhere; switch to the menu button before links wrap */
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1140px) {
+      .nav > .nav-links, .nav > .nav-cta { display: none !important; }
+      .nav > .nav-hamburger { display: flex !important; }
+    }
+    .mobile-menu a.nav-cta { color: #fff !important; font-weight: 600; }
+  
+    /* ── RECOVERY DAY COUNTER ── */
+    .ctr { max-width: 640px; margin: 0 auto; }
+    .ctr-card { border: 1px solid rgba(126,227,190,0.25); border-radius: 20px; background: rgba(126,227,190,0.06); padding: 28px 24px; }
+    .ctr-setup label { display: block; font-weight: 600; margin: 0 0 6px; color: #fff; }
+    .ctr-setup .hint { font-size: 14px; opacity: 0.75; margin: 4px 0 16px; }
+    .ctr-setup input { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.25); color: #fff; color-scheme: dark; }
+    .ctr-setup input:focus { outline: 2px solid #7EE3BE; outline-offset: 1px; }
+    .ctr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 600; font-size: 16px; border-radius: 999px; padding: 12px 22px; border: 0; cursor: pointer; background: #CFF5E6; color: #0B5A40; box-shadow: 0 4px 14px rgba(126,227,190,0.25); transition: transform .2s, background .2s; }
+    .ctr-btn:hover { background: #E3FAF1; transform: translateY(-1px); }
+    .ctr-btn.ghost { background: transparent; color: #7EE3BE; border: 1.5px solid rgba(126,227,190,0.5); box-shadow: none; }
+    .ctr-btn.ghost:hover { background: rgba(126,227,190,0.08); }
+    .ctr-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .ctr-err { color: #FFB4A8; font-size: 15px; margin: 8px 0 0; min-height: 1em; }
+    .ctr-show { text-align: center; }
+    .ctr-label { font-size: 14px; letter-spacing: 1.6px; text-transform: uppercase; color: #7EE3BE; font-weight: 600; margin: 0 0 6px; }
+    .ctr-ring { position: relative; width: 220px; height: 220px; margin: 8px auto 10px; }
+    .ctr-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ctr-ring circle { fill: none; stroke-width: 10; }
+    .ctr-ring .bg { stroke: rgba(255,255,255,0.08); }
+    .ctr-ring .fg { stroke: #7EE3BE; stroke-linecap: round; transition: stroke-dashoffset 1.2s ease; }
+    .ctr-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ctr-num b { font-family: 'Cormorant Garamond', serif; font-size: 72px; line-height: 1; font-weight: 600; color: #fff; }
+    .ctr-num span { font-size: 16px; opacity: 0.85; margin-top: 4px; }
+    .ctr-sub { font-size: 17px; opacity: 0.9; margin: 0 0 4px; }
+    .ctr-next { font-size: 15px; opacity: 0.75; margin: 0 0 18px; }
+    .ctr-msg { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #E8FFF6; margin: 18px auto 6px; max-width: 460px; }
+    .ctr-ms { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 4px; padding: 0; list-style: none; }
+    .ctr-ms li { font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); opacity: 0.55; }
+    .ctr-ms li.got { opacity: 1; border-color: #7EE3BE; background: rgba(126,227,190,0.14); color: #CFF5E6; }
+    .ctr-ms li.got::before { content: "✓ "; }
+    .ctr-ms li.new { animation: ctrpop 1.2s ease 1; }
+    @keyframes ctrpop { 0% { transform: scale(0.8); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    .ctr-show .ctr-row { justify-content: center; }
+    .ctr-private { font-size: 14px; opacity: 0.75; text-align: center; margin: 16px 0 0; }
+    .ctr-reset { margin-top: 18px; padding: 16px 18px; border-left: 3px solid #7EE3BE; background: rgba(126,227,190,0.06); border-radius: 0 12px 12px 0; text-align: left; }
+    .ctr-reset p { margin: 0 0 10px; }
+    .ctr-reset a { color: #7EE3BE; }
+    .ctr-about { max-width: 640px; margin: 40px auto 0; }
+    .ctr-about h2 { margin-bottom: 10px; }
+    .ctr-about a { color: #7EE3BE; }
+    .ctr-about p { margin: 0 0 12px; }
+    [hidden] { display: none !important; }
+    .ctr-share { text-align: center; margin-top: 16px; }
+    .ctr-share img { width: 100%; max-width: 420px; border-radius: 16px; display: block; margin: 0 auto; }
+    .ctr-share .ctr-row { justify-content: center; }
+    @media (prefers-reduced-motion: reduce) { .ctr-ring .fg { transition: none; } .ctr-ms li.new { animation: none; } }
+  
+    /* Language switch */
+    .lang-switch { font-size: 13px; font-weight: 700; letter-spacing: .5px; text-decoration: none; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(126,227,190,0.5); color: #0B5A40; white-space: nowrap; margin-right: 10px; }
+    .lang-switch:hover { background: rgba(126,227,190,0.15); }
+    .mobile-menu a.lang-switch { border: 0; padding: 14px 24px; margin: 0; border-radius: 0; }
+    .res-phone, .res-url { white-space: normal !important; overflow-wrap: anywhere; }
+    .res-card-body { min-width: 0; }
+    .page-wrap > * { min-width: 0; }
+    @media (max-width: 1230px) {
+      .nav > .nav-links, .nav > .nav-cta, .nav > .lang-switch { display: none !important; }
+      .nav > .nav-hamburger { display: flex !important; }
+    }
+    /* ── MOCKTAIL GENERATOR ── */
+    .mk-card fieldset { border: 0; margin: 0; padding: 0; }
+    .mk-card legend { font-weight: 600; color: #fff; margin-bottom: 10px; padding: 0; }
+    .mk-vibes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .mk-vibes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .mk-vibes label { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 68px; padding: 8px 6px; border-radius: 14px; border: 1.5px solid rgba(126,227,190,0.35); color: #E8FFF6; font-weight: 600; font-size: 15px; cursor: pointer; transition: background .2s; text-align: center; }
+    .mk-vibes label:hover { background: rgba(126,227,190,0.08); }
+    .mk-vibes input:checked + label { background: #CFF5E6; color: #0B5A40; border-color: #CFF5E6; }
+    .mk-vibes input:focus-visible + label { outline: 2px solid #7EE3BE; outline-offset: 2px; }
+    .mk-emoji { font-size: 20px; line-height: 1; }
+    .mk-drink { margin: 22px 0 0; padding: 26px 20px; border-radius: 16px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); text-align: center; }
+    .mk-tags { font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: #7EE3BE; font-weight: 600; margin: 0 0 8px; }
+    .mk-card h2.mk-name { font-family: 'Cormorant Garamond', serif; font-size: 38px; line-height: 1.15; font-weight: 600; color: #fff; margin: 0 0 6px; }
+    .mk-blurb { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 21px; color: #E8FFF6; margin: 0; }
+    .mk-body { text-align: left; max-width: 420px; margin: 20px auto 0; }
+    .mk-h { font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: #7EE3BE; font-weight: 600; margin: 16px 0 6px; }
+    .mk-list { margin: 0; padding-left: 20px; }
+    .mk-list li { margin: 4px 0; }
+    .mk-steps { margin: 0; }
+    .mk-drink.pop .mk-name, .mk-drink.pop .mk-body { animation: mkpop .35s ease; }
+    @keyframes mkpop { 0% { opacity: 0; transform: scale(.96); } 100% { opacity: 1; transform: scale(1); } }
+    .mk-card .ctr-row { justify-content: center; }
+    .mk-note { font-size: 13px; opacity: 0.7; text-align: center; margin: 14px 0 0; }
+    @media (max-width: 440px) { .mk-card h2.mk-name { font-size: 32px; } .mk-vibes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mk-vibes label { min-height: 56px; flex-direction: row; gap: 8px; } }
+    @media (prefers-reduced-motion: reduce) { .mk-drink.pop .mk-name, .mk-drink.pop .mk-body { animation: none; } }
+  </style>
+</head>
+<body>
+
+  <a class="skip-nav" href="#main">Skip to main content</a>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo">not alone in <span>this</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html#start">Start Here</a></li>
+      <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
+      <li><a href="index.html#resources">Nationwide Resources</a></li>
+      <li><a href="index.html#expect">Common Questions</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a class="lang-switch" href="es/mocktail.html" lang="es" hreflang="es" aria-label="Ver el sitio en español">ES</a>
+    <a class="nav-cta" href="clinics.html">Find a Clinic</a>
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html#start" onclick="closeMobile()">Start Here</a>
+    <a href="chicago-resources.html" onclick="closeMobile()">Chicago IL Resources</a>
+    <a href="index.html#resources" onclick="closeMobile()">Nationwide Resources</a>
+    <a href="index.html#expect" onclick="closeMobile()">Common Questions</a>
+    <a href="glossary.html" onclick="closeMobile()">Glossary</a>
+    <a href="about.html" onclick="closeMobile()">About</a>
+    <a class="nav-cta" href="clinics.html" onclick="closeMobile()">Find a Clinic</a>
+    <a class="lang-switch" href="es/mocktail.html" lang="es" hreflang="es">Español</a>
+  </div>
+
+  <main id="main">
+
+    <div class="page-hero">
+      <div class="page-hero-inner">
+        <h1>Mocktail <em>generator</em></h1>
+        <p class="lead">Want something special in your glass? Pick a vibe and get an easy alcohol-free drink you can make with stuff from the grocery store.</p>
+      </div>
+    </div>
+    <div class="ombre-down" aria-hidden="true"></div>
+
+    <div class="content-wrap">
+      <div class="ctr">
+
+        <div class="ctr-card mk-card">
+          <fieldset>
+            <legend>Pick a vibe</legend>
+            <div class="mk-vibes" id="mk-vibes"></div>
+          </fieldset>
+          <div class="mk-drink" id="mk-drink" aria-live="polite">
+            <p class="mk-tags" id="mk-tags"></p>
+            <h2 class="mk-name" id="mk-name">Tap the button for a drink.</h2>
+            <p class="mk-blurb" id="mk-blurb"></p>
+            <div class="mk-body" id="mk-body" hidden>
+              <p class="mk-h">You'll need</p>
+              <ul class="mk-list" id="mk-list"></ul>
+              <p class="mk-h">How to make it</p>
+              <p class="mk-steps" id="mk-steps"></p>
+            </div>
+          </div>
+          <div class="ctr-row">
+            <button type="button" class="ctr-btn" id="mk-next">Shake me one</button>
+            <button type="button" class="ctr-btn ghost" id="mk-copy">Copy recipe</button>
+            <button type="button" class="ctr-btn ghost" id="mk-send">Send to a friend</button>
+          </div>
+          <p class="ctr-private" id="mk-msg" aria-live="polite"></p>
+          <p class="mk-note">Every drink here skips alcohol-free beer, wine and spirits, plus bitters, kombucha and vanilla extract. Those can contain alcohol or feel too close to the real thing for some people.</p>
+        </div>
+
+        <div class="ctr-about">
+          <div class="prose-block">
+            <h2>Why have a go-to mocktail?</h2>
+            <p>Having a drink in your hand at a party means fewer people offering you one. It also just feels nice to have something festive that's made for you.</p>
+            <p>Find one you love and it becomes your thing. Hosting? Send this page to whoever's making drinks so there's something good for everyone.</p>
+            <p>Need a line for when someone offers anyway? Try the <a href="say-no.html">Say No Generator</a>. Counting your days? Try the <a href="counter.html">Recovery Day Counter</a>.</p>
+            <p>This tool is free and run by one person in Chicago. If it made your night better, you can <a href="https://ko-fi.com/notaloneinthis" target="_blank" rel="noopener">buy me a coffee</a> 💚</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div class="ombre-up" aria-hidden="true"></div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <a href="/" class="footer-logo">not alone in <span>this</span></a>
+          <div class="footer-about">
+            <p class="footer-tagline">Not Alone In This was created by a behavioral health professional with direct clinical experience across various SUD settings in the Chicago area. Everything here is written in plain language because good information, accessible and judgment-free, saves lives.</p>
+          </div>
+          <p class="footer-disclaimer">Not a medical provider. In an emergency, call 911.</p>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="index.html#resources">Find Treatment</a></li>
+            <li><a href="index.html#resources">Medication Options</a></li>
+            <li><a href="index.html#resources">Harm Reduction</a></li>
+            <li><a href="index.html#resources">Peer Support</a></li>
+            <li><a href="index.html#resources">Mental Health + Addiction</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Site</h4>
+          <ul>
+            <li><a href="index.html#start">Start Here</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="index.html#expect">Common Questions</a></li>
+            <li><a href="clinics.html">Find a Clinic</a></li>
+            <li><a href="counter.html">Day Counter</a></li>
+            <li><a href="say-no.html">Say No Generator</a></li>
+            <li><a href="mocktail.html">Mocktail Generator</a></li>
+            <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="https://ko-fi.com/notaloneinthis" target="_blank" rel="noopener">Support this site 💚</a></li>
+            <li><a href="mailto:sartecn@gmail.com?subject=Resource%20Suggestion">Suggest a Resource</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Not Alone In This · notaloneinthis.com</span>
+        <em>"You don't have to figure this out alone."</em>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(btn) {
+      var menu = document.getElementById('mobile-menu');
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    function closeMobile() {
+      document.getElementById('mobile-menu').classList.remove('open');
+      document.querySelector('.nav-hamburger').setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('click', function(e) {
+      var menu = document.getElementById('mobile-menu');
+      var btn = document.querySelector('.nav-hamburger');
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+
+
+<script>
+/* Slow parallax: background photos drift a little slower than the page */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = Array.prototype.slice.call(document.querySelectorAll('#start, #facts, #resources, #expect, #suggest, .page-hero, .hero-wrap'));
+  if (!els.length) return;
+  var ticking = false;
+  function update() {
+    var vh = window.innerHeight;
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var center = r.top + 300 - vh / 2; /* based on the top edge only, so expanding content never moves the photo */
+      el.style.setProperty('--py', (center * -0.12).toFixed(1) + 'px');
+    });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+<script>
+/* Mocktail Generator: picks a random drink for the chosen vibe, no repeats until that vibe runs out. */
+(function () {
+  var es = (document.documentElement.lang || '').slice(0, 2) === 'es';
+  var L = es ? {
+    vibes: [['any', '🎲', 'Sorpréndeme'], ['fizzy', '🫧', 'Burbujeante'], ['fruity', '🍓', 'Frutal'], ['cozy', '☕', 'Calientito'], ['creamy', '🥛', 'Cremoso'], ['fancy', '✨', 'Elegante']],
+    tag: { fizzy: 'Burbujeante', fruity: 'Frutal', cozy: 'Calientito', creamy: 'Cremoso', fancy: 'Elegante' },
+    again: 'Otro, por favor', copy: 'Copiar receta', copied: '¡Receta copiada!', need: 'Necesitas', how: 'Cómo se hace',
+    url: 'https://notaloneinthis.com/es/mocktail.html',
+    send: function (n) { return 'Encontré este mocktail y pensé en ti: ' + n + '. Hay más ideas sin alcohol aquí:'; },
+    sent: '¡Copiado! Pégalo en un mensaje.'
+  } : {
+    vibes: [['any', '🎲', 'Surprise me'], ['fizzy', '🫧', 'Fizzy'], ['fruity', '🍓', 'Fruity'], ['cozy', '☕', 'Cozy'], ['creamy', '🥛', 'Creamy'], ['fancy', '✨', 'Fancy']],
+    tag: { fizzy: 'Fizzy', fruity: 'Fruity', cozy: 'Cozy', creamy: 'Creamy', fancy: 'Fancy' },
+    again: 'Shake me another', copy: 'Copy recipe', copied: 'Recipe copied!', need: "You'll need", how: 'How to make it',
+    url: 'https://notaloneinthis.com/mocktail.html',
+    send: function (n) { return 'Found this mocktail and thought of you: ' + n + '. More alcohol-free drink ideas here:'; },
+    sent: 'Copied! Paste it in a text or DM.'
+  };
+  var R = [
+    { t: ['fizzy', 'fruity', 'fancy'],
+      en: ['Cranberry Snow Spritz', 'Tart, bubbly and very holiday party.', ['1/2 cup cranberry juice', '1/2 cup sparkling water', 'Squeeze of lime', 'A few frozen cranberries'], 'Pour the cranberry juice over ice, top with sparkling water, then add the lime and cranberries.'],
+      es: ['Spritz nevado de arándano', 'Ácido, burbujeante y muy de fiesta navideña.', ['1/2 taza de jugo de arándano', '1/2 taza de agua mineral', 'Un chorrito de limón', 'Unos arándanos congelados'], 'Sirve el jugo de arándano con hielo, agrega el agua mineral y termina con el limón y los arándanos.'] },
+    { t: ['cozy'],
+      en: ['Apple Cider Hug', 'Like a warm blanket in a mug.', ['1 cup apple cider', '1 cinnamon stick', '2 whole cloves', '1 orange slice'], 'Warm everything in a small pot over low heat for 5 minutes. Pour into a mug and leave the cinnamon stick in.'],
+      es: ['Abrazo de manzana calientita', 'Como una cobija calientita en taza.', ['1 taza de jugo de manzana o sidra sin alcohol', '1 raja de canela', '2 clavos de olor', '1 rodaja de naranja'], 'Calienta todo en una ollita a fuego bajo por 5 minutos. Sírvelo en una taza y deja la canela adentro.'] },
+    { t: ['fizzy', 'fancy'],
+      en: ['The No-jito', 'All the minty freshness, none of the rum.', ['8 fresh mint leaves', '1 lime, cut into wedges', '1 tbsp sugar or simple syrup', 'Sparkling water'], 'Gently mash the mint, lime and sugar in a glass. Fill with ice and top with sparkling water.'],
+      es: ['El No-jito', 'Toda la frescura de la menta, nada de ron.', ['8 hojas de menta fresca', '1 limón en gajos', '1 cda de azúcar o jarabe simple', 'Agua mineral'], 'Machaca suavemente la menta, el limón y el azúcar en un vaso. Llena de hielo y completa con agua mineral.'] },
+    { t: ['fizzy', 'fruity'],
+      en: ['Pineapple Ginger Glow', 'Sweet, a little spicy, totally sunny.', ['1/2 cup pineapple juice', '1/2 cup ginger ale', 'Squeeze of lime', 'Pineapple wedge (optional)'], 'Pour the pineapple juice over ice, top with ginger ale and finish with lime.'],
+      es: ['Brillo de piña y jengibre', 'Dulce, un poquito picante y muy soleado.', ['1/2 taza de jugo de piña', '1/2 taza de ginger ale', 'Un chorrito de limón', 'Un trozo de piña (opcional)'], 'Sirve el jugo de piña con hielo, agrega el ginger ale y termina con limón.'] },
+    { t: ['creamy'],
+      en: ['Horchata Cinnamon Swirl', 'Creamy, cinnamony and so easy.', ['1 cup horchata (store-bought is fine)', 'Pinch of ground cinnamon', 'Splash of cold brew coffee (optional)'], 'Pour the horchata over ice, add cold brew if you want a boost, and sprinkle cinnamon on top.'],
+      es: ['Remolino de horchata y canela', 'Cremosa, con canela y súper fácil.', ['1 taza de horchata (la de la tienda está bien)', 'Una pizca de canela en polvo', 'Un chorrito de café frío (opcional)'], 'Sirve la horchata con hielo, agrega el café si quieres energía y espolvorea canela encima.'] },
+    { t: ['fruity', 'fancy'],
+      en: ['Mangonada Sipper', 'Sweet, tangy and a little spicy. Chicago summer, any time of year.', ['1 cup mango nectar', 'Squeeze of lime', 'Chamoy for the rim and a drizzle', 'Tajín for the rim'], 'Dip the rim of the glass in chamoy, then Tajín. Pour the mango nectar over ice, add lime and drizzle a little more chamoy.'],
+      es: ['Mangonada para sorber', 'Dulce, ácida y un poco picosita. Verano en Chicago, en cualquier época.', ['1 taza de néctar de mango', 'Un chorrito de limón', 'Chamoy para el borde y para decorar', 'Tajín para el borde'], 'Moja el borde del vaso en chamoy y luego en Tajín. Sirve el néctar de mango con hielo, agrega limón y un hilito de chamoy.'] },
+    { t: ['cozy', 'creamy'],
+      en: ['Candy Cane Cocoa', 'Peppermint hot chocolate with a crunchy top.', ['1 cup hot chocolate (any kind)', '1 candy cane, crushed', 'Whipped cream'], 'Make your hot chocolate, top it with whipped cream and sprinkle the crushed candy cane over it.'],
+      es: ['Chocolate de bastón de menta', 'Chocolate caliente con menta y un toque crujiente.', ['1 taza de chocolate caliente (el que quieras)', '1 bastón de caramelo de menta, triturado', 'Crema batida'], 'Prepara tu chocolate, ponle crema batida y espolvorea el bastón triturado encima.'] },
+    { t: ['fizzy', 'fruity'],
+      en: ['Shirley Temple Glow-Up', 'The classic, but make it grown.', ['1 cup lemon-lime soda', '1 tbsp grenadine', 'Squeeze of lime', '2 maraschino cherries', 'Orange slice'], 'Fill a glass with ice and soda, slowly pour in the grenadine so it sinks, then add the lime, cherries and orange slice.'],
+      es: ['Shirley Temple de lujo', 'El clásico, pero versión adulta.', ['1 taza de refresco de lima-limón', '1 cda de granadina', 'Un chorrito de limón', '2 cerezas en almíbar', 'Rodaja de naranja'], 'Llena un vaso con hielo y refresco, vierte la granadina despacio para que baje, y agrega el limón, las cerezas y la naranja.'] },
+    { t: ['fizzy', 'fancy'],
+      en: ['Cucumber Mint Cooler', 'Spa day in a glass.', ['4 thin cucumber slices', '5 mint leaves', 'Squeeze of lime', 'Sparkling water', 'Tiny pinch of salt'], 'Lightly mash the cucumber and mint in a glass, add ice, lime and salt, then top with sparkling water.'],
+      es: ['Refresco de pepino y menta', 'Un día de spa en un vaso.', ['4 rodajas delgadas de pepino', '5 hojas de menta', 'Un chorrito de limón', 'Agua mineral', 'Una pizquita de sal'], 'Machaca un poco el pepino y la menta en un vaso, agrega hielo, limón y sal, y completa con agua mineral.'] },
+    { t: ['fruity', 'fizzy'],
+      en: ['Blackberry Lemonade Smash', 'Pretty purple and perfectly tart.', ['A handful of blackberries', '3/4 cup lemonade', 'Splash of sparkling water'], 'Mash the blackberries in the bottom of a glass, add ice and lemonade, then a splash of sparkling water.'],
+      es: ['Limonada de zarzamora', 'Moradita, bonita y ácida en su punto.', ['Un puñito de zarzamoras', '3/4 taza de limonada', 'Un chorrito de agua mineral'], 'Machaca las zarzamoras en el fondo del vaso, agrega hielo y limonada, y un chorrito de agua mineral.'] },
+    { t: ['fancy', 'fizzy', 'fruity'],
+      en: ['Pomegranate Rosemary Sparkler', 'Looks fancy, takes one minute.', ['1/3 cup pomegranate juice', '2/3 cup sparkling water', '1 sprig of rosemary', 'Pomegranate seeds (optional)'], 'Pour the juice over ice, top with sparkling water, and add the rosemary and a few seeds.'],
+      es: ['Chispeante de granada y romero', 'Se ve elegante y toma un minuto.', ['1/3 taza de jugo de granada', '2/3 taza de agua mineral', '1 ramita de romero', 'Semillas de granada (opcional)'], 'Sirve el jugo con hielo, completa con agua mineral y agrega el romero y unas semillas.'] },
+    { t: ['fruity'],
+      en: ['Peach Arnie', 'Half iced tea, half lemonade, all peach.', ['1/2 cup iced tea', '1/2 cup lemonade', 'A few peach slices (fresh or canned)'], 'Fill a glass with ice and peach slices, then pour in the tea and lemonade and stir.'],
+      es: ['Té helado con durazno y limonada', 'Mitad té helado, mitad limonada, todo durazno.', ['1/2 taza de té helado', '1/2 taza de limonada', 'Unas rebanadas de durazno (fresco o en almíbar)'], 'Llena un vaso con hielo y durazno, agrega el té y la limonada y mezcla.'] },
+    { t: ['fizzy', 'fancy'],
+      en: ['The No-loma', 'Grapefruit, lime and a salty rim. Spicy if you want it.', ['1/2 cup grapefruit juice', 'Squeeze of lime', '1/2 cup sparkling water', 'Salt or Tajín for the rim', 'Jalapeño slice (optional)'], 'Rim the glass with salt, add ice, grapefruit juice and lime, then top with sparkling water. Add the jalapeño for a kick.'],
+      es: ['La No-loma', 'Toronja, limón y borde salado. Picosita si quieres.', ['1/2 taza de jugo de toronja', 'Un chorrito de limón', '1/2 taza de agua mineral', 'Sal o Tajín para el borde', 'Rodaja de jalapeño (opcional)'], 'Escarcha el borde con sal, agrega hielo, jugo de toronja y limón, y completa con agua mineral. Ponle jalapeño si te gusta picante.'] },
+    { t: ['creamy', 'fruity'],
+      en: ['Nada Colada', 'Vacation vibes, zero rum.', ['1/2 cup pineapple juice', '1/4 cup coconut cream', '1 cup ice', 'Squeeze of lime'], 'Blend everything until smooth and pour it into your fanciest glass.'],
+      es: ['Nada Colada', 'Vibras de vacaciones, cero ron.', ['1/2 taza de jugo de piña', '1/4 taza de crema de coco', '1 taza de hielo', 'Un chorrito de limón'], 'Licúa todo hasta que quede suave y sírvelo en tu vaso más bonito.'] },
+    { t: ['cozy'],
+      en: ['The Hot No-ddy', 'Honey, lemon and ginger. Perfect for cold Chicago nights.', ['1 cup hot water', '1 tbsp honey', 'Squeeze of lemon', '3 thin slices of fresh ginger', '1 cinnamon stick (optional)'], 'Let the ginger sit in the hot water for 5 minutes, then stir in the honey and lemon.'],
+      es: ['Té caliente de miel y jengibre', 'Miel, limón y jengibre. Perfecto para las noches frías de Chicago.', ['1 taza de agua caliente', '1 cda de miel', 'Un chorrito de limón amarillo', '3 rodajas delgadas de jengibre fresco', '1 raja de canela (opcional)'], 'Deja el jengibre en el agua caliente por 5 minutos y luego agrega la miel y el limón.'] },
+    { t: ['fancy', 'fruity', 'fizzy'],
+      en: ['Strawberry Basil Fizz', 'Sweet, herby and really pretty.', ['3 strawberries, sliced', '3 basil leaves', 'Squeeze of lemon', '1 tsp sugar', 'Sparkling water'], 'Mash the strawberries, basil, lemon and sugar in a glass. Add ice and top with sparkling water.'],
+      es: ['Burbujas de fresa y albahaca', 'Dulce, herbal y muy bonita.', ['3 fresas en rebanadas', '3 hojas de albahaca', 'Un chorrito de limón amarillo', '1 cdta de azúcar', 'Agua mineral'], 'Machaca las fresas, la albahaca, el limón y el azúcar en un vaso. Agrega hielo y completa con agua mineral.'] },
+    { t: ['cozy', 'creamy'],
+      en: ['Chai Nog Latte', 'Holiday eggnog meets warm chai.', ['1/2 cup store-bought eggnog (alcohol-free)', '1/2 cup brewed chai tea', 'Pinch of nutmeg'], 'Warm the eggnog and chai together in a small pot, pour into a mug and dust with nutmeg.'],
+      es: ['Latte de eggnog y chai', 'El eggnog navideño se junta con el chai calientito.', ['1/2 taza de eggnog de la tienda (sin alcohol)', '1/2 taza de té chai preparado', 'Una pizca de nuez moscada'], 'Calienta el eggnog y el chai juntos en una ollita, sírvelo en taza y espolvorea nuez moscada.'] },
+    { t: ['fruity'],
+      en: ['Watermelon Agua Fresca', 'Light, sweet and super refreshing.', ['2 cups watermelon chunks', '1/2 cup cold water', 'Squeeze of lime', '1 tsp sugar (optional)'], 'Blend everything, pour it through a strainer if you like it smooth, and serve over ice.'],
+      es: ['Agua fresca de sandía', 'Ligera, dulce y súper refrescante.', ['2 tazas de sandía en trozos', '1/2 taza de agua fría', 'Un chorrito de limón', '1 cdta de azúcar (opcional)'], 'Licúa todo, cuélalo si lo quieres suave y sírvelo con hielo.'] },
+    { t: ['fizzy', 'fancy', 'fruity'],
+      en: ['Jamaica Spritz', 'Hibiscus agua fresca with bubbles. Gorgeous color.', ['1/2 cup chilled agua de jamaica (hibiscus tea)', '1/2 cup sparkling water', 'Orange slice'], 'Pour the jamaica over ice, top with sparkling water and add the orange slice.'],
+      es: ['Spritz de jamaica', 'Agua de jamaica con burbujas. Un color precioso.', ['1/2 taza de agua de jamaica fría', '1/2 taza de agua mineral', 'Rodaja de naranja'], 'Sirve el agua de jamaica con hielo, completa con agua mineral y agrega la naranja.'] },
+    { t: ['creamy', 'fizzy'],
+      en: ['Creamsicle Float', 'Tastes like being a kid in summer.', ['1 cup orange soda', '1 scoop vanilla ice cream'], 'Put the ice cream in a tall glass and slowly pour the orange soda over it.'],
+      es: ['Flotante de naranja y vainilla', 'Sabe a ser niño en verano.', ['1 taza de refresco de naranja', '1 bola de helado de vainilla'], 'Pon el helado en un vaso alto y vierte el refresco de naranja despacio encima.'] },
+    { t: ['cozy', 'creamy'],
+      en: ['Mexican Hot Chocolate', 'Rich, cinnamony and made for sharing.', ['2 cups milk', '1 tablet Mexican chocolate (like Abuelita)', '1 cinnamon stick'], 'Heat the milk with the chocolate and cinnamon, stirring until it melts. Whisk until foamy and pour into mugs.'],
+      es: ['Chocolate caliente mexicano', 'Espeso, con canela y para compartir.', ['2 tazas de leche', '1 tablilla de chocolate mexicano (como Abuelita)', '1 raja de canela'], 'Calienta la leche con el chocolate y la canela, moviendo hasta que se derrita. Bátelo hasta que haga espuma y sírvelo.'] },
+    { t: ['fizzy', 'fruity'],
+      en: ['Cherry Lime Cola', 'Diner vibes, extra lime.', ['1 cup cola', '1 tbsp cherry juice or grenadine', 'Squeeze of lime', 'Cherries on top'], 'Fill a glass with ice and cola, stir in the cherry juice and lime, and top with cherries.'],
+      es: ['Cola de cereza y limón', 'Vibras de diner, con extra limón.', ['1 taza de refresco de cola', '1 cda de jugo de cereza o granadina', 'Un chorrito de limón', 'Cerezas para decorar'], 'Llena un vaso con hielo y cola, mezcla el jugo de cereza y el limón, y decora con cerezas.'] }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var vibe = 'any', bags = {}, cur = null;
+  var html = '';
+  L.vibes.forEach(function (v, i) {
+    html += '<input type="radio" name="mk-v" id="mk-v' + i + '" value="' + v[0] + '"' + (i === 0 ? ' checked' : '') + ' />' +
+            '<label for="mk-v' + i + '"><span class="mk-emoji" aria-hidden="true">' + v[1] + '</span><span>' + v[2] + '</span></label>';
+  });
+  $('mk-vibes').innerHTML = html;
+  function draw() {
+    var b = bags[vibe];
+    if (!b || !b.length) {
+      b = bags[vibe] = R.filter(function (r) { return vibe === 'any' || r.t.indexOf(vibe) > -1; });
+      for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; }
+      if (b.length > 1 && b[b.length - 1] === cur) b.unshift(b.pop());
+    }
+    return b.pop();
+  }
+  function d(r) { return es ? r.es : r.en; }
+  function next() {
+    cur = draw();
+    var x = d(cur);
+    $('mk-tags').textContent = cur.t.map(function (k) { return L.tag[k]; }).join(' · ');
+    $('mk-name').textContent = x[0];
+    $('mk-blurb').textContent = x[1];
+    var ul = $('mk-list'); ul.textContent = '';
+    x[2].forEach(function (s) { var li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+    $('mk-steps').textContent = x[3];
+    $('mk-body').hidden = false;
+    var box = $('mk-drink'); box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
+    $('mk-next').textContent = L.again;
+    $('mk-copy').textContent = L.copy;
+    $('mk-msg').textContent = '';
+  }
+  function copyText(txt, ok, fail) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fail);
+    else fail();
+  }
+  $('mk-vibes').addEventListener('change', function (e) { vibe = e.target.value; next(); });
+  $('mk-next').addEventListener('click', next);
+  $('mk-copy').addEventListener('click', function () {
+    if (!cur) next();
+    var x = d(cur);
+    var txt = x[0] + '\n\n' + L.need + ':\n- ' + x[2].join('\n- ') + '\n\n' + L.how + ': ' + x[3] + '\n\n' + L.url;
+    copyText(txt, function () { $('mk-copy').textContent = L.copied; }, function () { $('mk-msg').textContent = txt; });
+  });
+  $('mk-send').addEventListener('click', function () {
+    if (!cur) next();
+    var msg = L.send(d(cur)[0]);
+    if (navigator.share) { navigator.share({ title: d(cur)[0], text: msg, url: L.url }).catch(function () {}); return; }
+    var txt = msg + ' ' + L.url;
+    copyText(txt, function () { $('mk-msg').textContent = L.sent; }, function () { $('mk-msg').textContent = txt; });
+  });
+  next();
+})();
+</script>
+</body>
+</html>
