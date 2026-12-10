@@ -1378,6 +1378,11 @@
     .boom-fine a { color: #fff !important; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.7); text-underline-offset: 2px; }
     .boom-fine a:hover { color: #5DE8B8; }
     @media (max-width: 600px) { .boom-fine { font-size: 12px; max-width: 320px; } }
+    /* soft hand-off from the splash's green ticker into the section below */
+    .hero-wrap::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 180px; z-index: 0; pointer-events: none;
+      background: linear-gradient(180deg, #086044 0%, rgba(8,96,68,0.82) 14%, rgba(8,96,68,0.55) 34%, rgba(8,96,68,0.28) 56%, rgba(8,96,68,0.1) 78%, rgba(8,96,68,0) 100%); }
+    .boom-ticker { border-bottom: 0; background: linear-gradient(180deg, rgba(8,96,68,0.6) 0%, rgba(8,96,68,0.92) 55%, #086044 100%); }
+    @media (max-width: 600px) { .hero-wrap::after { height: 140px; } }
     /* hand-drawn flowers on the splash */
     .boom-flowers { position: absolute; z-index: -1; pointer-events: none; opacity: 0; animation: boomBloom 1.2s ease-out 2s forwards; }
     .boom-flowers svg { display: block; width: 100%; height: auto; transform-origin: 25% 100%; animation: boomSway 7s ease-in-out 3s infinite alternate; }
