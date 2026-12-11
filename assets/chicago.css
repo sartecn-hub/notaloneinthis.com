@@ -123,3 +123,6 @@
 div.res-card { cursor: default; }
 div.res-card:hover { transform: none !important; }
 @media (max-width: 600px) { .cr-btn { min-height: 38px; padding: 8px 13px; font-size: 14px; } }
+
+/* never leave a tile hidden waiting for a fade-in */
+div.res-card.sp-reveal { opacity: 1 !important; transform: none !important; }

@@ -64,6 +64,8 @@
     // swap the whole-card link for a plain tile so the buttons can sit inside it
     var div = document.createElement('div');
     div.className = card.className;
+    // the page's fade-in watcher tracked the old tile, so show this one now
+    div.classList.remove('sp-reveal');
     while (card.firstChild) div.appendChild(card.firstChild);
     Array.prototype.forEach.call(div.querySelectorAll('.res-phone, .res-url'), function (e) { e.remove(); });
     (div.querySelector('.res-card-body') || div).appendChild(row);
