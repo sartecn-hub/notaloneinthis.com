@@ -1102,6 +1102,20 @@
     #suggest { position: relative; isolation: isolate; }
     #suggest::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('../images/chicago-river.webp') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
     /* cara's own photos */
+    /* featured "Your Toolkit" card */
+    .home-card.hc-feature { position: relative; overflow: hidden; border-color: rgba(93,232,184,0.45) !important;
+      background: radial-gradient(ellipse at 100% 0%, rgba(93,232,184,0.22), transparent 55%), linear-gradient(160deg, rgba(18,165,116,0.28), rgba(10,24,18,0.6)) !important;
+      box-shadow: 0 0 0 1px rgba(93,232,184,0.15), 0 10px 34px rgba(18,165,116,0.22) !important; }
+    .hcf-kicker, .hcf-cta { align-self: flex-start; width: auto; }
+    .hcf-kicker { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: #0B5A40; background: #A7F3D0; border-radius: 999px; padding: 3px 10px; margin-bottom: 10px; }
+    .hcf-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; }
+    .hcf-chips span { font-size: 13px; color: #D1FAE5; border: 1px solid rgba(126,227,190,0.35); background: rgba(126,227,190,0.08); border-radius: 999px; padding: 4px 10px; }
+    .hcf-cta { display: inline-flex; align-items: center; gap: 8px; background: #CFF5E6; color: #0B5A40; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 10px 18px; box-shadow: 0 4px 16px rgba(126,227,190,0.3); transition: transform .2s ease, box-shadow .2s ease; animation: hcfPulse 2.8s ease-out 2s 3; }
+    .hcf-cta span { transition: transform .2s ease; }
+    .home-card.hc-feature:hover .hcf-cta { transform: translateY(-1px); box-shadow: 0 0 0 4px rgba(93,232,184,0.2), 0 8px 22px rgba(126,227,190,0.35); }
+    .home-card.hc-feature:hover .hcf-cta span { transform: translateX(4px); }
+    @keyframes hcfPulse { 0% { box-shadow: 0 0 0 0 rgba(93,232,184,0.5); } 70% { box-shadow: 0 0 0 12px rgba(93,232,184,0); } 100% { box-shadow: 0 4px 16px rgba(126,227,190,0.3); } }
+    @media (prefers-reduced-motion: reduce) { .hcf-cta { animation: none; } }
     /* "Also here" mini cards */
     .mini-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
     .mini-cards-label { grid-column: 1 / -1; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(167,243,208,0.8); margin-bottom: -2px; }
@@ -1591,7 +1605,7 @@
       </div>
       <p class="boom-fine">Sin recopilación de datos, sin rastreo. El <a href="counter.html">contador de días</a> solo se guarda en tu propio teléfono o computadora. Este sitio no reemplaza a un médico ni a un proveedor de salud. En una emergencia, llama al <a href="tel:911">911</a>. <a href="privacy.html">Privacidad</a></p>
       <a class="boom-cue" href="#intro">Desliza<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
-      <div class="boom-ticker" aria-hidden="true"><div class="boom-track"><span>Gratis<b>✦</b></span><span>Sin juicios<b>✦</b></span><span>Confidencial<b>✦</b></span><span>Lenguaje sencillo<b>✦</b></span><span>Herramientas de recuperación<b>✦</b></span><span>Chicago y todo el país<b>✦</b></span><span>Gratis<b>✦</b></span><span>Sin juicios<b>✦</b></span><span>Confidencial<b>✦</b></span><span>Lenguaje sencillo<b>✦</b></span><span>Herramientas de recuperación<b>✦</b></span><span>Chicago y todo el país<b>✦</b></span></div></div>
+      <div class="boom-ticker" aria-hidden="true"><div class="boom-track"><span>Gratis<b>✦</b></span><span>Sin juicios<b>✦</b></span><span>Confidencial<b>✦</b></span><span>Lenguaje sencillo<b>✦</b></span><span>Tu kit<b>✦</b></span><span>Chicago y todo el país<b>✦</b></span><span>Gratis<b>✦</b></span><span>Sin juicios<b>✦</b></span><span>Confidencial<b>✦</b></span><span>Lenguaje sencillo<b>✦</b></span><span>Tu kit<b>✦</b></span><span>Chicago y todo el país<b>✦</b></span></div></div>
     </section>
 
     <!-- HERO -->
@@ -1633,7 +1647,7 @@
           <a class="home-card" href="start-here.html"><h3>Empieza aquí</h3><p>Sobredosis, alcohol, familia, recuperación. Encuentra tu próximo paso.</p><span class="hc-more">Ver más →</span></a>
           <a class="home-card" href="resources.html"><h3>Recursos nacionales</h3><p>Líneas de ayuda, buscadores de tratamiento, Narcan gratis y grupos de apoyo.</p><span class="hc-more">Ver más →</span></a>
           <a class="home-card" href="questions.html"><h3>Preguntas comunes</h3><p>Cómo es la desintoxicación, cómo funciona el Narcan, qué hacer después de una recaída y lo que dice la investigación.</p><span class="hc-more">Ver más →</span></a>
-          <a class="home-card" href="tools.html"><h3>Herramientas de recuperación</h3><p>Una pausa para respirar, un contador de días privado e ideas de mocktails.</p><span class="hc-more">Ver más →</span></a>
+          <a class="home-card hc-feature" href="tools.html"><span class="hcf-kicker">Nuevo y gratis</span><h3>Tu kit</h3><p>Gratis, privado y hecho para los momentos difíciles. Nada sale de tu teléfono.</p><span class="hcf-chips"><span>Respira un minuto</span><span>Cuenta tus días</span><span>Arma tu tarjeta de crisis</span><span>Frases para decir no</span><span>Ideas de mocktails</span></span><span class="hcf-cta">Prueba una herramienta <span aria-hidden="true">→</span></span></a>
         </div>
         <div class="mini-cards"><span class="mini-cards-label">También aquí</span><a class="mini-card" href="chicago-resources.html"><span class="mc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="mc-txt"><span class="mc-t">Recursos en Chicago</span><span class="mc-s">Ayuda gratis cerca de ti</span></span><span class="mc-arrow" aria-hidden="true">→</span></a><a class="mini-card" href="glossary.html"><span class="mc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="mc-txt"><span class="mc-t">Glosario</span><span class="mc-s">Desintoxicación, IOP, MAT, explicados</span></span><span class="mc-arrow" aria-hidden="true">→</span></a><a class="mini-card" href="clinics.html"><span class="mc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><span class="mc-txt"><span class="mc-t">Buscar una clínica</span><span class="mc-s">Programas en el condado de Cook</span></span><span class="mc-arrow" aria-hidden="true">→</span></a></div>
       </div>
@@ -1686,7 +1700,7 @@
             <li><a href="glossary.html">Glosario</a></li>
             <li><a href="questions.html">Preguntas comunes</a></li>
             <li><a href="clinics.html">Buscar una clínica</a></li>
-            <li><a href="tools.html">Herramientas de recuperación</a></li>
+            <li><a href="tools.html">Tu kit</a></li>
             <li><a href="counter.html">Contador de días</a></li>
             <li><a href="crisis-card.html">Mi tarjeta de crisis</a></li>
             <li><a href="mocktail.html">Generador de mocktails</a></li>
