@@ -160,7 +160,7 @@ div.res-card.sp-reveal { opacity: 1 !important; transform: none !important; }
 .jump-nav + .page-wrap::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   top: -170px; height: 760px; left: calc(50% - 50vw); right: calc(50% - 50vw);
-  background: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=55&auto=format&fit=crop') center 35% / cover no-repeat;
+  background: url('../images/chicago-river.webp') center 20% / cover no-repeat;
   opacity: 0.2;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%);
@@ -199,8 +199,8 @@ html { overflow-x: clip; }
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
 }
-.page-wrap #families::before { background-image: url('../images/breathing-bg.webp'); }
+.page-wrap #families::before { background-image: url('../images/harbor-sunset.webp'); background-position: center 60%; }
 .page-wrap #housing::before { background-image: url('../images/chicago-river.webp'); }
 .page-wrap #treatment::before { background-image: url('../images/chicago-riverwalk.webp'); background-position: center 30%; opacity: 0.16; }
-.page-wrap #mental-health::before { background-image: url('../images/stacked-stones.jpg'); opacity: 0.24; }
+.page-wrap #mental-health::before { background-image: url('../images/foggy-pines.webp'); opacity: 0.22; }
 .page-wrap #paying::before { background-image: url('../images/chicago-lakefront.webp'); opacity: 0.18; }
