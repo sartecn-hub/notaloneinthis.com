@@ -66,3 +66,48 @@
   .rw-badge.new .rw-medal { animation: none; }
   .rw-bar i, .rw-toast { transition: none; }
 }
+
+/* Compact stamp card (cara, 2026-12-11): one slim row so the tools show
+   on first open without scrolling. */
+.rw-stamps { max-width: 640px; padding: 14px 18px 12px; border-radius: 18px; text-align: left; }
+.rw-stamps .rw-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.rw-stamps h2 { font-size: 22px; margin: 0; line-height: 1.1; }
+.rw-stamps .rw-count { font-size: 13px; color: #7EE3BE; font-weight: 600; white-space: nowrap; }
+.rw-stamps .rw-sub { margin: 2px 0 0; max-width: none; font-size: 13.5px; opacity: .75; }
+.rw-stamps .rw-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; max-width: none; margin: 10px 0 0; }
+.rw-stamps .rw-badge { width: auto; gap: 4px; }
+.rw-stamps .rw-medal { width: 42px; height: 42px; }
+.rw-stamps .rw-medal svg { width: 19px; height: 19px; }
+.rw-stamps .rw-name { font-size: 11.5px; }
+.rw-stamps .rw-note { display: none; }
+.rw-stamps .rw-badge.on .rw-medal { box-shadow: 0 0 0 3px rgba(126,227,190,0.12), 0 0 14px rgba(93,232,184,0.5); }
+.rw-stamps .rw-bar { height: 4px; max-width: none; margin: 10px 0 0; }
+.rw-stamps .rw-full { justify-content: flex-start; gap: 10px; margin: 10px 0 0; padding: 6px 12px 6px 6px; max-width: none; border-radius: 99px; }
+.rw-stamps .rw-full .rw-badge { width: auto; }
+.rw-stamps .rw-full .rw-medal { width: 30px; height: 30px; border-width: 1px; }
+.rw-stamps .rw-full .rw-medal svg { width: 15px; height: 15px; }
+.rw-stamps .rw-full > span:last-child { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.rw-stamps .rw-full b { display: inline; font-size: 17px; }
+.rw-stamps .rw-full span span { font-size: 12.5px; }
+.rw-stamps .rw-private { font-size: 11.5px; margin: 8px 0 0; text-align: center; }
+@media (max-width: 520px) {
+  .rw-stamps { padding: 12px 12px 10px; }
+  .rw-stamps .rw-badge { width: auto; }
+  .rw-stamps .rw-medal { width: 40px; height: 40px; }
+  .rw-stamps .rw-medal svg { width: 18px; height: 18px; }
+  .rw-stamps .rw-name { font-size: 11px; }
+}
+.rw-stamps .rw-top h2 { font-size: 23px !important; line-height: 1.1 !important; margin: 0 !important; }
+.rw-stamps .rw-full { border: 0; padding: 0; margin-top: 8px; }
+.rw-stamps .rw-full.on { padding: 4px 12px 4px 4px; }
+.rw-stamps .rw-full .rw-medal { width: 26px; height: 26px; }
+.rw-stamps .rw-full .rw-medal svg { width: 13px; height: 13px; }
+.rw-stamps .rw-full b { font-size: 16px; }
+@media (max-width: 520px) {
+  .rw-stamps .rw-sub { display: none; }
+  .rw-stamps .rw-shelf { margin-top: 8px; }
+}
+/* Toolkit on phones: shorter title band so the first tool shows on open */
+@media (max-width: 520px) {
+  body:has(#rw-stamps) .page-hero { padding-top: 28px !important; padding-bottom: 34px !important; }
+}

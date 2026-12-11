@@ -1396,8 +1396,8 @@
     @keyframes boomPulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.55); } 70% { box-shadow: 0 0 0 18px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(93,232,184,0); } }
     @keyframes boomUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-    .boom-cue { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; color: rgba(255,255,255,0.85); font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; animation: boomUp 0.7s ease-out 2.1s both; }
-    .boom-cue svg { animation: boomBounce 1.6s ease-in-out infinite; }
+    .boom-cue { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 72px; padding-left: 0.22em; display: flex; flex-direction: column; align-items: center; gap: 2px; color: rgba(255,255,255,0.85); font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none; animation: boomUp 0.7s ease-out 2.1s both; }
+    .boom-cue svg { margin-left: -0.22em; animation: boomBounce 1.6s ease-in-out infinite; }
     .boom-cue:hover { color: #5DE8B8; }
     @keyframes boomBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
 

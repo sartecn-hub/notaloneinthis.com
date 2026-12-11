@@ -31,15 +31,15 @@
   var T = es ? {
     badges: 'Tus insignias', earned: 'Ganada', still: 'Sigue siendo tuya', tomorrow: 'mañana', inDays: function (n) { return 'en ' + n + ' días'; },
     newBadge: function (l) { return '¡Nueva insignia: ' + l + '!'; },
-    stampsH: 'Tus sellos', stampsP: 'Cada herramienta que pruebas enciende un sello. Pruébalas todas y gana la insignia de kit completo.',
+    stampsH: 'Tus sellos', stampsP: 'Cada herramienta que pruebas enciende un sello.',
     count: function (a, b) { return a + ' de ' + b + ' probadas'; }, none: 'Toca una herramienta para conseguir tu primer sello.',
-    fullH: 'Kit completo', fullOff: 'Prueba todas las herramientas para ganarla.', fullOn: 'Las probaste todas. Eso es cuidarte.',
+    fullH: 'Kit completo', fullOff: 'Pruébalas todas para ganarla.', fullOn: 'Las probaste todas. Eso es cuidarte.',
     private: 'Se guarda solo en este dispositivo.', tried: 'Probada',
     stamp: function (l) { return 'Sello ganado: ' + l; }, see: 'Ver mis sellos', fullToast: '¡Kit completo desbloqueado!'
   } : {
     badges: 'Your badges', earned: 'Earned', still: 'Still yours', tomorrow: 'tomorrow', inDays: function (n) { return 'in ' + n + ' days'; },
     newBadge: function (l) { return 'New badge: ' + l + '!'; },
-    stampsH: 'Your stamps', stampsP: 'Every tool you try lights up a stamp. Try them all to unlock the Full toolkit badge.',
+    stampsH: 'Your stamps', stampsP: 'Each tool you try lights up a stamp.',
     count: function (a, b) { return a + ' of ' + b + ' tried'; }, none: 'Tap any tool to get your first stamp.',
     fullH: 'Full toolkit', fullOff: 'Try every tool to unlock it.', fullOn: 'You tried them all. That is taking care of yourself.',
     private: 'Saved only on this device.', tried: 'Tried',
@@ -123,7 +123,10 @@
     function render() {
       var s = stamps(), n = doneCount(s), full = n === TOOLS.length;
       box.innerHTML = '';
-      var h = el('h2'); h.id = 'rw-stamps-h'; h.textContent = T.stampsH; box.appendChild(h);
+      var top = el('div', 'rw-top');
+      var h = el('h2'); h.id = 'rw-stamps-h'; h.textContent = T.stampsH; top.appendChild(h);
+      var cnt = el('p', 'rw-count'); cnt.textContent = T.count(n, TOOLS.length); top.appendChild(cnt);
+      box.appendChild(top);
       var p = el('p', 'rw-sub'); p.textContent = T.stampsP; box.appendChild(p);
       var ul = el('ul', 'rw-shelf');
       TOOLS.forEach(function (t) {
@@ -139,7 +142,6 @@
       box.appendChild(ul);
       var bar = el('div', 'rw-bar'), fill = el('i'); bar.appendChild(fill); box.appendChild(bar);
       setTimeout(function () { fill.style.width = (100 * n / TOOLS.length) + '%'; }, 60);
-      var cnt = el('p', 'rw-count'); cnt.textContent = n ? T.count(n, TOOLS.length) : T.none; box.appendChild(cnt);
       var f = el('div', 'rw-full' + (full ? ' on' : ''));
       f.innerHTML = '<span class="rw-badge' + (full ? ' on' : '') + '"><span class="rw-medal">' + ICON.seal + '</span></span><span><b></b><span></span></span>';
       f.querySelector('b').textContent = T.fullH; f.querySelector('b + span').textContent = full ? T.fullOn : T.fullOff;
