@@ -60,7 +60,6 @@
  ]
 }
   </script>
-  <link rel="preconnect" href="https://images.unsplash.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
@@ -713,6 +712,8 @@
   </style>
   <link rel="stylesheet" href="../assets/splash.css" />
   <script src="../assets/splash.js" defer></script>
+  <link rel="stylesheet" href="../assets/polish.css" />
+  <script src="../assets/polish.js" defer></script>
 </head>
 <body>
 
@@ -759,41 +760,37 @@
 
     <div class="content-wrap">
       <div class="prose">
-
-        <div class="prose-block">
+        <div class="pl-tile pl-short">
           <h2>En pocas palabras</h2>
           <p>Sin cuentas, sin registros, sin cookies y sin rastreo. No recopilamos, guardamos ni vendemos nada sobre ti.</p>
+          <ul class="pl-chips"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Sin cuentas</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Sin cookies</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Sin rastreo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No vendemos nada</li></ul>
         </div>
-
-        <div class="prose-block">
-          <h2>Lo que se queda en tu dispositivo</h2>
+        <div class="pl-grid">
+          <div class="pl-tile">
+            <h2><span class="pl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span><span>Lo que se queda en tu dispositivo</span></h2>
           <p>El <a href="counter.html">contador de días</a> guarda tu fecha solo en tu propio navegador. Nunca nos llega, y si borras los datos del navegador, se borra.</p>
           <p>Si tocas "Ordenar por cercanía" en el <a href="clinics.html">buscador de clínicas</a>, tu ubicación se usa en tu teléfono para ordenar la lista. No se envía a ningún lado.</p>
-        </div>
-
-        <div class="prose-block">
-          <h2>Lo que otras empresas pueden ver</h2>
-          <p>El sitio está alojado en GitHub Pages. Las fuentes vienen de Google Fonts, algunas fotos de Unsplash y el botón "Tip Us" se carga desde Ko-fi. Como con cualquier sitio web, estos servicios reciben datos básicos como tu dirección IP y tipo de navegador cuando se carga una página, y GitHub puede guardarlos en sus registros por seguridad. Nosotros no los vemos ni los usamos.</p>
-        </div>
-
-        <div class="prose-block">
-          <h2>Otros sitios y líneas de ayuda</h2>
+          </div>
+          <div class="pl-tile">
+            <h2><span class="pl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><span>Lo que otras empresas pueden ver</span></h2>
+          <p>El sitio está alojado en GitHub Pages. Las fuentes vienen de Google Fonts y el botón "Tip Us" se carga desde Ko-fi. Como con cualquier sitio web, estos servicios reciben datos básicos como tu dirección IP y tipo de navegador cuando se carga una página, y GitHub puede guardarlos en sus registros por seguridad. Nosotros no los vemos ni los usamos.</p>
+          </div>
+          <div class="pl-tile">
+            <h2><span class="pl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></span><span>Otros sitios y líneas de ayuda</span></h2>
           <p>Los sitios a los que enlazamos, como programas de tratamiento, Ko-fi y mapas, siguen sus propias reglas de privacidad. El 988, la Línea de ayuda de SAMHSA y la Línea de ayuda de Illinois son gratis y confidenciales.</p>
-        </div>
-
-        <div class="prose-block">
-          <h2>Si nos escribes</h2>
+          </div>
+          <div class="pl-tile">
+            <h2><span class="pl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></span><span>Si nos escribes</span></h2>
           <p>El <a href="suggest.html">formulario de sugerencias</a> se entrega a través de Formspree, un servicio de formularios. Tu correo es opcional, solo lo usamos para contestarte y nunca lo compartimos.</p>
-        </div>
-
-        <div class="prose-block">
-          <h2>En un teléfono o computadora compartidos</h2>
+          </div>
+          <div class="pl-tile">
+            <h2><span class="pl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span>En un teléfono o computadora compartidos</span></h2>
           <p>Usa una ventana privada o de incógnito para que este sitio no aparezca en tu historial.</p>
-        </div>
-
-        <div class="prose-block">
-          <h2>Preguntas</h2>
+          </div>
+          <div class="pl-tile">
+            <h2><span class="pl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span>Preguntas</span></h2>
           <p><a href="suggest.html?topic=privacy">Envíanos un mensaje</a> y te contestamos.</p>
+          </div>
         </div>
       </div>
     </div>
