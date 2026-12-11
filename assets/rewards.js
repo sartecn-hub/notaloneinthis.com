@@ -114,7 +114,7 @@
   }
   window.naitStamp = stamp;
 
-  /* Toolkit page: stamp card + "Tried" chips */
+  /* Toolkit page: stamp card */
   function toolsPage() {
     var list = document.querySelector('.tools-list'); if (!list || !document.getElementById('breathe-break')) return;
     var box = el('section', 'rw-stamps'); box.id = 'rw-stamps'; box.setAttribute('aria-labelledby', 'rw-stamps-h');
@@ -136,8 +136,6 @@
         a.querySelector('.rw-note').textContent = s[t.id] ? T.tried : '';
         a.setAttribute('aria-label', label(t) + (s[t.id] ? ', ' + T.tried : ''));
         li.appendChild(a); ul.appendChild(li);
-        var sec = document.getElementById(t.sec), h2 = sec && sec.querySelector('h2');
-        if (h2) { var chip = h2.querySelector('.rw-tried'); if (s[t.id] && !chip) { chip = el('span', 'rw-tried', ICON.check); chip.appendChild(document.createTextNode(T.tried)); h2.appendChild(chip); } }
       });
       box.appendChild(ul);
       var bar = el('div', 'rw-bar'), fill = el('i'); bar.appendChild(fill); box.appendChild(bar);
