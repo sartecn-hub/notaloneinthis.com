@@ -151,3 +151,18 @@ div.res-card.sp-reveal { opacity: 1 !important; transform: none !important; }
 /* jump pills on the Nationwide page */
 .nw-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
 .nw-jump .jump-link { text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 14px; white-space: nowrap; transition: all .2s; }
+
+/* Chicago page: the faded city skyline photo behind the top of the list,
+   like the Nationwide page, in place of the drawn bar "buildings" */
+.hero-skyline { display: none !important; }
+.jump-nav { position: relative; z-index: 1; }
+.jump-nav + .page-wrap { position: relative; isolation: isolate; }
+.jump-nav + .page-wrap::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: -170px; height: 760px; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=55&auto=format&fit=crop') center 35% / cover no-repeat;
+  opacity: 0.2;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%);
+}
+html { overflow-x: clip; }
