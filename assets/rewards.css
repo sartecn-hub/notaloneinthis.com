@@ -1,0 +1,68 @@
+/* Gentle rewards: milestone badges (counter) + Toolkit stamps (tools page).
+   Everything is saved only in this browser (localStorage). */
+
+.rw-shelf { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 10px; margin: 20px auto 6px; padding: 0; list-style: none; max-width: 520px; }
+.rw-badge { width: 88px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.rw-medal { position: relative; width: 62px; height: 62px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  border: 1.5px dashed rgba(207,245,230,0.28); color: rgba(207,245,230,0.42); background: rgba(0,0,0,0.18); transition: transform .3s ease; }
+.rw-medal svg { width: 28px; height: 28px; }
+.rw-name { font-size: 13.5px; font-weight: 600; line-height: 1.2; color: rgba(232,255,246,0.6); }
+.rw-note { font-size: 12px; line-height: 1.25; color: rgba(232,255,246,0.55); }
+.rw-badge.on .rw-medal { border: 1.5px solid #7EE3BE; color: #fff;
+  background: radial-gradient(circle at 35% 30%, rgba(167,243,208,0.45), rgba(18,165,116,0.55) 55%, rgba(8,96,68,0.85));
+  box-shadow: 0 0 0 4px rgba(126,227,190,0.12), 0 0 22px rgba(93,232,184,0.55); }
+.rw-badge.on .rw-name { color: #E8FFF6; }
+.rw-badge.on .rw-note { color: #7EE3BE; }
+.rw-badge.new .rw-medal { animation: rwpop 1.3s ease 1, rwglow 2.4s ease-in-out 1.3s 3; }
+@keyframes rwpop { 0% { transform: scale(.6) rotate(-12deg); } 55% { transform: scale(1.18) rotate(4deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes rwglow { 50% { box-shadow: 0 0 0 7px rgba(126,227,190,0.18), 0 0 36px rgba(93,232,184,0.85); } }
+
+/* Toolkit stamp card */
+.rw-stamps { max-width: 860px; margin: 0 auto; padding: 22px 22px 20px; border-radius: 22px; text-align: center;
+  background: linear-gradient(160deg, rgba(8,96,68,0.55), rgba(4,50,34,0.55)); border: 1px solid rgba(126,227,190,0.22);
+  box-shadow: 0 10px 34px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.06); }
+.rw-stamps h2 { font-family: 'Cormorant Garamond', serif; font-size: 30px; margin: 0 0 4px; color: #fff; }
+.rw-stamps .rw-sub { margin: 0 auto; max-width: 520px; font-size: 15.5px; opacity: .88; }
+.rw-stamps .rw-shelf { max-width: 640px; margin-top: 16px; }
+.rw-stamps .rw-badge { cursor: pointer; text-decoration: none; }
+.rw-stamps a.rw-badge:hover .rw-medal { transform: translateY(-2px) scale(1.04); }
+.rw-bar { height: 8px; max-width: 360px; margin: 14px auto 6px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.rw-bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #5DE8B8, #A7F3D0); box-shadow: 0 0 12px rgba(93,232,184,.7); transition: width 1s ease; }
+.rw-count { font-size: 14px; color: #CFF5E6; margin: 0; }
+.rw-full { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 16px auto 0; padding: 12px 16px; max-width: 460px; border-radius: 16px;
+  border: 1px dashed rgba(207,245,230,0.25); text-align: left; }
+.rw-full .rw-medal { flex: 0 0 auto; }
+.rw-full b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 22px; color: rgba(232,255,246,0.7); line-height: 1.1; }
+.rw-full span { font-size: 13.5px; opacity: .8; }
+.rw-full.on { border: 1px solid rgba(126,227,190,0.55); background: rgba(126,227,190,0.10); box-shadow: 0 0 26px rgba(93,232,184,0.25); }
+.rw-full.on b { color: #fff; }
+.rw-private { font-size: 13px; opacity: .65; margin: 12px 0 0; }
+.rw-private svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: 4px; }
+
+/* "Tried" chip on each tool */
+.rw-tried { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; padding: 2px 9px; border-radius: 99px; vertical-align: 5px;
+  font-family: inherit; font-size: 12px; font-weight: 600; letter-spacing: .4px; color: #CFF5E6; border: 1px solid rgba(126,227,190,0.5); background: rgba(126,227,190,0.12); }
+.rw-tried svg { width: 12px; height: 12px; }
+
+/* Toast */
+.rw-toast { position: fixed; left: 50%; top: 84px; z-index: 9999; transform: translate(-50%, -20px); opacity: 0; pointer-events: none;
+  display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 28px); padding: 10px 16px 10px 10px; border-radius: 99px;
+  background: rgba(6,58,41,0.96); border: 1px solid rgba(126,227,190,0.55); box-shadow: 0 10px 30px rgba(0,0,0,0.35), 0 0 24px rgba(93,232,184,0.35);
+  color: #E8FFF6; font-size: 14.5px; line-height: 1.3; transition: opacity .35s ease, transform .35s ease; }
+.rw-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.rw-toast .rw-medal { width: 38px; height: 38px; flex: 0 0 auto; }
+.rw-toast .rw-medal svg { width: 18px; height: 18px; }
+.rw-toast a { color: #7EE3BE; font-weight: 600; white-space: nowrap; }
+
+.rw-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; }
+
+@media (max-width: 520px) {
+  .rw-badge { width: 76px; }
+  .rw-medal { width: 54px; height: 54px; }
+  .rw-medal svg { width: 24px; height: 24px; }
+  .rw-stamps { padding: 20px 14px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rw-badge.new .rw-medal { animation: none; }
+  .rw-bar i, .rw-toast { transition: none; }
+}
