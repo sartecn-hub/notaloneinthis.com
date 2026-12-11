@@ -166,3 +166,18 @@ div.res-card.sp-reveal { opacity: 1 !important; transform: none !important; }
   mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%);
 }
 html { overflow-x: clip; }
+
+/* Chicago page: hero flows straight into the pills and skyline, no empty band */
+.page-hero:has(.hero-stat-bar) { padding-bottom: 8px !important; }
+.hero-stat-bar { padding-top: 10px !important; padding-bottom: 6px !important; }
+.hero-stat-bar-inner { gap: 10px 32px !important; }
+.jump-nav { padding-top: 10px !important; padding-bottom: 6px !important; }
+.jump-nav + .page-wrap { padding-top: 22px !important; }
+.jump-nav + .page-wrap::before { top: -300px; height: 860px; }
+@media (max-width: 600px) {
+  .hero-stat-bar-inner { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px 16px !important; }
+  .hero-stat { flex-direction: column; align-items: flex-start !important; gap: 2px !important; font-size: 13.5px !important; line-height: 1.35; }
+  .hero-stat strong { font-size: 22px !important; }
+  .jump-nav-inner { gap: 6px !important; }
+  .jump-nav .jump-link { font-size: 14px !important; padding: 5px 12px !important; }
+}
