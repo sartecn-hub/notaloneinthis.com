@@ -151,3 +151,56 @@ div.res-card.sp-reveal { opacity: 1 !important; transform: none !important; }
 /* jump pills on the Nationwide page */
 .nw-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
 .nw-jump .jump-link { text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 14px; white-space: nowrap; transition: all .2s; }
+
+/* Chicago page: the faded city skyline photo behind the top of the list,
+   like the Nationwide page, in place of the drawn bar "buildings" */
+.hero-skyline { display: none !important; }
+.jump-nav { position: relative; z-index: 1; }
+.jump-nav + .page-wrap { position: relative; isolation: isolate; }
+.jump-nav + .page-wrap::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: -170px; height: 760px; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background: url('../images/chicago-river.webp') center 20% / cover no-repeat;
+  opacity: 0.2;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 55%, transparent 100%);
+}
+html { overflow-x: clip; }
+
+/* Chicago page: hero flows straight into the pills and skyline, no empty band */
+.page-hero:has(.hero-stat-bar) { padding-bottom: 8px !important; }
+.hero-stat-bar { padding-top: 10px !important; padding-bottom: 6px !important; }
+.hero-stat-bar-inner { gap: 10px 32px !important; }
+.jump-nav { padding-top: 10px !important; padding-bottom: 6px !important; }
+.jump-nav + .page-wrap { padding-top: 22px !important; }
+.jump-nav + .page-wrap::before { top: -300px; height: 860px; }
+@media (max-width: 600px) {
+  .hero-stat-bar-inner { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px 16px !important; }
+  .hero-stat { flex-direction: column; align-items: flex-start !important; gap: 2px !important; font-size: 13.5px !important; line-height: 1.35; }
+  .hero-stat strong { font-size: 22px !important; }
+  .jump-nav-inner { gap: 6px !important; }
+  .jump-nav .jump-link { font-size: 14px !important; padding: 5px 12px !important; }
+}
+
+/* Chicago page: cara's own photos (her Chicago river, riverwalk and lakefront
+   shots in the strip), soft and faded */
+.cr-strip { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; height: 150px; margin: -6px 0 34px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-composite: intersect; }
+.cr-strip img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; opacity: 0.72; filter: saturate(0.8); transition: opacity .4s, filter .4s; }
+.cr-strip:hover img { opacity: 0.9; filter: saturate(1); }
+@media (max-width: 600px) { .cr-strip { height: 110px; grid-template-columns: 1fr 1fr 1fr; gap: 4px; } }
+
+/* faded photos behind a few sections */
+.page-wrap #families, .page-wrap #housing, .page-wrap #mental-health, .page-wrap #paying, .page-wrap #treatment { position: relative; isolation: isolate; }
+.page-wrap #families::before, .page-wrap #housing::before, .page-wrap #mental-health::before, .page-wrap #paying::before, .page-wrap #treatment::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; inset: -60px -12% -40px;
+  background-size: cover; background-position: center; opacity: 0.2;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+.page-wrap #families::before { background-image: url('../images/harbor-sunset.webp'); background-position: center 60%; }
+.page-wrap #housing::before { background-image: url('../images/chicago-river.webp'); }
+.page-wrap #treatment::before { background-image: url('../images/chicago-riverwalk.webp'); background-position: center 30%; opacity: 0.16; }
+.page-wrap #mental-health::before { background-image: url('../images/foggy-pines.webp'); opacity: 0.22; }
+.page-wrap #paying::before { background-image: url('../images/chicago-lakefront.webp'); opacity: 0.18; }

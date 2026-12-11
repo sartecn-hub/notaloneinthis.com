@@ -795,7 +795,7 @@
 
     /* Faded photo behind the page header */
     .page-hero { position: relative; isolation: isolate; }
-    .page-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&q=55&auto=format&fit=crop') center/cover no-repeat; opacity: 0.22; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+    .page-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('../images/chicago-river.webp') center/cover no-repeat; opacity: 0.22; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
 
     /* Slow parallax on background photos */
     #start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after {
@@ -1020,6 +1020,8 @@
         </section>
 
         <hr class="section-hr" />
+
+        <div class="cr-strip" aria-hidden="true"><img src="../images/chicago-river.webp" alt="" loading="lazy" /><img src="../images/chicago-riverwalk.webp" alt="" loading="lazy" /><img src="../images/chicago-lakefront.webp" alt="" loading="lazy" /></div>
 
         <!-- FREE TREATMENT -->
         <section class="resource-section" id="treatment">

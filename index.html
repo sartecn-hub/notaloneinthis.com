@@ -777,7 +777,7 @@
       content: '';
       position: absolute;
       top: 0; right: 0; bottom: 0; left: 0;
-      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=60&auto=format&fit=crop');
+      background-image: url('images/lake-overlook.webp');
       background-size: cover;
       background-position: center 60%;
       opacity: 0.18;
@@ -1092,16 +1092,27 @@
 
     /* Faded photo backgrounds behind sections */
     #start { position: relative; isolation: isolate; }
-    #start::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=1200&q=55&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+    #start::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('images/lake-overlook.webp') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
     #facts { position: relative; isolation: isolate; }
-    #facts::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?w=1200&q=55&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+    #facts::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('images/foggy-pines.webp') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
     #resources { position: relative; isolation: isolate; }
-    #resources::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&q=55&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+    #resources::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('images/chicago-river.webp') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
     #expect { position: relative; isolation: isolate; }
-    #expect::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=1200&q=55&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+    #expect::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('images/rock-path.webp') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
     #suggest { position: relative; isolation: isolate; }
-    #suggest::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=55&auto=format&fit=crop') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+    #suggest::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('images/chicago-river.webp') center/cover no-repeat; opacity: 0.16; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
     /* cara's own photos */
+    /* homepage photos: one matching set, green-graded, soft edges, side by side on phones too */
+    .home-photos { max-width: 1040px; margin: 8px auto 0; padding: 0 2rem; height: 210px !important; gap: 12px; grid-template-columns: repeat(3, 1fr) !important; overflow: visible !important;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
+    .home-photos .photo-strip-item { height: 100% !important; border-radius: 18px; isolation: isolate;
+      -webkit-mask-image: linear-gradient(transparent 0, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 22%, #000 78%, transparent 100%); }
+    .home-photos .photo-strip-item img { filter: saturate(0.75) brightness(0.85) contrast(0.95) !important; opacity: 0.85; }
+    .home-photos .photo-strip-item::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+      background: linear-gradient(180deg, rgba(18,165,116,0.45), rgba(8,96,68,0.55)); }
+    .home-photos .photo-strip-item:hover img { filter: saturate(0.95) brightness(0.95) !important; opacity: 1; transform: scale(1.03); }
+    @media (max-width: 600px) { .home-photos { height: 150px !important; gap: 8px; padding: 0 1rem; } .home-photos .photo-strip-item { border-radius: 14px; } }
+    #suggest::after { background-image: url('images/foggy-pines.webp') !important; opacity: 0.14 !important; filter: saturate(0.6); }
     #start::after { background-image: url('images/balcony-bench.webp') !important; opacity: 0.2 !important; }
     #facts::after { background-image: url('images/stacked-stones.jpg') !important; opacity: 0.3 !important; }
     .fact a { color: #2F5D50 !important; }
@@ -1614,18 +1625,13 @@
     </section>
 
     <!-- PHOTO STRIP -->
-    <div class="photo-strip" aria-hidden="true">
-      <div class="photo-strip-item">
-        <img src="images/breathing-bg.webp" alt="" loading="lazy" style="object-position:30% 50%" />
-      </div>
-      <div class="photo-strip-item">
-        <img src="images/balcony-bench.webp" alt="" loading="lazy" />
-      </div>
-      <div class="photo-strip-item">
-        <img src="images/stacked-stones.jpg" alt="" loading="lazy" />
-      </div>
-    </div>
 
+
+    <div class="photo-strip home-photos" aria-hidden="true">
+      <div class="photo-strip-item"><img src="images/chicago-river.webp" alt="" loading="lazy" style="object-position:50% 70%" /></div>
+      <div class="photo-strip-item"><img src="images/waterfall.webp" alt="" loading="lazy" style="object-position:50% 55%" /></div>
+      <div class="photo-strip-item"><img src="images/mountain-road.webp" alt="" loading="lazy" style="object-position:75% 55%" /></div>
+    </div>
 
     <!-- CTA BAND -->
     <div id="suggest" class="cta-band">
