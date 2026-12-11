@@ -1,0 +1,153 @@
+/* Resource tile pages (Chicago IL Resources and Nationwide Resources, EN + ES):
+   dark green tiles instead of white boxes, so the lists feel like part of the
+   site rather than a template. Loaded after splash.css on those pages only. */
+
+/* base layout, so any page can use the tile markup */
+.res-list { display: flex !important; flex-direction: column !important; }
+.res-card { display: flex; align-items: flex-start; text-decoration: none; color: inherit; }
+.res-card-body { flex: 1; min-width: 0; }
+.section-banner { display: block; }
+.resource-section { margin-bottom: 36px; }
+.nw-wrap { max-width: 760px; margin: 0 auto; padding: 36px 2rem 64px; }
+@media (max-width: 600px) { .nw-wrap { padding: 28px 1.25rem 48px; } }
+
+/* jump pills */
+.jump-link {
+  background: rgba(255,255,255,0.05) !important; color: rgba(255,255,255,0.88) !important;
+  border: 1px solid rgba(126,227,190,0.32) !important; border-radius: 999px !important;
+}
+.jump-link:hover { background: rgba(126,227,190,0.14) !important; border-color: #7EE3BE !important; color: #fff !important; }
+
+/* section headings: no colored banners, just a soft serif heading with a mint rule */
+.section-banner {
+  background: none !important; border-radius: 0 !important; overflow: visible !important;
+  padding: 0 0 14px !important; margin-bottom: 18px !important;
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, rgba(126,227,190,0.55), rgba(126,227,190,0) 70%) 1;
+}
+.section-banner::after { display: none !important; }
+.banner-text h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 32px !important;
+  font-weight: 600 !important; line-height: 1.15 !important; color: #fff !important; margin-bottom: 6px !important;
+}
+.banner-text p { font-size: 16px !important; color: rgba(255,255,255,0.72) !important; max-width: 560px; }
+.banner-icon { display: none !important; }
+.section-hr {
+  border-top: 0 !important; height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.12), rgba(255,255,255,0));
+}
+
+/* resource tiles */
+.res-card, .aa-card, .sidebar-card, .sidebar-card.emerald, .fact-card {
+  background: linear-gradient(160deg, rgba(126,227,190,0.07), rgba(10,24,18,0.55)) !important;
+  border: 1px solid rgba(126,227,190,0.18) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.88) !important;
+}
+.res-card:hover {
+  border-color: rgba(93,232,184,0.55) !important; transform: translateY(-2px) !important;
+  box-shadow: 0 0 0 1px rgba(93,232,184,0.18), 0 12px 30px rgba(18,165,116,0.2) !important;
+}
+.res-card h4, .aa-card h5, .sidebar-card h4, .sidebar-card.emerald h4, .sidebar-list li strong { color: #fff !important; }
+.res-card p, .aa-card .aa-note, .sidebar-card p, .sidebar-list li { color: rgba(255,255,255,0.74) !important; }
+.aa-card .aa-address { color: rgba(255,255,255,0.55) !important; }
+.res-card .res-phone, .aa-card .aa-phone, .sidebar-list li a { color: #7EE3BE !important; }
+.res-card .res-url, .sidebar-card .sidebar-link, .res-card a:not([class]), .sidebar-card a:not([class]) { color: #A7F3D0 !important; }
+.aa-card { border-left: 3px solid rgba(93,232,184,0.7) !important; }
+.sidebar-list li { border-bottom-color: rgba(255,255,255,0.1) !important; }
+.sidebar-card h4 { font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 22px !important; }
+.sidebar-card.emerald { border-color: rgba(93,232,184,0.4) !important; background: linear-gradient(160deg, rgba(18,165,116,0.22), rgba(10,24,18,0.55)) !important; }
+
+/* badges: quiet outlined labels instead of colored stickers */
+.badge, .badge-rose, .badge-emerald, .badge-blue, .badge-purple {
+  background: transparent !important; color: #A7F3D0 !important;
+  border: 1px solid rgba(126,227,190,0.35) !important; border-radius: 999px !important;
+  font-size: 11.5px !important; letter-spacing: 1.2px !important; padding: 3px 10px !important;
+}
+.badge-rose { color: #FFB4AC !important; border-color: rgba(255,150,140,0.45) !important; }
+.badge-warn { background: transparent !important; color: #FFB4AC !important; border: 1px solid rgba(255,150,140,0.45) !important; border-radius: 999px !important; }
+
+/* numbers row */
+.fact-card .fact-num, .fact-card .fact-num.rose, .fact-card .fact-num.blue { font-family: 'Cormorant Garamond', Georgia, serif !important; font-size: 38px !important; color: #7EE3BE !important; }
+.fact-card p { color: rgba(255,255,255,0.78) !important; }
+
+/* the warning note and the quote */
+.note-box { background: rgba(255,120,110,0.08) !important; border: 1px solid rgba(255,150,140,0.3) !important; color: #FFD2CC !important; border-radius: 12px !important; }
+.quote-strip { background: rgba(126,227,190,0.06) !important; border: 1px solid rgba(126,227,190,0.18); }
+.quote-strip .qs-quote { color: #7EE3BE !important; font-family: 'Cormorant Garamond', Georgia, serif !important; }
+
+/* compact: tighter tiles, smaller type, less space between sections */
+.res-list { gap: 6px !important; }
+.res-card { padding: 11px 14px !important; gap: 10px !important; border-radius: 12px !important; }
+.res-card h4, .res-card-body h4 { font-size: 17px !important; line-height: 1.25 !important; margin-bottom: 2px !important; }
+.res-card p, .res-card-body p { font-size: 14.5px !important; line-height: 1.45 !important; }
+.res-card .res-phone, .res-card .res-url { font-size: 14px !important; margin-top: 2px !important; }
+.badge { font-size: 10.5px !important; padding: 2px 8px !important; margin-top: 1px !important; }
+.aa-grid { gap: 6px !important; }
+.aa-card { padding: 11px 14px !important; }
+.aa-card h5 { font-size: 16px !important; margin-bottom: 2px !important; }
+.aa-card .aa-address, .aa-card .aa-note { font-size: 13px !important; margin-bottom: 2px !important; }
+.aa-card .aa-phone { font-size: 15px !important; }
+.sidebar { gap: 8px !important; }
+.sidebar-card { padding: 14px 16px !important; }
+.sidebar-card h4 { font-size: 20px !important; margin-bottom: 6px !important; }
+.sidebar-list { gap: 5px !important; }
+.sidebar-list li { font-size: 14px !important; padding-bottom: 5px !important; }
+.sidebar-list li strong { font-size: 15px !important; }
+.sidebar-card .sidebar-link { margin-top: 8px !important; font-size: 14px !important; }
+.fact-strip { gap: 6px !important; margin-bottom: 16px !important; }
+.fact-card { padding: 12px 10px !important; }
+.fact-card .fact-num, .fact-card .fact-num.rose, .fact-card .fact-num.blue { font-size: 30px !important; }
+.fact-card p { font-size: 13px !important; line-height: 1.4 !important; }
+.section-banner { padding-bottom: 10px !important; margin-bottom: 12px !important; }
+.banner-text h3 { font-size: 28px !important; margin-bottom: 4px !important; }
+.banner-text p { font-size: 15px !important; }
+.resource-section { margin-bottom: 36px !important; }
+.section-hr { margin: 30px 0 !important; }
+.quote-strip { padding: 16px 20px !important; margin: 18px 0 !important; }
+.note-box { padding: 10px 14px !important; font-size: 15px !important; }
+.page-wrap { padding-top: 36px !important; }
+@media (max-width: 600px) {
+  .res-card { padding: 10px 12px !important; flex-direction: column !important; gap: 6px !important; }
+  .res-card .badge { align-self: flex-start; }
+  .banner-text h3 { font-size: 26px !important; }
+}
+
+/* tap buttons on each tile (added by tiles.js) */
+.cr-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cr-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px;
+  padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1;
+  color: #D1FAE5 !important; text-decoration: none !important; cursor: pointer;
+  background: rgba(126,227,190,0.07); border: 1px solid rgba(126,227,190,0.35);
+  transition: transform .15s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.cr-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+.cr-btn:hover { background: rgba(126,227,190,0.16); border-color: #7EE3BE; transform: translateY(-1px); box-shadow: 0 0 0 3px rgba(93,232,184,0.14); }
+.cr-btn:active { transform: scale(0.97); }
+.cr-btn.cr-primary { background: #CFF5E6; border-color: #CFF5E6; color: #0B5A40 !important; }
+.cr-btn.cr-primary:hover { background: #E3FAF1; border-color: #E3FAF1; }
+.cr-btn.cr-done { background: rgba(93,232,184,0.25); border-color: #5DE8B8; }
+div.res-card { cursor: default; }
+div.res-card:hover { transform: none !important; }
+@media (max-width: 600px) { .cr-btn { min-height: 38px; padding: 8px 13px; font-size: 14px; } }
+
+/* never leave a tile hidden waiting for a fade-in */
+div.res-card.sp-reveal { opacity: 1 !important; transform: none !important; }
+
+/* "Save or share this page" button in the header */
+.cr-share {
+  display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0 8px; padding: 12px 20px;
+  border-radius: 999px; border: 2px solid rgba(255,255,255,0.75); background: rgba(255,255,255,0.08);
+  color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
+}
+.cr-share svg { width: 17px; height: 17px; }
+.cr-share:hover { background: rgba(93,232,184,0.16); border-color: #5DE8B8; transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(93,232,184,0.18); }
+.cr-share:active { transform: scale(0.97); }
+@media (max-width: 600px) { .cr-share { margin-left: 0; width: 100%; justify-content: center; } }
+
+/* jump pills on the Nationwide page */
+.nw-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+.nw-jump .jump-link { text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 14px; white-space: nowrap; transition: all .2s; }
