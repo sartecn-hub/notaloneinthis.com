@@ -126,3 +126,15 @@ div.res-card:hover { transform: none !important; }
 
 /* never leave a tile hidden waiting for a fade-in */
 div.res-card.sp-reveal { opacity: 1 !important; transform: none !important; }
+
+/* "Save or share this page" button in the header */
+.cr-share {
+  display: inline-flex; align-items: center; gap: 8px; margin: 10px 0 0 8px; padding: 12px 20px;
+  border-radius: 999px; border: 2px solid rgba(255,255,255,0.75); background: rgba(255,255,255,0.08);
+  color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
+}
+.cr-share svg { width: 17px; height: 17px; }
+.cr-share:hover { background: rgba(93,232,184,0.16); border-color: #5DE8B8; transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(93,232,184,0.18); }
+.cr-share:active { transform: scale(0.97); }
+@media (max-width: 600px) { .cr-share { margin-left: 0; width: 100%; justify-content: center; } }
