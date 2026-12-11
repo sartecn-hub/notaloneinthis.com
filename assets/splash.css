@@ -146,6 +146,65 @@ footer::before {
 .sp-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .sp-reveal.sp-in { opacity: 1; transform: none; }
 
+/* ── Soft edges between sections, site-wide ──
+   The faded photos behind sections drift as you scroll and are clipped at
+   their section's edge, which left a hard line wherever the clip landed on
+   the photo. splash.js now works out where each section's edges fall on its
+   photo (--sm-a..--sm-d) so the photo always fades to nothing right at the
+   edge. Lines and tinted bands between sections become gradual fades. */
+.hero-wrap::before,
+#start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after {
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--sm-a, 8%), #000 var(--sm-b, 30%), #000 var(--sm-c, 55%), transparent var(--sm-d, 80%)) !important;
+  mask-image: linear-gradient(to bottom, transparent var(--sm-a, 8%), #000 var(--sm-b, 30%), #000 var(--sm-c, 55%), transparent var(--sm-d, 80%)) !important;
+}
+
+/* tinted bands fade in and out instead of starting on a line */
+#facts, .section-alt, .about-photo-row, .cta-band {
+  border-top-color: transparent !important; border-bottom-color: transparent !important;
+}
+#facts {
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.04) 22%, rgba(255,255,255,0.04) 78%, rgba(255,255,255,0) 100%) !important;
+}
+.hero-stat-bar { border-top-color: transparent !important; background: transparent !important; }
+
+/* the dark page starts as a deep green, not near-black, so the green header
+   melts into it instead of dropping off */
+body {
+  background-color: #0F241B !important;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1.2px),
+    linear-gradient(180deg, #0F2A1F 0%, #10251C 25%, #13281F 50%, #11261D 75%, #10251C 100%) !important;
+}
+
+/* photo strip melts into the page above and below */
+.photo-strip {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%);
+}
+
+/* bottom of every page: the dark green lifts back toward the splash green,
+   so the page ends where it began. No hard line above the footer. */
+body { position: relative; }
+body::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; pointer-events: none;
+  height: min(1300px, 70%);
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 100%, rgba(93,232,184,0.16), transparent 70%),
+    linear-gradient(180deg, rgba(11,134,96,0) 0%, rgba(11,134,96,0.18) 30%, rgba(11,134,96,0.55) 60%, #0B8660 85%, #0A7D59 100%);
+}
+footer {
+  border-top-color: transparent !important;
+  background: transparent !important;
+}
+footer::before { display: none; }
+/* footer text stays easy to read on the brighter green */
+footer, footer p, .footer-tagline, .footer-disclaimer, .footer-bottom { color: rgba(255,255,255,0.9) !important; }
+footer h4 { color: #D1FAE5 !important; }
+footer ul a, .footer-bottom em { color: #fff !important; }
+footer ul a:hover { color: #D1FAE5 !important; }
+.footer-logo span { color: #A7F3D0 !important; }
+.footer-bottom { border-top-color: rgba(255,255,255,0.22) !important; }
+
 @media (prefers-reduced-motion: reduce) {
   .page-hero h1 em, .sp-glow, .nav > .nav-cta { animation: none !important; }
   .sp-petal { display: none; }

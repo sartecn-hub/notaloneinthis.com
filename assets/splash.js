@@ -68,4 +68,41 @@
       io.observe(el);
     });
   }
+  // 5. Soft edges: each section's faded background photo fades to nothing
+  //    exactly at the section's top and bottom edge, wherever the photo has
+  //    drifted to, so no hard line shows between sections.
+  var fadeEls = Array.prototype.slice.call(document.querySelectorAll('#start, #facts, #resources, #expect, #suggest, .page-hero, .hero-wrap'));
+  if (fadeEls.length) {
+    var fadeTick = false;
+    var fadeAll = function () {
+      fadeTick = false;
+      var vh = window.innerHeight;
+      fadeEls.forEach(function (el) {
+        var pseudo = el.classList.contains('hero-wrap') ? '::before' : '::after';
+        var cs = getComputedStyle(el, pseudo);
+        if (!cs || cs.content === 'none') return;
+        var r = el.getBoundingClientRect();
+        var h = r.height;
+        // same drift the page's own photo script uses
+        var py = reduce ? 0 : (r.top + 300 - vh / 2) * -0.12;
+        if (!reduce && (r.bottom < -200 || r.top > vh + 200)) py = parseFloat(el.style.getPropertyValue('--py')) || 0;
+        var t = (parseFloat(cs.top) || 0) + py;      // photo's top, measured from the section's top
+        var boxH = parseFloat(cs.height) || h;
+        var a = Math.max(-t, 0), d = Math.min(h - t, boxH); // visible part of the photo, in its own box
+        h = d - a;
+        var fTop = el.classList.contains('page-hero') ? Math.min(h * 0.3, 140) : Math.min(h * 0.35, 220);
+        var fBot = Math.min(h * 0.4, 240);
+        el.style.setProperty('--sm-a', a.toFixed(1) + 'px');
+        el.style.setProperty('--sm-b', (a + fTop).toFixed(1) + 'px');
+        el.style.setProperty('--sm-c', Math.max(a + fTop, d - fBot).toFixed(1) + 'px');
+        el.style.setProperty('--sm-d', d.toFixed(1) + 'px');
+      });
+    };
+    var fadeSoon = function () { if (!fadeTick) { fadeTick = true; requestAnimationFrame(fadeAll); } };
+    window.addEventListener('scroll', fadeSoon, { passive: true });
+    window.addEventListener('resize', fadeSoon);
+    window.addEventListener('load', fadeSoon);
+    if ('ResizeObserver' in window) { var ro = new ResizeObserver(fadeSoon); fadeEls.forEach(function (el) { ro.observe(el); }); }
+    fadeAll();
+  }
 })();
