@@ -714,6 +714,9 @@
     .ctr-setup .hint { font-size: 14px; opacity: 0.75; margin: 4px 0 16px; }
     .ctr-setup input { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.25); color: #fff; color-scheme: dark; }
     .ctr-setup input:focus { outline: 2px solid #7EE3BE; outline-offset: 1px; }
+    /* iPhone Safari: keep the date box inside the card, same size as the text box */
+    .ctr-setup input[type=date] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; min-height: 54px; text-align: left; line-height: 1.4; }
+    .ctr-setup input[type=date]::-webkit-date-and-time-value { text-align: left; margin: 0; }
     .ctr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 600; font-size: 16px; border-radius: 999px; padding: 12px 22px; border: 0; cursor: pointer; background: #CFF5E6; color: #0B5A40; box-shadow: 0 4px 14px rgba(126,227,190,0.25); transition: transform .2s, background .2s; }
     .ctr-btn:hover { background: #E3FAF1; transform: translateY(-1px); }
     .ctr-btn.ghost { background: transparent; color: #7EE3BE; border: 1.5px solid rgba(126,227,190,0.5); box-shadow: none; }
