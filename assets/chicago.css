@@ -67,3 +67,40 @@
 .note-box { background: rgba(255,120,110,0.08) !important; border: 1px solid rgba(255,150,140,0.3) !important; color: #FFD2CC !important; border-radius: 12px !important; }
 .quote-strip { background: rgba(126,227,190,0.06) !important; border: 1px solid rgba(126,227,190,0.18); }
 .quote-strip .qs-quote { color: #7EE3BE !important; font-family: 'Cormorant Garamond', Georgia, serif !important; }
+
+/* compact: tighter tiles, smaller type, less space between sections */
+.res-list { gap: 6px !important; }
+.res-card { padding: 11px 14px !important; gap: 10px !important; border-radius: 12px !important; }
+.res-card h4, .res-card-body h4 { font-size: 17px !important; line-height: 1.25 !important; margin-bottom: 2px !important; }
+.res-card p, .res-card-body p { font-size: 14.5px !important; line-height: 1.45 !important; }
+.res-card .res-phone, .res-card .res-url { font-size: 14px !important; margin-top: 2px !important; }
+.badge { font-size: 10.5px !important; padding: 2px 8px !important; margin-top: 1px !important; }
+.aa-grid { gap: 6px !important; }
+.aa-card { padding: 11px 14px !important; }
+.aa-card h5 { font-size: 16px !important; margin-bottom: 2px !important; }
+.aa-card .aa-address, .aa-card .aa-note { font-size: 13px !important; margin-bottom: 2px !important; }
+.aa-card .aa-phone { font-size: 15px !important; }
+.sidebar { gap: 8px !important; }
+.sidebar-card { padding: 14px 16px !important; }
+.sidebar-card h4 { font-size: 20px !important; margin-bottom: 6px !important; }
+.sidebar-list { gap: 5px !important; }
+.sidebar-list li { font-size: 14px !important; padding-bottom: 5px !important; }
+.sidebar-list li strong { font-size: 15px !important; }
+.sidebar-card .sidebar-link { margin-top: 8px !important; font-size: 14px !important; }
+.fact-strip { gap: 6px !important; margin-bottom: 16px !important; }
+.fact-card { padding: 12px 10px !important; }
+.fact-card .fact-num, .fact-card .fact-num.rose, .fact-card .fact-num.blue { font-size: 30px !important; }
+.fact-card p { font-size: 13px !important; line-height: 1.4 !important; }
+.section-banner { padding-bottom: 10px !important; margin-bottom: 12px !important; }
+.banner-text h3 { font-size: 28px !important; margin-bottom: 4px !important; }
+.banner-text p { font-size: 15px !important; }
+.resource-section { margin-bottom: 36px !important; }
+.section-hr { margin: 30px 0 !important; }
+.quote-strip { padding: 16px 20px !important; margin: 18px 0 !important; }
+.note-box { padding: 10px 14px !important; font-size: 15px !important; }
+.page-wrap { padding-top: 36px !important; }
+@media (max-width: 600px) {
+  .res-card { padding: 10px 12px !important; flex-direction: column !important; gap: 6px !important; }
+  .res-card .badge { align-self: flex-start; }
+  .banner-text h3 { font-size: 26px !important; }
+}
