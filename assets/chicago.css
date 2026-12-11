@@ -104,3 +104,22 @@
   .res-card .badge { align-self: flex-start; }
   .banner-text h3 { font-size: 26px !important; }
 }
+
+/* tap buttons on each tile (added by chicago.js) */
+.cr-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cr-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px;
+  padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1;
+  color: #D1FAE5 !important; text-decoration: none !important; cursor: pointer;
+  background: rgba(126,227,190,0.07); border: 1px solid rgba(126,227,190,0.35);
+  transition: transform .15s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.cr-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+.cr-btn:hover { background: rgba(126,227,190,0.16); border-color: #7EE3BE; transform: translateY(-1px); box-shadow: 0 0 0 3px rgba(93,232,184,0.14); }
+.cr-btn:active { transform: scale(0.97); }
+.cr-btn.cr-primary { background: #CFF5E6; border-color: #CFF5E6; color: #0B5A40 !important; }
+.cr-btn.cr-primary:hover { background: #E3FAF1; border-color: #E3FAF1; }
+.cr-btn.cr-done { background: rgba(93,232,184,0.25); border-color: #5DE8B8; }
+div.res-card { cursor: default; }
+div.res-card:hover { transform: none !important; }
+@media (max-width: 600px) { .cr-btn { min-height: 38px; padding: 8px 13px; font-size: 14px; } }
