@@ -788,6 +788,8 @@
   </style>
   <link rel="stylesheet" href="assets/splash.css" />
   <script src="assets/splash.js" defer></script>
+  <link rel="stylesheet" href="assets/rewards.css" />
+  <script src="assets/rewards.js" defer></script>
 </head>
 <body>
 
@@ -850,7 +852,7 @@
             <button type="button" class="ctr-btn" id="ctr-start">Start my counter</button>
             <button type="button" class="ctr-btn ghost" id="ctr-cancel" hidden>Cancel</button>
           </div>
-          <p class="ctr-private">🔒 Saved only on this phone or computer. Nothing is sent to us or anyone else.</p>
+          <p class="ctr-private">Saved only on this phone or computer. Nothing is sent to us or anyone else.</p>
         </div>
 
         <div class="ctr-card ctr-show" id="ctr-show" hidden aria-live="polite">
@@ -887,7 +889,7 @@
               <button type="button" class="ctr-btn ghost" id="ctr-pick">Pick a different date</button>
             </div>
           </div>
-          <p class="ctr-private">🔒 Saved only on this device. Clearing your browser data will clear it too.</p>
+          <p class="ctr-private">Saved only on this device. Clearing your browser data will clear it too.</p>
         </div>
         <div class="ctr-card ctr-share" id="ctr-share" hidden>
           <h3 class="ctr-share-h" id="ctr-share-h"></h3>
@@ -1237,26 +1239,26 @@
   /* Daily reminder, check-ins, sharing and support. Check-ins are also saved only in this browser. */
   var DONATE_URL = 'https://ko-fi.com/notaloneinthis'; /* paste the Ko-fi link here to show the "Help keep this free" box */
   var X = es ? {
-    rk: 'El recordatorio de hoy', ck: 'Hoy cumplí conmigo 💪', ckDone: '✓ Listo. ¡Nos vemos mañana!',
+    rk: 'El recordatorio de hoy', ck: 'Hoy cumplí conmigo', ckDone: '✓ Listo. ¡Nos vemos mañana!',
     ckn: function (n) { return n === 1 ? 'día que cumpliste contigo' : 'días que cumpliste contigo'; },
-    cele: function (l) { return '🎉 ¡Hoy cumples ' + l + '! Lo lograste. Celébralo y crea tu tarjeta para compartir.'; },
+    cele: function (l) { return '¡Hoy cumples ' + l + '! Lo lograste. Celébralo y crea tu tarjeta para compartir.'; },
     tellH: '¿Conoces a alguien que lo necesite?', tellP: 'Compartir el contador no cuesta nada y puede ser el empujón que necesita.',
     tellBtn: 'Copiar un mensaje para un amigo', copied: '¡Copiado! Pégalo en un mensaje.',
-    tellMsg: 'Hola, he estado usando este contador gratis de días en recuperación y pensé en ti. Sin registro, sin presión. 💚 https://notaloneinthis.com/es/counter.html',
+    tellMsg: 'Hola, he estado usando este contador gratis de días en recuperación y pensé en ti. Sin registro, sin presión. https://notaloneinthis.com/es/counter.html',
     homeH: 'Tenlo a un toque', homeP: 'Agrega el contador a tu pantalla de inicio para que tus días te esperen cada mañana.',
     ios: 'iPhone: toca Compartir y luego “Agregar a inicio”.', and: 'Android: toca el menú ⋮ y luego “Agregar a la pantalla principal”.',
-    giveH: 'Ayuda a que siga siendo gratis 💚', giveP: 'Este sitio lo construye y mantiene una sola persona en Chicago. Sin anuncios, sin registro. Un pequeño café ayuda a que siga para la próxima persona.',
+    giveH: 'Ayuda a que siga siendo gratis', giveP: 'Este sitio lo construye y mantiene una sola persona en Chicago. Sin anuncios, sin registro. Un pequeño café ayuda a que siga para la próxima persona.',
     giveBtn: 'Invítame un café', back: 'Vuelve mañana. Tu nuevo número te estará esperando.'
   } : {
-    rk: "Today's reminder", ck: 'I showed up today 💪', ckDone: '✓ Checked in. See you tomorrow!',
+    rk: "Today's reminder", ck: 'I showed up today', ckDone: '✓ Checked in. See you tomorrow!',
     ckn: function (n) { return n === 1 ? 'day you showed up for yourself' : 'days you showed up for yourself'; },
-    cele: function (l) { return '🎉 ' + l + ' today! You did that. Be proud of yourself, then make your share card.'; },
+    cele: function (l) { return l + ' today! You did that. Be proud of yourself, then make your share card.'; },
     tellH: 'Know someone who needs this?', tellP: 'Sharing the counter costs nothing and might be the nudge they need.',
     tellBtn: 'Copy a message for a friend', copied: 'Copied! Paste it in a text or DM.',
-    tellMsg: "Hey, I've been using this free recovery day counter and thought of you. No sign-up, no pressure. 💚 https://notaloneinthis.com/counter.html",
+    tellMsg: "Hey, I've been using this free recovery day counter and thought of you. No sign-up, no pressure. https://notaloneinthis.com/counter.html",
     homeH: 'Keep it one tap away', homeP: 'Add the counter to your home screen so your days are waiting for you every morning.',
     ios: 'iPhone: tap Share, then “Add to Home Screen”.', and: 'Android: tap the ⋮ menu, then “Add to Home screen”.',
-    giveH: 'Help keep this free 💚', giveP: 'This site is built and run by one person in Chicago. No ads, no sign-ups. A small coffee keeps it going for the next person.',
+    giveH: 'Help keep this free', giveP: 'This site is built and run by one person in Chicago. No ads, no sign-ups. A small coffee keeps it going for the next person.',
     giveBtn: 'Buy me a coffee', back: 'Come back tomorrow. Your new number will be waiting.'
   };
   var QUOTES = es ? [
@@ -1318,14 +1320,14 @@
     look: 'Mírate. Llevas', shareH: 'Tu historia puede ser el día uno de alguien',
     shareP: 'Publica tu tarjeta en Instagram o mándala a tu chat. Cuando compartes lo lejos que has llegado, alguien que está batallando ve que sí se puede.',
     cap: 'Copiar texto para publicar', capDone: '¡Copiado! Pégalo con tu tarjeta.',
-    caption: function (d) { return d.toLocaleString(T.locale) + (d === 1 ? ' día' : ' días') + ' en recuperación. Sigo adelante, un día a la vez. 💚 notaloneinthis.com/es/counter.html'; },
+    caption: function (d) { return d.toLocaleString(T.locale) + (d === 1 ? ' día' : ' días') + ' en recuperación. Sigo adelante, un día a la vez. notaloneinthis.com/es/counter.html'; },
     live: function (h, m, s) { return h + ' horas · ' + m + ' minutos · ' + s + ' segundos'; },
     help: ['¿Necesitas hablar con alguien ahora? Llama o textea al ', ' (oprime 2 para español) o llama a la Línea de ayuda de Illinois al ', '.']
   } : {
     look: "Look at you. You've been going strong for", shareH: "Your story could be someone's day one",
     shareP: "Post your card on Instagram or send it to your group chat. When you share how far you've come, someone who's struggling sees that it's possible.",
     cap: 'Copy a caption', capDone: 'Copied! Paste it with your card.',
-    caption: function (d) { return d.toLocaleString(T.locale) + (d === 1 ? ' day' : ' days') + ' in recovery. Proud of myself and still going. 💚 notaloneinthis.com/counter.html'; },
+    caption: function (d) { return d.toLocaleString(T.locale) + (d === 1 ? ' day' : ' days') + ' in recovery. Proud of myself and still going. notaloneinthis.com/counter.html'; },
     live: function (h, m, s) { return h + ' hours · ' + m + ' minutes · ' + s + ' seconds'; },
     help: ['Need to talk to someone right now? Call or text ', ' or call the Illinois Helpline at ', '.']
   };
