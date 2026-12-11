@@ -1,4 +1,4 @@
-/* Chicago IL Resources (EN + ES): turns each tile's phone, text line,
+/* Resource tile pages (Chicago + Nationwide, EN + ES): turns each tile's phone, text line,
    website and address into tap buttons: Call, Text, Website, Directions,
    Copy. Without this script the tiles still work as plain links. */
 (function () {
@@ -56,8 +56,8 @@
     var row = document.createElement('div');
     row.className = 'cr-actions';
     if (callNum) row.appendChild(btn('call', L.call + ' ' + (phone ? phone.replace(/^1-/, '') : short), 'tel:' + digits(callNum), true));
-    if (tm) row.appendChild(btn('text', L.text + (tm[2].length > 6 ? '' : ' ' + tm[2]), 'sms:' + digits(tm[2]) + (tm[1] ? (/iPhone|iPad/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(tm[1]) : '')));
-    if (site) row.appendChild(btn('web', L.web, site, !callNum));
+    if (tm) row.appendChild(btn('text', L.text + (tm[2].length > 6 ? '' : ' ' + tm[2]), 'sms:' + digits(tm[2]) + (tm[1] ? (/iPhone|iPad/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(tm[1]) : ''), !callNum));
+    if (site) row.appendChild(btn('web', L.web, site, !callNum && !tm));
     if (guide) row.appendChild(btn('web', L.read, guide, true));
     if (addr) row.appendChild(btn('map', L.map, mapsUrl(addr)));
     if (phone) row.appendChild(copyBtn(phone));

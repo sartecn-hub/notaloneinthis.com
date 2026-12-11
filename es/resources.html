@@ -1436,6 +1436,8 @@
   </style>
   <link rel="stylesheet" href="../assets/splash.css" />
   <script src="../assets/splash.js" defer></script>
+  <link rel="stylesheet" href="../assets/tiles.css" />
+  <script src="../assets/tiles.js" defer></script>
 </head>
 <body class="subpage">
 
@@ -1478,51 +1480,166 @@
         <h1>Recursos <em>nacionales</em></h1>
         <p class="lead">Qué es realmente cada uno. Sin enlaces a ciegas.</p>
         <a class="btn-primary" href="clinics.html">Buscar tratamiento cerca de mí →</a>
+        <button type="button" class="cr-share" data-share>Guardar o compartir esta página</button>
       </div>
     </div>
 
     <section id="resources" aria-label="Recursos nacionales">
-      <div class="section">
-        <div>
+      <div class="nw-wrap">
+          <nav class="nw-jump" aria-label="En esta página"><a class="jump-link" href="#crisis">Llama o textea</a><a class="jump-link" href="#treatment">Buscar tratamiento</a><a class="jump-link" href="#harm">Más seguridad</a><a class="jump-link" href="#meetings">Reuniones</a><a class="jump-link" href="#families">Familias</a></nav>
+        <section class="resource-section" id="crisis">
+          <div class="section-banner">
+            <div class="banner-text"><h3>Llama o textea ahora</h3><p>Gratis, confidencial, y contesta una persona de verdad. No necesitas seguro.</p></div>
+          </div>
           <div class="res-list">
-            <a class="res-item" href="https://www.samhsa.gov/find-help/national-helpline" target="_blank" rel="noopener">
-              <span class="badge">Crisis</span>
-              <div><h4>Línea Nacional de Ayuda de SAMHSA</h4><p>Referidos a tratamiento gratis, confidenciales, 24/7, también en español. Contesta una persona de verdad. No se crea ningún registro. 1-800-662-4357</p></div>
+            <a class="res-card" href="https://www.samhsa.gov/find-help/national-helpline" target="_blank" rel="noopener">
+              <span class="badge badge-rose">Crisis</span>
+              <div class="res-card-body">
+                <h4>Línea Nacional de Ayuda de SAMHSA</h4>
+                <p>Referidos a tratamiento gratis 24/7, en inglés y español. Te preguntan por tu situación y te conectan con opciones locales. No se crea ningún registro.</p>
+                <span class="res-phone">Llama al 1-800-662-4357</span>
+                <span class="res-url">samhsa.gov</span>
+              </div>
             </a>
-            <a class="res-item" href="https://findtreatment.gov" target="_blank" rel="noopener">
-              <span class="badge">Tratamiento</span>
-              <div><h4>Buscador de tratamiento de SAMHSA</h4><p>Busca por código postal. Filtra por tipo (desintoxicación, internado, ambulatorio), forma de pago y Medicaid. findtreatment.gov</p></div>
+            <a class="res-card" href="https://988lifeline.org/es/home/" target="_blank" rel="noopener">
+              <span class="badge badge-rose">Crisis</span>
+              <div class="res-card-body">
+                <h4>988 Línea de Prevención del Suicidio y Crisis</h4>
+                <p>Llama o textea al 988 a cualquier hora para una crisis de salud mental, de uso de sustancias, o ambas. Oprime 2 para español.</p>
+                <span class="res-phone">Llama o textea al 988</span>
+                <span class="res-url">988lifeline.org</span>
+              </div>
             </a>
-            <a class="res-item" href="https://www.buppractice.com/find-a-doctor" target="_blank" rel="noopener">
-              <span class="badge">Medicamentos</span>
-              <div><h4>Encuentra un médico que recete buprenorfina</h4><p>Suboxone necesita receta. Muchos proveedores ofrecen telemedicina para que empieces desde casa.</p></div>
+            <a class="res-card" href="https://www.crisistextline.org" target="_blank" rel="noopener">
+              <span class="badge badge-rose">Texto</span>
+              <div class="res-card-body">
+                <h4>Crisis Text Line</h4>
+                <p>¿Prefieres escribir? Textea HOLA al 741741 para hablar con un consejero de crisis capacitado, 24/7.</p>
+                <span class="res-phone">Textea "HOLA" al 741741</span>
+                <span class="res-url">crisistextline.org</span>
+              </div>
             </a>
-            <a class="res-item" href="https://nextdistro.org" target="_blank" rel="noopener">
-              <span class="badge">Reducción de daños</span>
-              <div><h4>Naloxona gratis de NEXT Distro</h4><p>Narcan por correo, directo a tu puerta. Sin preguntas. Gratis en la mayoría de los estados.</p></div>
-            </a>
-            <a class="res-item" href="https://www.smartrecovery.org" target="_blank" rel="noopener">
-              <span class="badge">Apoyo entre pares</span>
-              <div><h4>SMART Recovery</h4><p>Alternativa a los 12 pasos basada en la ciencia. No hace falta creer en un poder superior. Reuniones en línea y en persona.</p></div>
-            </a>
-            <a class="res-item" id="families" href="https://al-anon.org" target="_blank" rel="noopener">
-              <span class="badge">Para familias</span>
-              <div><h4>Grupos de Familia Al-Anon</h4><p>Para personas cuyos seres queridos tienen problemas con sustancias. Las reuniones se enfocan en tu bienestar. En línea y en persona, también en español.</p></div>
-            </a>
-            <a class="res-item" href="https://www.shatterproof.org" target="_blank" rel="noopener">
-              <span class="badge">Para familias</span>
-              <div><h4>Shatterproof</h4><p>Guías prácticas para familias: qué decir, qué no decir y cómo encontrar tratamiento para tu ser querido (en inglés).</p></div>
-            </a>
-            <a class="res-item" href="https://www.nami.org/Support-Education/Support-Groups" target="_blank" rel="noopener">
-              <span class="badge">Salud mental</span>
-              <div><h4>Grupos de apoyo de NAMI</h4><p>Grupos gratis dirigidos por pares para personas con condiciones de salud mental, incluida la adicción concurrente.</p></div>
-            </a>
-            <a class="res-item" href="https://www.intherooms.com" target="_blank" rel="noopener">
-              <span class="badge">Recuperación en línea</span>
-              <div><h4>In The Rooms</h4><p>Comunidad de recuperación en línea con reuniones virtuales 24/7 de AA, NA y muchos otros programas (mayormente en inglés).</p></div>
+            <a class="res-card" href="https://www.nami.org/support-education/nami-helpline/" target="_blank" rel="noopener">
+              <span class="badge badge-emerald">Salud mental</span>
+              <div class="res-card-body">
+                <h4>Línea de ayuda de NAMI</h4>
+                <p>Información, apoyo y referidos de salud mental, también cuando se combina con el uso de sustancias. Lunes a viernes, 10 a.m. a 10 p.m. hora del Este. Hay ayuda en español.</p>
+                <span class="res-phone">Llama al 1-800-950-6264</span>
+                <span class="res-url">nami.org</span>
+              </div>
             </a>
           </div>
-        </div>
+        </section>
+        <section class="resource-section" id="treatment">
+          <div class="section-banner">
+            <div class="banner-text"><h3>Buscar tratamiento</h3><p>Busca por código postal programas y médicos cerca de ti, incluidos los que aceptan Medicaid o cobran según tus ingresos.</p></div>
+          </div>
+          <div class="res-list">
+            <a class="res-card" href="https://findtreatment.gov" target="_blank" rel="noopener">
+              <span class="badge badge-emerald">Tratamiento</span>
+              <div class="res-card-body">
+                <h4>FindTreatment.gov</h4>
+                <p>El buscador oficial del gobierno de programas con licencia. Filtra por desintoxicación, internado, ambulatorio, forma de pago y Medicaid.</p>
+                <span class="res-url">findtreatment.gov</span>
+              </div>
+            </a>
+            <a class="res-card" href="https://www.samhsa.gov/substance-use/treatment/find-treatment/buprenorphine-practitioner-locator" target="_blank" rel="noopener">
+              <span class="badge badge-emerald">Medicamentos</span>
+              <div class="res-card-body">
+                <h4>Buscador de médicos de buprenorfina (Suboxone)</h4>
+                <p>Encuentra un médico que pueda recetar buprenorfina. Muchos ofrecen telemedicina para que empieces desde casa (en inglés).</p>
+                <span class="res-url">samhsa.gov → buprenorfina</span>
+              </div>
+            </a>
+          </div>
+        </section>
+        <section class="resource-section" id="harm">
+          <div class="section-banner">
+            <div class="banner-text"><h3>Más seguridad, sin juicios</h3><p>Para quien está usando ahora mismo. Tu vida importa tal como estás.</p></div>
+          </div>
+          <div class="res-list">
+            <a class="res-card" href="https://nextdistro.org" target="_blank" rel="noopener">
+              <span class="badge badge-emerald">Gratis</span>
+              <div class="res-card-body">
+                <h4>Naloxona por correo de NEXT Distro</h4>
+                <p>Narcan (naloxona) por correo, directo a tu puerta, sin preguntas. Gratis en muchos estados. También tiras de prueba de fentanilo y otros materiales.</p>
+                <span class="res-url">nextdistro.org</span>
+              </div>
+            </a>
+            <a class="res-card" href="tel:18009285330">
+              <span class="badge badge-emerald">Gratis</span>
+              <div class="res-card-body">
+                <h4>Never Use Alone</h4>
+                <p>Si vas a usar solo, llama y quédate en la línea. Si dejas de responder, mandan ayuda a donde estás. Gratis y confidencial.</p>
+                <span class="res-phone">Llama al 800-928-5330 (español)</span>
+              </div>
+            </a>
+          </div>
+        </section>
+        <section class="resource-section" id="meetings">
+          <div class="section-banner">
+            <div class="banner-text"><h3>Reuniones y apoyo entre pares</h3><p>Grupos gratis en persona y en línea. Prueba varios. No todos conectan con el primero, y está bien.</p></div>
+          </div>
+          <div class="res-list">
+            <a class="res-card" href="https://www.smartrecovery.org" target="_blank" rel="noopener">
+              <span class="badge badge-emerald">Gratis</span>
+              <div class="res-card-body">
+                <h4>SMART Recovery</h4>
+                <p>Alternativa a los 12 pasos basada en la ciencia. No hace falta creer en un poder superior. Reuniones en línea y en persona, algunas en español.</p>
+                <span class="res-url">smartrecovery.org</span>
+              </div>
+            </a>
+            <a class="res-card" href="https://www.intherooms.com" target="_blank" rel="noopener">
+              <span class="badge badge-emerald">En línea</span>
+              <div class="res-card-body">
+                <h4>In The Rooms</h4>
+                <p>Comunidad de recuperación en línea con reuniones virtuales a toda hora de AA, NA y muchos otros programas (mayormente en inglés).</p>
+                <span class="res-url">intherooms.com</span>
+              </div>
+            </a>
+            <a class="res-card" href="https://www.nami.org/Support-Education/Support-Groups" target="_blank" rel="noopener">
+              <span class="badge badge-emerald">Gratis</span>
+              <div class="res-card-body">
+                <h4>Grupos de apoyo de NAMI</h4>
+                <p>Grupos gratis dirigidos por pares para personas con condiciones de salud mental, incluida la adicción concurrente.</p>
+                <span class="res-url">nami.org → grupos de apoyo</span>
+              </div>
+            </a>
+          </div>
+        </section>
+        <section class="resource-section" id="families">
+          <div class="section-banner">
+            <div class="banner-text"><h3>Para familias y seres queridos</h3><p>Querer a alguien que bebe o usa drogas agota. Esto es para ti, esté o no listo tu ser querido para pedir ayuda.</p></div>
+          </div>
+          <div class="res-list">
+            <a class="res-card" href="https://al-anon.org/al-anon-meetings/find-an-al-anon-meeting/" target="_blank" rel="noopener">
+              <span class="badge badge-emerald">Gratis</span>
+              <div class="res-card-body">
+                <h4>Grupos de Familia Al-Anon</h4>
+                <p>Reuniones gratis para cualquier persona afectada por la forma de beber de otra. En persona, en línea y por teléfono, también en español. Alateen es para adolescentes.</p>
+                <span class="res-phone">Llama al 1-888-425-2666</span>
+                <span class="res-url">al-anon.org</span>
+              </div>
+            </a>
+            <a class="res-card" href="https://nar-anon.org/find-a-meeting/" target="_blank" rel="noopener">
+              <span class="badge badge-emerald">Gratis</span>
+              <div class="res-card-body">
+                <h4>Grupos de Familia Nar-Anon</h4>
+                <p>Reuniones gratis para familiares y amigos de alguien que usa drogas. En persona y en línea.</p>
+                <span class="res-phone">Llama al 1-800-477-6291</span>
+                <span class="res-url">nar-anon.org</span>
+              </div>
+            </a>
+            <a class="res-card" href="https://www.shatterproof.org" target="_blank" rel="noopener">
+              <span class="badge badge-blue">Guía</span>
+              <div class="res-card-body">
+                <h4>Shatterproof</h4>
+                <p>Guías prácticas para familias: qué decir, qué no decir y cómo encontrar tratamiento para tu ser querido (en inglés).</p>
+                <span class="res-url">shatterproof.org</span>
+              </div>
+            </a>
+          </div>
+        </section>
       </div>
     </section>
 
