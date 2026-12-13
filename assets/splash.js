@@ -105,4 +105,53 @@
     if ('ResizeObserver' in window) { var ro = new ResizeObserver(fadeSoon); fadeEls.forEach(function (el) { ro.observe(el); }); }
     fadeAll();
   }
+  // 6. More nature: each page gets one wide, green-graded photo that rests
+  //    just above the footer, plus a clearer photo in its header. Photos are
+  //    cara's picks; the homepage keeps its own trio, so it is left out.
+  var page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+  var PHOTOS = {
+    'about': ['', 'pond-chairs'],
+    'alcohol-and-sleep': ['', 'lake-sunset'],
+    'alcohol-withdrawal-how-long': ['', 'grass-mountains'],
+    'chicago-resources': ['', 'skyline-sunset'],
+    'clinics': ['', 'chicago-aerial'],
+    'counter': ['', 'grass-mountains'],
+    'crisis-card': ['', 'lake-sunset'],
+    'detox-no-insurance-chicago': ['', 'chicago-aerial'],
+    'drug-resources': ['lake-sunset', 'grass-mountains'],
+    'free-narcan-chicago': ['', 'skyline-sunset'],
+    'glossary': ['', 'pond-chairs'],
+    'help-family-member-addiction': ['', 'pond-chairs'],
+    'illinois-medicaid-rehab': ['', 'chicago-aerial'],
+    'iop-vs-php-vs-inpatient': ['', 'grass-mountains'],
+    'is-my-drinking-a-problem': ['', 'lake-sunset'],
+    'mocktail': ['', 'pond-chairs'],
+    'overdose-signs-what-to-do': ['', 'lake-sunset'],
+    'privacy': ['', 'grass-mountains'],
+    'questions': ['grass-mountains', 'lake-sunset'],
+    'resources': ['chicago-aerial', 'grass-mountains'],
+    'say-no': ['', 'pond-chairs'],
+    'start-here': ['lake-sunset', 'pond-chairs'],
+    'suboxone-mat-chicago': ['', 'skyline-sunset'],
+    'suggest': ['', 'lake-sunset'],
+    'taking-a-break-from-drinking': ['', 'pond-chairs'],
+    'tools': ['pond-chairs', 'lake-sunset'],
+    'weed-and-anxiety': ['', 'grass-mountains']
+  };
+  var pick = PHOTOS[page];
+  if (pick) {
+    var base = es ? '../images/' : 'images/';
+    if (hero) {
+      hero.classList.add('nt-hero');
+      if (pick[0]) hero.style.setProperty('--nt-hero', 'url("' + new URL(base + pick[0] + '.webp', location.href).href + '")');
+    }
+    var foot = document.querySelector('footer');
+    if (foot && pick[1]) {
+      var line = es ? 'Respira hondo. <em>Estamos contigo.</em>' : 'Take a slow breath. <em>You are not alone in this.</em>';
+      foot.insertAdjacentHTML('beforebegin',
+        '<div class="nt-band nt-' + pick[1] + '" aria-hidden="true"><div class="nt-band-photo">' +
+        '<img src="' + base + pick[1] + '.webp" alt="" loading="lazy" decoding="async" /></div>' +
+        '<p class="nt-band-line">' + line + '</p></div>');
+    }
+  }
 })();
