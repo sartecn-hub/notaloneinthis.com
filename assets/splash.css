@@ -213,3 +213,56 @@ footer ul a:hover { color: #D1FAE5 !important; }
   .sp-ripple { display: none; }
 }
 @media print { .sp-top, .sp-progress, .sp-glow, .sp-petal { display: none !important; } }
+
+/* ── More nature (2026-12-13) ──
+   Header photos show through as a soft green-graded picture instead of a
+   faint texture, and each inner page ends on one wide calm photo above the
+   footer. splash.js section 6 picks the photos per page. */
+.page-hero.nt-hero::after {
+  opacity: 0.42 !important; mix-blend-mode: luminosity !important;
+  filter: saturate(0.6) contrast(0.95);
+}
+.page-hero.nt-hero[style*="--nt-hero"]::after { background-image: var(--nt-hero) !important; background-size: cover !important; background-position: center 60% !important; }
+
+.nt-band { position: relative; max-width: 1040px; margin: 40px auto 0; padding: 0 2rem; }
+.nt-band-photo {
+  position: relative; height: 260px; border-radius: 22px; overflow: hidden; isolation: isolate;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 22%, #000 74%, transparent 100%), linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  mask-image: linear-gradient(transparent 0, #000 22%, #000 74%, transparent 100%), linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.nt-band-photo img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 62%; display: block;
+  filter: saturate(0.75) brightness(0.85) contrast(0.95); opacity: 0.85;
+  transform: scale(1.04); transition: transform 8s ease-out;
+}
+.nt-band.sp-in .nt-band-photo img, .nt-band:hover .nt-band-photo img { transform: scale(1); }
+.nt-band-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background: linear-gradient(180deg, rgba(18,165,116,0.45), rgba(8,96,68,0.55));
+}
+.nt-band-line {
+  position: absolute; left: 0; right: 0; bottom: 34px; margin: 0; text-align: center; padding: 0 2rem;
+  font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; line-height: 1.25; font-weight: 500;
+  color: #fff; text-shadow: 0 2px 18px rgba(4,40,28,0.75); font-variant-numeric: lining-nums;
+}
+.nt-band-line em { color: #A7F3D0; font-style: italic; }
+@media (max-width: 600px) {
+  .nt-band { margin-top: 28px; padding: 0 1rem; }
+  .nt-band-photo { height: 170px; border-radius: 16px; }
+  .nt-band-line { font-size: 18px; bottom: 22px; padding: 0 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .nt-band-photo img { transform: none; transition: none; } }
+.nt-grass-mountains .nt-band-photo img { object-position: center 88%; }
+.nt-pond-chairs .nt-band-photo img { object-position: center 45%; }
+.nt-lake-sunset .nt-band-photo img { object-position: center 55%; }
+.nt-chicago-aerial .nt-band-photo img { object-position: center 60%; }
+/* pages whose header had no photo of its own get the box from here
+   (low specificity, so a page's own header photo rules still win) */
+:where(.page-hero.nt-hero)::after {
+  content: ""; position: absolute; inset: -12% 0; z-index: -1; pointer-events: none;
+  background-repeat: no-repeat; background-size: cover; background-position: center 60%;
+}
+:where(.page-hero.nt-hero) { position: relative; isolation: isolate; overflow: hidden; }
+.nt-skyline-sunset .nt-band-photo img { object-position: center 48%; filter: saturate(0.6) brightness(1) !important; opacity: 0.9; }
+.nt-skyline-sunset .nt-band-photo::after { opacity: 0.8; }
