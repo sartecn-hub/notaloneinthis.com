@@ -272,3 +272,12 @@ footer ul a:hover { color: #D1FAE5 !important; }
 .nt-band-photo::after { opacity: 0.4 !important; }
 .nt-skyline-sunset .nt-band-photo img { filter: saturate(0.7) brightness(1) !important; }
 .nt-pond-chairs .nt-band-photo img { object-position: center 66%; }
+/* community photos (cara, 2026-12-13): warm sunset shots, cooled a little
+   so they don't read yellow */
+.nt-friends-hug .nt-band-photo img { object-position: center 42%; filter: saturate(0.6) brightness(0.92) !important; }
+.nt-friends-run .nt-band-photo img { object-position: center 30%; filter: saturate(0.6) brightness(0.92) !important; }
+.nt-friends-hug .nt-band-photo::after, .nt-friends-run .nt-band-photo::after { opacity: 0.7 !important; }
+.nt-signs-fence .nt-band-photo img { object-position: center 58%; }
+.nt-band.nt-mid { margin: 8px auto 28px; padding: 0; }
+.nt-band.nt-mid .nt-band-photo { height: 220px; }
+@media (max-width: 600px) { .nt-band.nt-mid .nt-band-photo { height: 150px; } }
