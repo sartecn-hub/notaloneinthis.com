@@ -136,7 +136,13 @@
     'suggest': ['', 'lake-sunset'],
     'taking-a-break-from-drinking': ['', 'friends-run'],
     'tools': ['pond-chairs', 'lake-sunset'],
-    'weed-and-anxiety': ['', 'grass-mountains']
+    'weed-and-anxiety': ['', 'grass-mountains'],
+    'free-rehab-chicago': ['chicago-aerial', 'grass-mountains', '#qa-src', 'friends-run'],
+    'aa-na-meetings-chicago': ['skyline-sunset', 'pond-chairs', '#qa-src', 'friends-hug'],
+    'how-to-use-narcan': ['chicago-river', 'lake-sunset', '#qa-src', 'signs-fence'],
+    'sober-living-chicago': ['pond-chairs', 'friends-hug', '#qa-src', 'balcony-bench'],
+    'how-to-quit-drinking': ['lake-sunset', 'friends-run', '#qa-src', 'waterfall'],
+    'rehab-and-your-job': ['chicago-riverwalk', 'grass-mountains', '#qa-src', 'rock-path']
   };
   var pick = PHOTOS[page];
   if (pick) {

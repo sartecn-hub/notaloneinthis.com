@@ -782,6 +782,24 @@
       .nav > .nav-links, .nav > .nav-cta, .nav > .lang-switch { display: none !important; }
       .nav > .nav-hamburger { display: flex !important; }
     }
+    /* ── compact tap-to-open answers ── */
+    .ans-quick { margin-bottom: 24px !important; }
+    .qa-fold { margin: 0 0 28px; padding: 2px 18px !important; }
+    .qa-fold .go-item { border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .qa-fold .go-item:last-child { border-bottom: 0; }
+    .qa-fold .go-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 2px; }
+    .qa-fold .go-item summary::-webkit-details-marker { display: none; }
+    .qa-fold .go-item summary::after { content: '+'; font-size: 26px; line-height: 1; color: #7EE3BE; transition: transform .2s; flex-shrink: 0; }
+    .qa-fold .go-item[open] summary::after { transform: rotate(45deg); }
+    .qa-fold .go-item summary:focus-visible { outline: 2px solid #7EE3BE; outline-offset: 2px; border-radius: 6px; }
+    .qa-fold .go-item summary:hover h2.go-t { color: #7EE3BE !important; }
+    .qa-fold h2.go-t { font-size: 24px !important; line-height: 1.2 !important; margin: 0 !important; }
+    .qa-fold .go-panel { padding: 0 2px 16px; font-size: 16px; }
+    .qa-fold .go-panel ul, .qa-fold .go-panel ol { margin: 6px 0 10px; }
+    .qa-fold .go-panel li { margin-bottom: 5px; }
+    .qa-fold .ans-place { margin: 0 0 8px; padding: 10px 14px; }
+    .qa-fold .ans-place span { font-size: 15px; }
+    .qa-fold .ans-note { margin-top: 8px; }
   </style>
   <link rel="stylesheet" href="assets/splash.css" />
   <script src="assets/splash.js" defer></script>
@@ -843,24 +861,32 @@
           <div class="ans-calls"><a href="tel:3123461475">Call Chicago AA: 312-346-1475</a><a class="alt" href="https://www.chicagoaa.org">Search AA meetings</a></div>
         </div>
 
-        <div class="prose-block">
-          <h2>AA in Chicago</h2>
+        <div class="going-on qa-fold">
+          <details class="go-item" open>
+            <summary><h2 class="go-t">AA in Chicago</h2></summary>
+            <div class="go-panel">
           <div class="ans-place"><strong>Chicago Area Service Office</strong><span>180 N. Wabash Ave., Suite 305. <a href="tel:3123461475">312-346-1475</a>. Full meeting directory at <a href="https://www.chicagoaa.org" target="_blank" rel="noopener">chicagoaa.org</a>. Call and ask for a good newcomer meeting near you.</span></div>
           <div class="ans-place"><strong>En español: Oficina Intergrupal de Chicago</strong><span>2536 W. North Ave. <a href="tel:7734896438">773-489-6438</a>. West Side, Humboldt Park, Logan Square.</span></div>
           <div class="ans-place"><strong>En español: Comité de Intergrupos</strong><span>2814½ W. 59th St. <a href="tel:7738630172">773-863-0172</a>. South Side, Pilsen, Little Village.</span></div>
-        </div>
-        <div class="prose-block">
-          <h2>NA in Chicago</h2>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><h2 class="go-t">NA in Chicago</h2></summary>
+            <div class="go-panel">
           <p>Narcotics Anonymous is for any drug, including alcohol. Find Chicago meetings at <a href="https://www.chicagona.org" target="_blank" rel="noopener">chicagona.org</a>, or use the worldwide <a href="https://www.na.org/meetingsearch/" target="_blank" rel="noopener">NA meeting search</a>.</p>
-        </div>
-        <div class="prose-block">
-          <h2>Not into the 12 steps?</h2>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><h2 class="go-t">Not into the 12 steps?</h2></summary>
+            <div class="go-panel">
           <div class="ans-place"><strong>SMART Recovery</strong><span>Science-based, practical tools, no higher power. In person and online. <a href="https://smartrecovery.org" target="_blank" rel="noopener">smartrecovery.org</a></span></div>
           <div class="ans-place"><strong>Recovery Dharma</strong><span>Meditation and Buddhist ideas, any religion or none. <a href="https://recoverydharma.org" target="_blank" rel="noopener">recoverydharma.org</a></span></div>
           <div class="ans-place"><strong>Online AA, any hour</strong><span>The Online Intergroup of AA lists meetings around the clock. <a href="https://aa-intergroup.org" target="_blank" rel="noopener">aa-intergroup.org</a></span></div>
-        </div>
-        <div class="prose-block">
-          <h2>Your first meeting: what to expect</h2>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><h2 class="go-t">Your first meeting: what to expect</h2></summary>
+            <div class="go-panel">
           <ul>
             <li><strong>Open meetings</strong> welcome anyone, including family and the curious. <strong>Closed meetings</strong> are for people who want to stop drinking or using.</li>
             <li>It usually lasts about an hour. Someone reads a few things, then people share.</li>
@@ -868,13 +894,17 @@
             <li>It's free. A basket may go around, and you don't have to put anything in.</li>
             <li>If one meeting doesn't feel right, try another. Every group has its own feel.</li>
           </ul>
-        </div>
-        <div class="prose-block">
-          <h2>Meetings for families</h2>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><h2 class="go-t">Meetings for families</h2></summary>
+            <div class="go-panel">
           <p>Al-Anon and Nar-Anon are free meetings for people who love someone who drinks or uses. <a href="help-family-member-addiction.html">More on helping a family member</a>.</p>
+            </div>
+          </details>
         </div>
 
-        <div class="prose-block">
+        <div class="prose-block" id="qa-src">
           <p class="ans-note"><strong>Good to know:</strong> this page is general information, not medical advice. Everyone is different, so talk to a doctor about your own situation. In an emergency, call 911.</p>
           <p class="ans-src">Checked December 13, 2026. Sources: <a href="https://www.chicagoaa.org" target="_blank" rel="noopener">Chicago AA (CASO)</a>; <a href="https://www.chicagona.org" target="_blank" rel="noopener">Chicagoland Region of Narcotics Anonymous</a>; <a href="https://smartrecovery.org" target="_blank" rel="noopener">SMART Recovery</a>.</p>
         </div>

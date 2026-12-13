@@ -782,6 +782,24 @@
       .nav > .nav-links, .nav > .nav-cta, .nav > .lang-switch { display: none !important; }
       .nav > .nav-hamburger { display: flex !important; }
     }
+    /* ── compact tap-to-open answers ── */
+    .ans-quick { margin-bottom: 24px !important; }
+    .qa-fold { margin: 0 0 28px; padding: 2px 18px !important; }
+    .qa-fold .go-item { border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .qa-fold .go-item:last-child { border-bottom: 0; }
+    .qa-fold .go-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 2px; }
+    .qa-fold .go-item summary::-webkit-details-marker { display: none; }
+    .qa-fold .go-item summary::after { content: '+'; font-size: 26px; line-height: 1; color: #7EE3BE; transition: transform .2s; flex-shrink: 0; }
+    .qa-fold .go-item[open] summary::after { transform: rotate(45deg); }
+    .qa-fold .go-item summary:focus-visible { outline: 2px solid #7EE3BE; outline-offset: 2px; border-radius: 6px; }
+    .qa-fold .go-item summary:hover h2.go-t { color: #7EE3BE !important; }
+    .qa-fold h2.go-t { font-size: 24px !important; line-height: 1.2 !important; margin: 0 !important; }
+    .qa-fold .go-panel { padding: 0 2px 16px; font-size: 16px; }
+    .qa-fold .go-panel ul, .qa-fold .go-panel ol { margin: 6px 0 10px; }
+    .qa-fold .go-panel li { margin-bottom: 5px; }
+    .qa-fold .ans-place { margin: 0 0 8px; padding: 10px 14px; }
+    .qa-fold .ans-place span { font-size: 15px; }
+    .qa-fold .ans-note { margin-top: 8px; }
   </style>
   <link rel="stylesheet" href="assets/splash.css" />
   <script src="assets/splash.js" defer></script>
@@ -843,8 +861,10 @@
           <div class="ans-calls"><a href="tel:8332346343">Talk to someone: 833-234-6343</a><a class="alt" href="iop-vs-php-vs-inpatient.html">See treatment you can do while working</a></div>
         </div>
 
-        <div class="prose-block">
-          <h2>FMLA: job-protected leave</h2>
+        <div class="going-on qa-fold">
+          <details class="go-item" open>
+            <summary><h2 class="go-t">FMLA: job-protected leave</h2></summary>
+            <div class="go-panel">
           <p>FMLA lets eligible workers take up to 12 weeks of unpaid leave a year for a serious health condition, and treatment for substance use can count. You usually qualify if:</p>
           <ul>
             <li>your employer has 50 or more employees within 75 miles,</li>
@@ -852,33 +872,39 @@
             <li>you worked at least 1,250 hours in the past year.</li>
           </ul>
           <p>Your job, or an equal one, has to be waiting when you come back, and your health insurance continues. FMLA covers time for treatment, not missed work because of drinking or using.</p>
-        </div>
-        <div class="prose-block">
-          <h2>The ADA: protection in recovery</h2>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><h2 class="go-t">The ADA: protection in recovery</h2></summary>
+            <div class="go-panel">
           <ul>
             <li>People with alcohol use disorder, and people in treatment or recovery from drug use, can be protected from discrimination.</li>
             <li>Your employer may have to give reasonable changes, like a schedule that lets you get to treatment or medication appointments.</li>
             <li>Taking prescribed Suboxone or methadone is legal medical treatment.</li>
             <li>The ADA does not protect current illegal drug use, and employers can still hold everyone to the same job rules.</li>
           </ul>
-        </div>
-        <div class="prose-block">
-          <h2>What to say to your boss</h2>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><h2 class="go-t">What to say to your boss</h2></summary>
+            <div class="go-panel">
           <p>Talk to HR instead of your manager if you can. You can simply say: "I need to take medical leave for a health condition. My doctor will send the paperwork." You don't have to name the condition. Your medical information has to be kept confidential.</p>
-        </div>
-        <div class="prose-block">
-          <h2>If you can't take time off</h2>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><h2 class="go-t">If you can't take time off</h2></summary>
+            <div class="go-panel">
           <ul>
             <li><strong>Evening IOP:</strong> many intensive outpatient programs meet mornings or evenings. <a href="iop-vs-php-vs-inpatient.html">See the options</a>.</li>
             <li><strong>Medication:</strong> Suboxone and naltrexone can be started with a few short appointments, even by telehealth.</li>
             <li><strong>EAP:</strong> many jobs have a free, confidential Employee Assistance Program. Check your benefits.</li>
           </ul>
-        </div>
-        <div class="prose-block">
           <p class="ans-note"><strong>This isn't legal advice.</strong> Every job and situation is different. If you have questions about your rights, contact the U.S. Department of Labor Wage and Hour Division at <a href="tel:18664879243">1-866-487-9243</a> or talk to an employment lawyer.</p>
+            </div>
+          </details>
         </div>
 
-        <div class="prose-block">
+        <div class="prose-block" id="qa-src">
           <p class="ans-note"><strong>Good to know:</strong> this page is general information, not medical advice. Everyone is different, so talk to a doctor about your own situation. In an emergency, call 911.</p>
           <p class="ans-src">Checked December 13, 2026. Sources: <a href="https://www.dol.gov/agencies/whd/fact-sheets/28-FMLA" target="_blank" rel="noopener">U.S. Department of Labor: FMLA fact sheet</a>; <a href="https://www.dol.gov/agencies/whd/fact-sheets/28o-mental-health" target="_blank" rel="noopener">U.S. Department of Labor: Mental health and FMLA</a>; <a href="https://adata.org/sites/adata.org/files/files/ADA_Addiction_and_Recovery-2021FINAL.pdf" target="_blank" rel="noopener">ADA National Network: Addiction, recovery and employment</a>.</p>
         </div>

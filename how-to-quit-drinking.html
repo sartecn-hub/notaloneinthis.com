@@ -782,6 +782,24 @@
       .nav > .nav-links, .nav > .nav-cta, .nav > .lang-switch { display: none !important; }
       .nav > .nav-hamburger { display: flex !important; }
     }
+    /* ── compact tap-to-open answers ── */
+    .ans-quick { margin-bottom: 24px !important; }
+    .qa-fold { margin: 0 0 28px; padding: 2px 18px !important; }
+    .qa-fold .go-item { border-bottom: 1px solid rgba(255,255,255,0.14); }
+    .qa-fold .go-item:last-child { border-bottom: 0; }
+    .qa-fold .go-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 2px; }
+    .qa-fold .go-item summary::-webkit-details-marker { display: none; }
+    .qa-fold .go-item summary::after { content: '+'; font-size: 26px; line-height: 1; color: #7EE3BE; transition: transform .2s; flex-shrink: 0; }
+    .qa-fold .go-item[open] summary::after { transform: rotate(45deg); }
+    .qa-fold .go-item summary:focus-visible { outline: 2px solid #7EE3BE; outline-offset: 2px; border-radius: 6px; }
+    .qa-fold .go-item summary:hover h2.go-t { color: #7EE3BE !important; }
+    .qa-fold h2.go-t { font-size: 24px !important; line-height: 1.2 !important; margin: 0 !important; }
+    .qa-fold .go-panel { padding: 0 2px 16px; font-size: 16px; }
+    .qa-fold .go-panel ul, .qa-fold .go-panel ol { margin: 6px 0 10px; }
+    .qa-fold .go-panel li { margin-bottom: 5px; }
+    .qa-fold .ans-place { margin: 0 0 8px; padding: 10px 14px; }
+    .qa-fold .ans-place span { font-size: 15px; }
+    .qa-fold .ans-note { margin-top: 8px; }
   </style>
   <link rel="stylesheet" href="assets/splash.css" />
   <script src="assets/splash.js" defer></script>
@@ -843,21 +861,27 @@
           <div class="ans-calls"><a href="tel:8332346343">Talk to someone: 833-234-6343</a><a class="alt" href="counter.html">Start a day counter</a></div>
         </div>
 
-        <div class="prose-block">
-          <h2>Step 1: Make sure it's safe</h2>
+        <div class="going-on qa-fold">
+          <details class="go-item" open>
+            <summary><h2 class="go-t">Step 1: Make sure it's safe</h2></summary>
+            <div class="go-panel">
           <p>See a doctor or a detox program before you stop if you drink every day, drink in the morning, have had withdrawal or a seizure before, or also take benzos. <a href="alcohol-withdrawal-how-long.html">Read about alcohol withdrawal</a>.</p>
-        </div>
-        <div class="prose-block">
-          <h2>Step 2: Ask about medication</h2>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><h2 class="go-t">Step 2: Ask about medication</h2></summary>
+            <div class="go-panel">
           <p>There are FDA-approved medicines for alcohol use disorder. Any doctor can prescribe them:</p>
           <ul>
             <li><strong>Naltrexone:</strong> a daily pill or monthly shot that takes the reward out of drinking and cuts cravings.</li>
             <li><strong>Acamprosate:</strong> helps you stay stopped once you've quit.</li>
             <li><strong>Disulfiram:</strong> makes you sick if you drink. Works best with support.</li>
           </ul>
-        </div>
-        <div class="prose-block">
-          <h2>Step 3: Make a plan for the hard times</h2>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><h2 class="go-t">Step 3: Make a plan for the hard times</h2></summary>
+            <div class="go-panel">
           <ul>
             <li><strong>Clear it out.</strong> Get alcohol out of the house.</li>
             <li><strong>Know your triggers.</strong> After work, Friday night, stress, certain people. Plan something else for those times.</li>
@@ -865,21 +889,27 @@
             <li><strong>Ride out cravings.</strong> They usually peak and pass within 15 to 30 minutes. Text someone, walk, or wait it out.</li>
             <li><strong>Have your line ready.</strong> "I'm not drinking tonight" is enough. Our <a href="say-no.html">say no generator</a> can help.</li>
           </ul>
-        </div>
-        <div class="prose-block">
-          <h2>Step 4: Get support</h2>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><h2 class="go-t">Step 4: Get support</h2></summary>
+            <div class="go-panel">
           <ul>
             <li>Free meetings like AA or SMART Recovery. <a href="aa-na-meetings-chicago.html">Find one in Chicago</a>.</li>
             <li>Counseling or an outpatient program. <a href="iop-vs-php-vs-inpatient.html">See the options</a>.</li>
             <li>Free, confidential help 24/7: Illinois Helpline <a href="tel:8332346343">833-234-6343</a> or SAMHSA <a href="tel:18006624357">1-800-662-4357</a>.</li>
           </ul>
-        </div>
-        <div class="prose-block">
-          <h2>Step 5: Track it, and be kind to yourself</h2>
+            </div>
+          </details>
+          <details class="go-item">
+            <summary><h2 class="go-t">Step 5: Track it, and be kind to yourself</h2></summary>
+            <div class="go-panel">
           <p>Count your days with our private <a href="counter.html">day counter</a>. If you slip, it isn't the end. Look at what happened, adjust the plan, and keep going.</p>
+            </div>
+          </details>
         </div>
 
-        <div class="prose-block">
+        <div class="prose-block" id="qa-src">
           <p class="ans-note"><strong>Good to know:</strong> this page is general information, not medical advice. Everyone is different, so talk to a doctor about your own situation. In an emergency, call 911.</p>
           <p class="ans-src">Checked December 13, 2026. Sources: <a href="https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/treatment-alcohol-problems-finding-and-getting-help" target="_blank" rel="noopener">NIAAA: Treatment for alcohol problems</a>; <a href="https://rethinkingdrinking.niaaa.nih.gov/" target="_blank" rel="noopener">NIAAA Rethinking Drinking</a>; <a href="https://my.clevelandclinic.org/health/diseases/alcohol-withdrawal" target="_blank" rel="noopener">Cleveland Clinic: Alcohol withdrawal</a>.</p>
         </div>
