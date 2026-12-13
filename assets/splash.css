@@ -266,3 +266,9 @@ footer ul a:hover { color: #D1FAE5 !important; }
 :where(.page-hero.nt-hero) { position: relative; isolation: isolate; overflow: hidden; }
 .nt-skyline-sunset .nt-band-photo img { object-position: center 48%; filter: saturate(0.6) brightness(1) !important; opacity: 0.9; }
 .nt-skyline-sunset .nt-band-photo::after { opacity: 0.8; }
+/* lighter green tint so the photos show more (cara, 2026-12-13) */
+.page-hero.nt-hero::after { opacity: 0.5 !important; mix-blend-mode: normal !important; filter: saturate(0.85) brightness(0.95); }
+.nt-band-photo img { filter: saturate(0.92) brightness(0.97) !important; opacity: 1 !important; }
+.nt-band-photo::after { opacity: 0.4 !important; }
+.nt-skyline-sunset .nt-band-photo img { filter: saturate(0.7) brightness(1) !important; }
+.nt-pond-chairs .nt-band-photo img { object-position: center 66%; }
