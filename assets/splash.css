@@ -281,3 +281,9 @@ footer ul a:hover { color: #D1FAE5 !important; }
 .nt-band.nt-mid { margin: 8px auto 28px; padding: 0; }
 .nt-band.nt-mid .nt-band-photo { height: 220px; }
 @media (max-width: 600px) { .nt-band.nt-mid .nt-band-photo { height: 150px; } }
+
+/* Spanish menu has 7 longer links: switch to the hamburger a bit sooner so it never overflows. */
+@media (max-width: 1440px) {
+  html[lang="es"] .nav > .nav-links, html[lang="es"] .nav > .nav-cta, html[lang="es"] .nav > .lang-switch { display: none !important; }
+  html[lang="es"] .nav > .nav-hamburger { display: flex !important; }
+}
