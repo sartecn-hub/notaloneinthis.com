@@ -130,6 +130,7 @@
     'privacy': ['', 'grass-mountains'],
     'questions': ['grass-mountains', 'lake-sunset'],
     'resources': ['chicago-aerial', 'grass-mountains', '#meetings', 'friends-hug'],
+    'drink-check': ['pond-chairs', 'grass-mountains'],
     'say-no': ['', 'friends-run'],
     'start-here': ['lake-sunset', 'signs-fence'],
     'suboxone-mat-chicago': ['', 'skyline-sunset'],

@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>Drink Check: A Private 1-Minute Alcohol Screen | Not Alone In This</title>
+  <meta name="description" content="A private, one-minute drink check: the same three AUDIT-C questions doctors and nurses use, scored on your phone with plain-language next steps. Nothing is saved or sent." />
+  <link rel="alternate" hreflang="en" href="https://notaloneinthis.com/drink-check.html" />
+  <link rel="alternate" hreflang="x-default" href="https://notaloneinthis.com/drink-check.html" />
+  <link rel="canonical" href="https://notaloneinthis.com/drink-check.html" />
+  <meta name="theme-color" content="#111111" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Not Alone In This" />
+  <meta property="og:title" content="Drink Check: A Private 1-Minute Alcohol Screen | Not Alone In This" />
+  <meta property="og:description" content="A private, one-minute drink check: the same three AUDIT-C questions doctors and nurses use, scored on your phone with plain-language next steps. Nothing is saved or sent." />
+  <meta property="og:url" content="https://notaloneinthis.com/drink-check.html" />
+  <meta property="og:image" content="https://notaloneinthis.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Not Alone In This: You don't have to figure this out alone." />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Drink Check: A Private 1-Minute Alcohol Screen | Not Alone In This" />
+  <meta name="twitter:description" content="A private, one-minute drink check: the same three AUDIT-C questions doctors and nurses use, scored on your phone with plain-language next steps. Nothing is saved or sent." />
+  <meta name="twitter:image" content="https://notaloneinthis.com/images/og-image.jpg" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://notaloneinthis.com/#org",
+   "name": "Not Alone In This",
+   "url": "https://notaloneinthis.com/",
+   "logo": "https://notaloneinthis.com/images/og-image.jpg",
+   "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Cook County, Illinois"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://notaloneinthis.com/drink-check.html#app",
+   "name": "Drink Check (AUDIT-C)",
+   "url": "https://notaloneinthis.com/drink-check.html",
+   "description": "A private, one-minute drink check: the same three AUDIT-C questions doctors and nurses use, scored on your phone with plain-language next steps. Nothing is saved or sent.",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Any",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://notaloneinthis.com/#org"
+   },
+   "inLanguage": "en-US"
+  }
+ ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" /></noscript>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --emerald: #0E9E6E;
+      --emerald-dark: #0A7D57;
+      --emerald-light: #ECFDF5;
+      --rose: #3E6E8E;
+      --rose-dark: #2E5570;
+      --rose-light: #EAF2F7;
+      --rose-bg: #E6F1EC;
+      --blue: #3B82C4;
+      --blue-light: #EFF6FF;
+      --blue-bg: #F5F9FF;
+      --text: #1A1A1A;
+      --text-muted: #5C5C5C;
+      --text-light: #777;
+      --border: #DCE5E0;
+      --bg: #F3F7F4;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    /* ── SKIP NAV ── */
+    .skip-nav {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--emerald);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      z-index: 9999;
+      transition: top 0.2s;
+    }
+    .skip-nav:focus { top: 1rem; }
+
+    /* ── NAV ── */
+    .nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .nav-logo {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .nav-logo span { color: var(--emerald); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: #666;
+      font-size: 16px;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--emerald); }
+    .nav-cta {
+      background: var(--rose);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--rose-dark); }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem 1.5rem;
+      gap: 14px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      text-decoration: none;
+      color: #555;
+      font-size: 17px;
+    }
+    .mobile-menu a:hover { color: var(--emerald); }
+    .mobile-menu .nav-cta { text-align: center; margin-top: 4px; }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 13px 28px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--emerald-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      border: 1.5px solid var(--blue);
+      border-radius: 8px;
+      padding: 12px 26px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: var(--blue-light); }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 60px 2rem 56px;
+    }
+    .page-hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 16px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--rose);
+    }
+    .page-hero h1 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+    .page-hero h1 em {
+      font-style: italic;
+      color: var(--emerald);
+    }
+    .page-hero .lead {
+      font-size: 18px;
+      color: var(--text-muted);
+      font-weight: 400;
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .content-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 60px 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* ── PROSE ── */
+    .prose { max-width: 620px; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 10px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: var(--rose);
+    }
+    .prose h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+    .prose p {
+      font-size: 17px;
+      color: #555;
+      font-weight: 400;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 500; color: var(--text); }
+
+    .prose-block {
+      margin-bottom: 52px;
+    }
+    .prose-block:last-child { margin-bottom: 0; }
+
+    /* ── CREDENTIAL CHIPS ── */
+    .cred-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+    .cred-chip {
+      background: var(--rose-light);
+      color: #2E5570;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid #D5E4EE;
+    }
+    .cred-chip.blue {
+      background: var(--blue-light);
+      color: #2563A8;
+      border-color: #C7DCEF;
+    }
+    .cred-chip.green {
+      background: var(--emerald-light);
+      color: #0A7D57;
+      border-color: #B6E8D7;
+    }
+
+    /* ── DIVIDER ── */
+    .prose-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 82px; }
+
+    .sidebar-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .sidebar-card h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .sidebar-card p {
+      font-size: 16px;
+      color: var(--text-muted);
+      font-weight: 400;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .sidebar-card .sidebar-link {
+      font-size: 16px;
+      color: var(--blue);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .sidebar-card .sidebar-link:hover { text-decoration: underline; }
+
+    .sidebar-card.emerald {
+      background: var(--emerald-light);
+      border-color: #B6E8D7;
+    }
+    .sidebar-card.emerald h4 { color: var(--emerald-dark); }
+    .sidebar-card.emerald p { color: #2D6B56; }
+
+    .sidebar-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 16px;
+      color: var(--text-muted);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .sidebar-list li::before {
+      content: '→';
+      color: var(--rose);
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── VALUES GRID ── */
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .value-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      border-left: 3px solid var(--emerald);
+    }
+    .value-card h5 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .value-card p { font-size: 15px; color: #555; line-height: 1.55; font-weight: 400; margin: 0; }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--rose-bg);
+      border-top: 1px solid var(--border);
+      padding: 52px 2rem;
+      text-align: center;
+    }
+    .cta-band h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .cta-band p {
+      font-size: 17px;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 52px 2rem 28px;
+    }
+    .footer-inner { max-width: 1040px; margin: 0 auto; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-logo {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 10px;
+      text-decoration: none;
+      display: block;
+    }
+    .footer-logo span { color: var(--emerald); }
+    .footer-tagline {
+      font-size: 16px;
+      color: var(--text-muted);
+      font-weight: 400;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .footer-disclaimer { font-size: 15px; color: #666; }
+    footer h4 {
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--rose);
+      margin-bottom: 14px;
+    }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 8px; }
+    footer ul a {
+      text-decoration: none;
+      font-size: 16px;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    footer ul a:hover { color: var(--rose); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      color: #666;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-bottom em {
+      font-family: 'DM Sans', sans-serif;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .page-hero h1 { font-size: 36px; }
+      .content-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .sidebar { position: static; }
+      .values-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  
+    /* Buttons: solid, squared, clear */
+    .btn-primary, .btn-rose, .btn-outline, .nav-cta {
+      border-radius: 8px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.18);
+      transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+    }
+    .btn-primary:active, .btn-rose:active, .btn-outline:active, .nav-cta:active { transform: translateY(2px); box-shadow: none; }
+    .btn-primary, .btn-rose { font-size: 16px; padding: 14px 26px; }
+    .btn-outline { font-size: 16px; padding: 13px 24px; border-width: 2px; }
+
+    /* One font, one set of sizes, every page */
+    body { font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; }
+    h1 { font-size: clamp(34px, 5vw, 46px) !important; font-weight: 700 !important; line-height: 1.15 !important; letter-spacing: -0.5px !important; }
+    h2 { font-size: clamp(26px, 3.5vw, 32px) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.3px !important; }
+    h3 { font-size: 20px !important; font-weight: 600 !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
+    h1 em, h2 em { font-style: normal !important; }
+    blockquote { font-style: normal !important; font-weight: 500; }
+    .lead-sig { font-style: normal; font-size: inherit; font-weight: 600; }
+    .res-item h4, .res-card h4 { font-size: 19px; font-weight: 600; }
+    .go-t { font-size: 20px; font-weight: 600; }
+
+    body {
+      background-color: #F3F7F4;
+      background-image: radial-gradient(rgba(10,125,87,0.09) 1px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+
+    /* ── OMBRE: dark top fades into soft mint, footer fades back to dark ── */
+    body {
+      background-color: #EEF5F1;
+      background-image:
+        radial-gradient(rgba(10,125,87,0.08) 1px, transparent 1.2px),
+        linear-gradient(180deg, #E4EFE9 0%, #F2F7F4 30%, #EEF5F1 65%, #DCEBE3 100%);
+      background-size: 22px 22px, 100% 100%;
+    }
+    .ombre-down { height: 140px; background: linear-gradient(180deg, #12291F 0%, #1E4637 30%, #A9CDBB 70%, rgba(228,239,233,0) 100%); }
+    .ombre-up { height: 140px; margin-top: 40px; background: linear-gradient(180deg, rgba(220,235,227,0) 0%, #A9CDBB 30%, #1E4637 70%, #12291F 100%); }
+    footer { background: linear-gradient(180deg, #12291F 0%, #111 60%) !important; border-top: none !important; }
+    footer, footer p, .footer-tagline, .footer-disclaimer, .footer-bottom { color: rgba(255,255,255,0.72) !important; }
+    footer h4 { color: #8FE3C3 !important; }
+    footer ul a, .footer-bottom em { color: rgba(255,255,255,0.85) !important; }
+    footer ul a:hover { color: #5DE8B8 !important; }
+    .footer-logo { color: #fff !important; }
+    .footer-logo span { color: #5DE8B8 !important; }
+    .footer-bottom { border-top-color: rgba(255,255,255,0.12) !important; }
+    .cta-band { background: transparent !important; border-top: none !important; }
+    .section-alt { background: rgba(255,255,255,0.45) !important; border-color: rgba(10,125,87,0.12) !important; }
+
+    .page-hero { background: linear-gradient(180deg, #111 0%, #111 55%, #12291F 100%) !important; border-bottom: none !important; }
+    .page-hero h1 { color: #fff !important; }
+    .page-hero h1 em { color: #5DE8B8 !important; }
+    .page-hero .lead { color: rgba(255,255,255,0.8) !important; }
+
+    /* ── DARK THEME: whole site matches the dark top ── */
+    body {
+      background-color: #111 !important;
+      background-image:
+        radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1.2px),
+        linear-gradient(180deg, #111 0%, #10221A 25%, #13281F 50%, #10221A 75%, #111 100%) !important;
+      background-size: 22px 22px, 100% 100% !important;
+      color: #E6EEEA;
+    }
+    .ombre-down, .ombre-up { display: none !important; }
+    .hero-wrap, .page-hero { background: transparent !important; }
+    .hero-wrap::before { display: none; }
+    footer { background: rgba(0,0,0,0.35) !important; border-top: 1px solid rgba(255,255,255,0.08) !important; }
+
+    /* text that sits on the dark background */
+    main h1, main h2, main h3, .section h2, .cta-band h2, .prose h2, .prose h3 { color: #fff !important; }
+    .sub, .section .sub, .cta-band p, .prose p, .prose li, .about-photo-text p, .page-hero .lead { color: rgba(255,255,255,0.78) !important; }
+    .prose strong { color: #fff; }
+    main a:not([class]) { color: #7EE3BE; }
+
+    /* accordions on dark */
+    .going-on, .go-item { border-color: rgba(255,255,255,0.14) !important; }
+    .go-t { color: #fff !important; }
+    .go-d { color: rgba(255,255,255,0.65) !important; }
+    .go-item summary:hover .go-t { color: #7EE3BE !important; }
+    .go-item summary::after { color: #7EE3BE !important; }
+    .go-panel, .go-panel p, .go-panel li, #glossary .go-panel p, #expect .go-panel p { color: rgba(255,255,255,0.85) !important; }
+    .go-panel a { color: #7EE3BE !important; }
+    .go-check input:checked + span { color: rgba(255,255,255,0.45) !important; }
+    .go-small { color: rgba(255,255,255,0.6) !important; }
+    .go-urgent .go-t { color: #FF9C93 !important; }
+    .go-urgent[open] { background: rgba(255,120,110,0.10) !important; }
+
+    /* bands and blocks */
+    #facts { background: rgba(255,255,255,0.04) !important; border-color: rgba(255,255,255,0.08) !important; }
+    .section-alt, .about-photo-row, .cta-band { background: transparent !important; border-color: rgba(255,255,255,0.08) !important; }
+
+    /* cards keep a light surface with dark text */
+    .res-item, .res-card, .fact, .gloss-card, .expect-card, .value-card, .sidebar-card, .aa-card, .aa-office, .info-card { color: #1A1A1A; }
+    .res-item h4, .res-card h4, .value-card h5, .sidebar-card h4 { color: #1A1A1A !important; }
+    .value-card p, .sidebar-card p, .res-item p, .res-card p, .fact p, .gloss-card p, .expect-card p { color: #3A3A3A !important; }
+    .btn-outline { color: #fff !important; border-color: rgba(255,255,255,0.5) !important; background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,0.08) !important; }
+    [class*="card"] a:not([class]), .sidebar-card a:not([class]), .res-item a:not([class]), .hero-panel a:not([class]) { color: #0A7D57 !important; }
+
+    /* Faded photo behind the page header */
+    .page-hero { position: relative; isolation: isolate; }
+    .page-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url('images/mountain-road.webp') center/cover no-repeat; opacity: 0.22; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 25%, #000 75%, transparent 100%); }
+
+    /* Slow parallax on background photos */
+    #start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after {
+      inset: -12% 0 !important;
+      transform: translate3d(0, var(--py, 0px), 0);
+      will-change: transform;
+    }
+    #start, #facts, #resources, #expect, #suggest, .page-hero { overflow: hidden; }
+    .hero-wrap::before { transform: translate3d(0, var(--py, 0px), 0); inset: -12% 0 !important; will-change: transform; }
+    @media (prefers-reduced-motion: reduce) {
+      #start::after, #facts::after, #resources::after, #expect::after, #suggest::after, .page-hero::after, .hero-wrap::before { transform: none !important; }
+    }
+
+    /* Photos stay put: fixed-size photo box pinned to the top of each section,
+       so opening a tap-to-expand item never stretches or shifts it */
+    #start::after, #facts::after, #resources::after, #expect::after, #suggest::after {
+      inset: auto !important; top: -40px !important; left: 0 !important; right: 0 !important;
+      height: 620px !important; bottom: auto !important;
+    }
+    .page-hero::after { inset: auto !important; top: -40px !important; left: 0 !important; right: 0 !important; height: calc(100% + 80px) !important; max-height: 640px; }
+    .going-on {
+      background: rgba(10, 24, 18, 0.72); border: 1px solid rgba(255,255,255,0.14) !important;
+      border-radius: 12px; padding: 4px 20px; backdrop-filter: blur(2px);
+    }
+    .go-item:last-child { border-bottom: 0 !important; }
+  
+    /* Headline serif (from the original site): main headers and Cara's note */
+    h1, h2, .hero-note {
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
+      font-weight: 600 !important; letter-spacing: -0.3px !important;
+    }
+    h1 { line-height: 1.08 !important; }
+    h2 { font-size: clamp(32px, 4vw, 42px) !important; line-height: 1.15 !important; }
+    h1 em, h2 em { font-style: italic !important; color: #5DE8B8; }
+    .hero-note { font-size: 22px !important; line-height: 1.4 !important; font-weight: 500 !important; }
+    .hero-note .lead-sig { font-family: 'Cormorant Garamond', Georgia, serif !important; font-style: italic !important; font-size: 24px !important; font-weight: 600 !important; }
+  
+    /* Footer: about blurb */
+    .footer-about-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: #fff; margin: 14px 0 6px; line-height: 1.2; }
+    .footer-about .footer-tagline { margin-bottom: 10px; }
+    .footer-about-link { display: inline-block; color: #7EE3BE !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; margin-bottom: 14px; }
+  
+    /* Header: same menu everywhere; switch to the menu button before links wrap */
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1400px) { .nav { padding: 0 1.25rem; } .nav-links { gap: 18px; } .nav-logo { margin-right: 20px; } .nav > .lang-switch { margin-left: 16px; } }
+    @media (max-width: 1240px) {
+      .nav > .nav-links, .nav > .nav-cta { display: none !important; }
+      .nav > .nav-hamburger { display: flex !important; }
+    }
+    .mobile-menu a.nav-cta { color: #fff !important; font-weight: 600; }
+  
+    /* ── RECOVERY DAY COUNTER ── */
+    .ctr { max-width: 640px; margin: 0 auto; }
+    .ctr-card { border: 1px solid rgba(126,227,190,0.25); border-radius: 20px; background: rgba(126,227,190,0.06); padding: 28px 24px; }
+    .ctr-setup label { display: block; font-weight: 600; margin: 0 0 6px; color: #fff; }
+    .ctr-setup .hint { font-size: 14px; opacity: 0.75; margin: 4px 0 16px; }
+    .ctr-setup input { width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.25); color: #fff; color-scheme: dark; }
+    .ctr-setup input:focus { outline: 2px solid #7EE3BE; outline-offset: 1px; }
+    .ctr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 600; font-size: 16px; border-radius: 999px; padding: 12px 22px; border: 0; cursor: pointer; background: #CFF5E6; color: #0B5A40; box-shadow: 0 4px 14px rgba(126,227,190,0.25); transition: transform .2s, background .2s; }
+    .ctr-btn:hover { background: #E3FAF1; transform: translateY(-1px); }
+    .ctr-btn.ghost { background: transparent; color: #7EE3BE; border: 1.5px solid rgba(126,227,190,0.5); box-shadow: none; }
+    .ctr-btn.ghost:hover { background: rgba(126,227,190,0.08); }
+    .ctr-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .ctr-err { color: #FFB4A8; font-size: 15px; margin: 8px 0 0; min-height: 1em; }
+    .ctr-show { text-align: center; }
+    .ctr-label { font-size: 14px; letter-spacing: 1.6px; text-transform: uppercase; color: #7EE3BE; font-weight: 600; margin: 0 0 6px; }
+    .ctr-ring { position: relative; width: 220px; height: 220px; margin: 8px auto 10px; }
+    .ctr-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ctr-ring circle { fill: none; stroke-width: 10; }
+    .ctr-ring .bg { stroke: rgba(255,255,255,0.08); }
+    .ctr-ring .fg { stroke: #7EE3BE; stroke-linecap: round; transition: stroke-dashoffset 1.2s ease; }
+    .ctr-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ctr-num b { font-family: 'Cormorant Garamond', serif; font-size: 72px; line-height: 1; font-weight: 600; color: #fff; }
+    .ctr-num span { font-size: 16px; opacity: 0.85; margin-top: 4px; }
+    .ctr-sub { font-size: 17px; opacity: 0.9; margin: 0 0 4px; }
+    .ctr-next { font-size: 15px; opacity: 0.75; margin: 0 0 18px; }
+    .ctr-msg { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #E8FFF6; margin: 18px auto 6px; max-width: 460px; }
+    .ctr-ms { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 4px; padding: 0; list-style: none; }
+    .ctr-ms li { font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); opacity: 0.55; }
+    .ctr-ms li.got { opacity: 1; border-color: #7EE3BE; background: rgba(126,227,190,0.14); color: #CFF5E6; }
+    .ctr-ms li.got::before { content: "✓ "; }
+    .ctr-ms li.new { animation: ctrpop 1.2s ease 1; }
+    @keyframes ctrpop { 0% { transform: scale(0.8); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+    .ctr-show .ctr-row { justify-content: center; }
+    .ctr-private { font-size: 14px; opacity: 0.75; text-align: center; margin: 16px 0 0; }
+    .ctr-reset { margin-top: 18px; padding: 16px 18px; border-left: 3px solid #7EE3BE; background: rgba(126,227,190,0.06); border-radius: 0 12px 12px 0; text-align: left; }
+    .ctr-reset p { margin: 0 0 10px; }
+    .ctr-reset a { color: #7EE3BE; }
+    .ctr-about { max-width: 640px; margin: 40px auto 0; }
+    .ctr-about h2 { margin-bottom: 10px; }
+    .ctr-about a { color: #7EE3BE; }
+    .ctr-about p { margin: 0 0 12px; }
+    [hidden] { display: none !important; }
+    .ctr-share { text-align: center; margin-top: 16px; }
+    .ctr-share img { width: 100%; max-width: 420px; border-radius: 16px; display: block; margin: 0 auto; }
+    .ctr-share .ctr-row { justify-content: center; }
+    @media (prefers-reduced-motion: reduce) { .ctr-ring .fg { transition: none; } .ctr-ms li.new { animation: none; } }
+  
+    /* Language switch */
+    .lang-switch { font-size: 13px; font-weight: 700; letter-spacing: .5px; text-decoration: none; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(126,227,190,0.5); color: #0B5A40; white-space: nowrap; margin-right: 10px; }
+    .lang-switch:hover { background: rgba(126,227,190,0.15); }
+    .mobile-menu a.lang-switch { border: 0; padding: 14px 24px; margin: 0; border-radius: 0; }
+    .res-phone, .res-url { white-space: normal !important; overflow-wrap: anywhere; }
+    .res-card-body { min-width: 0; }
+    .page-wrap > * { min-width: 0; }
+    @media (max-width: 1230px) {
+      .nav > .nav-links, .nav > .nav-cta, .nav > .lang-switch { display: none !important; }
+      .nav > .nav-hamburger { display: flex !important; }
+    }
+    /* ── SAY NO GENERATOR ── */
+    .sn-card fieldset { border: 0; margin: 0; padding: 0; }
+    .sn-card legend { font-weight: 600; color: #fff; margin-bottom: 10px; padding: 0; }
+    .sn-levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .sn-levels input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .sn-levels label { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 72px; padding: 10px 6px; border-radius: 14px; border: 1.5px solid rgba(126,227,190,0.35); color: #E8FFF6; font-weight: 600; font-size: 15px; cursor: pointer; transition: background .2s; }
+    .sn-levels label:hover { background: rgba(126,227,190,0.08); }
+    .sn-levels input:checked + label { background: #CFF5E6; color: #0B5A40; border-color: #CFF5E6; }
+    .sn-levels input:focus-visible + label { outline: 2px solid #7EE3BE; outline-offset: 2px; }
+    .sn-chilis { display: flex; gap: 1px; color: #FF9B85; }
+    .sn-levels input:checked + label .sn-chilis { color: #C2412B; }
+    .sn-chilis svg { width: 16px; height: 16px; }
+    .sn-quote { margin: 22px 0 0; min-height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 26px 18px; border-radius: 16px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); }
+    .sn-tag { font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: #7EE3BE; font-weight: 600; margin: 0 0 8px; }
+    .sn-line { font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1.25; font-weight: 600; color: #fff; margin: 0; max-width: 480px; }
+    .sn-quote.pop .sn-line { animation: snpop .35s ease; }
+    @keyframes snpop { 0% { opacity: 0; transform: scale(.94); } 100% { opacity: 1; transform: scale(1); } }
+    .sn-card .ctr-row { justify-content: center; }
+    @media (max-width: 520px) { .sn-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sn-line { font-size: 28px; } }
+    @media (prefers-reduced-motion: reduce) { .sn-quote.pop .sn-line { animation: none; } }
+    /* Drink check */
+    .content-wrap { display: block; }
+    .dc-card, .dc-result { scroll-margin-top: 80px; }
+    .dc-steps { display: flex; gap: 6px; justify-content: center; margin: 0 0 18px; }
+    .dc-steps i { width: 34px; height: 5px; border-radius: 99px; background: rgba(255,255,255,0.14); transition: background .3s; }
+    .dc-steps i.on { background: #7EE3BE; }
+    .dc-card.done .dc-steps { display: none; }
+    .dc-q { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .dc-q legend { padding: 0; margin: 0 0 16px; font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1.2; font-weight: 600; color: #fff; }
+    .dc-num { display: block; font-family: 'DM Sans', sans-serif; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: #7EE3BE; font-weight: 600; margin-bottom: 6px; }
+    .dc-q.in { animation: dcin .35s ease; }
+    @keyframes dcin { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+    .dc-opts { display: grid; gap: 9px; }
+    .dc-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .dc-opts label { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 14px; border: 1.5px solid rgba(126,227,190,0.3); background: rgba(0,0,0,0.18); color: #E8FFF6; font-weight: 500; font-size: 16px; cursor: pointer; transition: background .2s, border-color .2s, transform .15s; }
+    .dc-opts label::before { content: ''; width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%; border: 1.5px solid rgba(126,227,190,0.6); transition: background .2s, box-shadow .2s; }
+    .dc-opts label:hover { background: rgba(126,227,190,0.09); border-color: rgba(126,227,190,0.55); }
+    .dc-opts input:checked + label { background: #CFF5E6; color: #0B5A40; border-color: #CFF5E6; }
+    .dc-opts input:checked + label::before { background: #0B8660; border-color: #0B8660; box-shadow: inset 0 0 0 3px #CFF5E6; }
+    .dc-opts input:focus-visible + label { outline: 2px solid #7EE3BE; outline-offset: 2px; }
+    .dc-drinks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 10px; }
+    .dc-drinks figure { margin: 0; text-align: center; padding: 12px 6px 10px; border-radius: 14px; border: 1px solid rgba(126,227,190,0.2); background: rgba(126,227,190,0.05); }
+    .dc-art { display: block; width: 54px; height: 54px; margin: 0 auto 6px; color: #CFF5E6; }
+    .dc-art svg { width: 100%; height: 100%; }
+    .dc-drinks figcaption { font-size: 13px; line-height: 1.35; opacity: 0.85; }
+    .dc-drinks figcaption b { display: block; font-size: 14px; color: #fff; opacity: 1; font-weight: 600; }
+    .dc-hint { font-size: 14px; opacity: 0.78; margin: 0 0 16px; }
+    .dc-nav { margin-top: 16px; }
+    .dc-band { display: inline-block; font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 600; padding: 6px 14px; border-radius: 99px; border: 1px solid rgba(126,227,190,0.5); color: #CFF5E6; margin: 2px 0 0; }
+    .dc-band.mid { border-color: #9AD9F5; color: #D6F0FB; }
+    .dc-band.high { border-color: #F5A3BF; color: #FCE1EC; }
+    .ctr-ring .fg.mid { stroke: #9AD9F5; }
+    .ctr-ring .fg.high { stroke: #F5A3BF; }
+    .dc-sex { margin: 20px auto 0; max-width: 460px; }
+    .dc-sex > p:first-child { font-size: 14px; opacity: 0.8; margin: 0 0 8px; }
+    .dc-seg { display: inline-grid; grid-template-columns: repeat(3, auto); gap: 4px; padding: 4px; border-radius: 99px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1); }
+    .dc-seg button { font: inherit; font-size: 14px; font-weight: 600; border: 0; border-radius: 99px; padding: 8px 12px; white-space: nowrap; background: transparent; color: #CFF5E6; cursor: pointer; }
+    .dc-seg button[aria-pressed="true"] { background: #CFF5E6; color: #0B5A40; }
+    .dc-small { font-size: 13px; opacity: 0.68; margin: 8px 0 0; }
+    .dc-next { text-align: left; margin: 26px 0 0; padding: 18px 20px; border-radius: 16px; background: rgba(0,0,0,0.2); border: 1px solid rgba(126,227,190,0.18); }
+    .dc-next h2 { font-size: 24px !important; margin: 0 0 10px !important; }
+    .dc-next ul { list-style: none; margin: 0; padding: 0; }
+    .dc-next li { position: relative; padding: 0 0 10px 26px; font-size: 16px; line-height: 1.55; }
+    .dc-next li:last-child { padding-bottom: 0; }
+    .dc-next li::before { content: ''; position: absolute; left: 4px; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: #7EE3BE; }
+    .dc-next a, .dc-warn a { color: #7EE3BE; }
+    .dc-warn { text-align: left; margin: 14px 0 0; padding: 14px 18px; border-left: 3px solid #F5A3BF; background: rgba(245,163,191,0.08); border-radius: 0 12px 12px 0; font-size: 15px; }
+    .dc-printout { display: none; }
+    @media (max-width: 520px) { .dc-q legend { font-size: 26px; } .dc-art { width: 44px; height: 44px; } .dc-drinks figcaption { font-size: 12px; } }
+    @media (prefers-reduced-motion: reduce) { .dc-q.in { animation: none; } }
+    @media print {
+      body::before, body::after, body > *:not(main), main > *:not(.content-wrap), .ctr > *:not(.dc-printout) { display: none !important; }
+      html, body, main, .content-wrap, .ctr { background: #fff !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+      .dc-printout { display: block !important; padding: 24px; color: #000 !important; background: #fff !important; font-family: 'DM Sans', sans-serif; }
+      .dc-printout h1 { font-family: 'Cormorant Garamond', serif; font-size: 30px; margin: 0 0 4px; color: #000 !important; -webkit-text-fill-color: #000 !important; background: none !important; }
+      .dc-printout table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+      .dc-printout td, .dc-printout th { border: 1px solid #999; padding: 8px 10px; text-align: left; font-size: 14px; color: #000; }
+      .dc-printout p { font-size: 13px; color: #222; margin: 6px 0; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/splash.css" />
+  <script src="assets/splash.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-nav" href="#main">Skip to main content</a>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Main navigation">
+    <a href="/" class="nav-logo">not alone in <span>this</span></a>
+    <ul class="nav-links" role="list">
+      <li><a href="start-here.html">Start Here</a></li>
+      <li><a href="drug-resources.html">Help by Drug</a></li>
+      <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
+      <li><a href="resources.html">Nationwide Resources</a></li>
+      <li><a href="questions.html">Common Questions</a></li>
+      <li><a href="glossary.html">Glossary</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <a class="lang-switch" href="es/" lang="es" hreflang="es" aria-label="Ver el sitio en español">ES</a>
+    <a class="nav-cta" href="clinics.html">Find a Clinic</a>
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+    <a href="start-here.html" onclick="closeMobile()">Start Here</a>
+    <a href="drug-resources.html" onclick="closeMobile()">Help by Drug</a>
+    <a href="chicago-resources.html" onclick="closeMobile()">Chicago IL Resources</a>
+    <a href="resources.html" onclick="closeMobile()">Nationwide Resources</a>
+    <a href="questions.html" onclick="closeMobile()">Common Questions</a>
+    <a href="glossary.html" onclick="closeMobile()">Glossary</a>
+    <a href="about.html" onclick="closeMobile()">About</a>
+    <a class="nav-cta" href="clinics.html" onclick="closeMobile()">Find a Clinic</a>
+    <a class="lang-switch" href="es/" lang="es" hreflang="es">Español</a>
+  </div>
+
+  <main id="main">
+
+    <div class="page-hero">
+      <div class="page-hero-inner">
+        <h1>Drink <em>check</em></h1>
+        <p class="lead">Three quick questions that doctors and nurses use to check in on drinking. It takes about a minute, and your answers never leave your phone.</p>
+      </div>
+    </div>
+    <div class="ombre-down" aria-hidden="true"></div>
+
+    <div class="content-wrap">
+      <div class="ctr">
+
+        <div class="ctr-card dc-card" id="dc-card">
+          <div class="dc-steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+          <fieldset class="dc-q" id="dc-q0">
+            <legend><span class="dc-num">Question 1 of 3</span>How often do you have a drink with alcohol in it?</legend>
+            <div class="dc-opts" data-q="0"></div>
+          </fieldset>
+
+          <fieldset class="dc-q" id="dc-q1" hidden>
+            <legend><span class="dc-num">Question 2 of 3</span>On a day when you drink, how many drinks do you usually have?</legend>
+            <div class="dc-drinks" aria-label="What counts as one drink">
+              <figure><span class="dc-art" data-art="beer"></span><figcaption><b>12 oz beer</b>about 5%</figcaption></figure>
+              <figure><span class="dc-art" data-art="wine"></span><figcaption><b>5 oz wine</b>about 12%</figcaption></figure>
+              <figure><span class="dc-art" data-art="shot"></span><figcaption><b>1.5 oz liquor</b>about 40%</figcaption></figure>
+            </div>
+            <p class="dc-hint">Each of these is one drink. A big pour, a strong craft beer or a mixed drink can count as two or more.</p>
+            <div class="dc-opts" data-q="1"></div>
+          </fieldset>
+
+          <fieldset class="dc-q" id="dc-q2" hidden>
+            <legend><span class="dc-num">Question 3 of 3</span>How often do you have six or more drinks at one time?</legend>
+            <div class="dc-opts" data-q="2"></div>
+          </fieldset>
+
+          <div class="dc-nav" id="dc-nav" hidden>
+            <button type="button" class="ctr-btn ghost" id="dc-back">Back</button>
+          </div>
+
+          <div class="dc-result ctr-show" id="dc-result" hidden aria-live="polite">
+            <p class="ctr-label">Your check-in</p>
+            <div class="ctr-ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="dc-fg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+              <div class="ctr-num"><b id="dc-score">0</b><span>out of 12</span></div>
+            </div>
+            <p class="dc-band" id="dc-band"></p>
+            <p class="ctr-msg" id="dc-msg"></p>
+
+            <div class="dc-sex" role="group" aria-labelledby="dc-sex-l">
+              <p id="dc-sex-l">Score me as</p>
+              <div class="dc-seg" id="dc-seg">
+                <button type="button" data-cut="3" aria-pressed="false">A woman</button>
+                <button type="button" data-cut="4" aria-pressed="false">A man</button>
+                <button type="button" data-cut="3" data-any="1" aria-pressed="true">Rather not say</button>
+              </div>
+              <p class="dc-small">Alcohol affects bodies differently, so the check uses a line of 3 for women and 4 for men. "Rather not say" uses the more careful line of 3.</p>
+            </div>
+
+            <div class="dc-next">
+              <h2>A small next step</h2>
+              <ul id="dc-steps"></ul>
+            </div>
+
+            <div class="dc-warn" id="dc-warn" hidden>
+              <strong>Drinking most days?</strong> Don't stop suddenly on your own. Alcohol withdrawal can be dangerous. Talk to a doctor first, or <a href="alcohol-withdrawal-how-long.html">read about withdrawal</a>.
+            </div>
+
+            <div class="ctr-row">
+              <button type="button" class="ctr-btn" id="dc-print">Print for my doctor</button>
+              <button type="button" class="ctr-btn ghost" id="dc-again">Start over</button>
+            </div>
+            <p class="ctr-private">Nothing you tap here is saved or sent anywhere.</p>
+          </div>
+        </div>
+
+        <div class="dc-printout" id="dc-printout" aria-hidden="true"></div>
+
+        <div class="ctr-about">
+          <div class="prose-block">
+            <h2>Where these questions come from</h2>
+            <p>These three questions are the <strong>AUDIT-C</strong>, the short form of the World Health Organization's Alcohol Use Disorders Identification Test. Clinics, hospitals and the VA use it in everyday care, often as the first step of SBIRT: screening, a short talk, and help finding care if it's needed.</p>
+            <p>It's a check-in, not a diagnosis. A higher score means drinking is more likely to be affecting your health or safety. Only a professional can tell you if it's an alcohol use disorder.</p>
+            <p>Want to look deeper? Try the <a href="is-my-drinking-a-problem.html">11 questions to ask yourself</a>, or see <a href="taking-a-break-from-drinking.html">how to take a break from drinking</a>.</p>
+          </div>
+          <div class="prose-block" id="qa-src">
+            <p class="ans-note"><strong>Good to know:</strong> this page is general information, not medical advice. If you're pregnant, under 21, or take medicine that mixes badly with alcohol, the safest amount is none. In an emergency, call 911.</p>
+            <p class="ans-src">Checked December 16, 2026. Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/17451397/" target="_blank" rel="noopener">Bradley et al., AUDIT-C as a brief screen for alcohol misuse in primary care (2007)</a>; <a href="https://www.ldh.la.gov/assets/oph/Center-PHCH/Center-PH/maternal/PPCL/AUDIT_C_Overview.pdf" target="_blank" rel="noopener">AUDIT-C overview and scoring</a>; <a href="https://www.niaaa.nih.gov/alcohols-effects-health/what-standard-drink" target="_blank" rel="noopener">NIAAA: What is a standard drink?</a>; <a href="https://www.samhsa.gov/substance-use/treatment/sbirt" target="_blank" rel="noopener">SAMHSA: SBIRT</a>.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div class="ombre-up" aria-hidden="true"></div>
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <a href="/" class="footer-logo">not alone in <span>this</span></a>
+          <div class="footer-about">
+            <p class="footer-tagline">This site was created by a behavioral health professional with direct clinical experience across various SUD settings in the Chicago area. Everything here is written in plain language because good information, accessible and judgment-free, saves lives.</p>
+          </div>
+          <p class="footer-disclaimer">Not a medical provider. In an emergency, call 911.</p>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="resources.html">Find Treatment</a></li>
+            <li><a href="resources.html">Medication Options</a></li>
+            <li><a href="resources.html">Harm Reduction</a></li>
+            <li><a href="resources.html">Peer Support</a></li>
+            <li><a href="resources.html">Mental Health + Addiction</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Site</h4>
+          <ul>
+            <li><a href="start-here.html">Start Here</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
+            <li><a href="questions.html">Common Questions</a></li>
+            <li><a href="clinics.html">Find a Clinic</a></li>
+            <li><a href="tools.html">Your Toolkit</a></li>
+            <li><a href="counter.html">Day Counter</a></li>
+            <li><a href="crisis-card.html">My Crisis Card</a></li>
+            <li><a href="drink-check.html">Drink Check</a></li>
+            <li><a href="say-no.html">Say No Generator</a></li>
+            <li><a href="mocktail.html">Mocktail Generator</a></li>
+            <li><a href="chicago-resources.html">Chicago IL Resources</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="https://ko-fi.com/notaloneinthis" target="_blank" rel="noopener">Support this site</a></li>
+            <li><a href="suggest.html">Suggest a Resource</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Not Alone In This · notaloneinthis.com</span>
+        <em>"You don't have to figure this out alone."</em>
+      </div>
+    </div>
+    <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
+    <script>
+      kofiWidgetOverlay.draw('notaloneinthis', {
+        'type': 'floating-chat',
+        'floating-chat.donateButton.text': 'Tip Us',
+        'floating-chat.donateButton.background-color': '#5cb85c',
+        'floating-chat.donateButton.text-color': '#fff'
+      });
+    </script>
+  </footer>
+
+  <script>
+    function toggleMenu(btn) {
+      var menu = document.getElementById('mobile-menu');
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    function closeMobile() {
+      document.getElementById('mobile-menu').classList.remove('open');
+      document.querySelector('.nav-hamburger').setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('click', function(e) {
+      var menu = document.getElementById('mobile-menu');
+      var btn = document.querySelector('.nav-hamburger');
+      if (!menu.contains(e.target) && !btn.contains(e.target)) {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+
+
+<script>
+/* Slow parallax: background photos drift a little slower than the page */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = Array.prototype.slice.call(document.querySelectorAll('#start, #facts, #resources, #expect, #suggest, .page-hero, .hero-wrap'));
+  if (!els.length) return;
+  var ticking = false;
+  function update() {
+    var vh = window.innerHeight;
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var center = r.top + 300 - vh / 2; /* based on the top edge only, so expanding content never moves the photo */
+      el.style.setProperty('--py', (center * -0.12).toFixed(1) + 'px');
+    });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+
+<script>
+/* Drink check: AUDIT-C, scored on the page. Nothing is stored or sent. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var S = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ART = {
+    beer: S + '<path d="M13 13h18v26a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z"/><path d="M14 20h16v19a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z" fill="#7EE3BE" fill-opacity=".35" stroke="none"/><path d="M31 18h4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-4"/><path d="M12 13c0-3 3-5 5-4 1-3 6-3 7 0 2-2 6-1 7 2"/><path d="M19 26v9M25 26v9"/></svg>',
+    wine: S + '<path d="M15 6h18c1 9-2 17-9 17S14 15 15 6z"/><path d="M15.6 12h16.8c-.5 5.6-3 9.6-8.4 9.6S16.1 17.6 15.6 12z" fill="#F5A3BF" fill-opacity=".45" stroke="none"/><path d="M24 23v15M17 42h14"/></svg>',
+    shot: S + '<path d="M15 14h18l-2.5 26a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"/><path d="M16.2 26h15.6l-1.3 14a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z" fill="#9AD9F5" fill-opacity=".4" stroke="none"/><path d="M17 20h14"/></svg>'
+  };
+  document.querySelectorAll('.dc-art').forEach(function (e) { e.innerHTML = ART[e.getAttribute('data-art')]; });
+
+  var Q = [
+    { short: 'How often do you have a drink with alcohol in it?', opts: ['Never', 'Monthly or less', '2 to 4 times a month', '2 to 3 times a week', '4 or more times a week'] },
+    { short: 'Drinks on a typical drinking day', opts: ['1 or 2', '3 or 4', '5 or 6', '7 to 9', '10 or more'] },
+    { short: 'How often 6 or more drinks at one time', opts: ['Never', 'Less than once a month', 'Once a month', 'Once a week', 'Daily or almost daily'] }
+  ];
+  var ans = [null, null, null], step = 0, cut = 3;
+
+  document.querySelectorAll('.dc-opts').forEach(function (box) {
+    var q = +box.getAttribute('data-q'), h = '';
+    Q[q].opts.forEach(function (o, i) {
+      h += '<input type="radio" name="dc' + q + '" id="dc' + q + '-' + i + '" value="' + i + '"><label for="dc' + q + '-' + i + '">' + o + '</label>';
+    });
+    box.innerHTML = h;
+    box.addEventListener('change', function (e) {
+      ans[q] = +e.target.value;
+      setTimeout(function () {
+        if (q === 0 && ans[0] === 0) { ans[1] = 0; ans[2] = 0; result(); }
+        else if (q < 2) show(q + 1); else result();
+      }, 260);
+    });
+  });
+
+  function dots(n) { document.querySelectorAll('.dc-steps i').forEach(function (d, i) { d.classList.toggle('on', i <= n); }); }
+  function show(n) {
+    step = n;
+    for (var i = 0; i < 3; i++) { var f = $('dc-q' + i); f.hidden = i !== n; f.classList.remove('in'); }
+    var cur = $('dc-q' + n); void cur.offsetWidth; cur.classList.add('in');
+    $('dc-nav').hidden = n === 0; $('dc-result').hidden = true; $('dc-card').classList.remove('done');
+    dots(n);
+    var first = cur.querySelector('input:checked') || cur.querySelector('input');
+    if (first && n > 0) first.focus({ preventScroll: true });
+    var top = $('dc-card').getBoundingClientRect().top;
+    if (n > 0 && top < 60) $('dc-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('dc-back').addEventListener('click', function () { if (step > 0) show(step - 1); });
+
+  function score() { return ans[0] + ans[1] + ans[2]; }
+  function li(html) { return '<li>' + html + '</li>'; }
+
+  function render() {
+    var s = score(), onlyQ1 = ans[1] === 0 && ans[2] === 0, level;
+    if (ans[0] === 0) level = 'none';
+    else if (s >= 8) level = 'high';
+    else if (s >= cut && !onlyQ1) level = 'mid';
+    else level = 'low';
+
+    var band = $('dc-band'), fg = $('dc-fg'), msg, steps;
+    band.className = 'dc-band' + (level === 'mid' ? ' mid' : level === 'high' ? ' high' : '');
+    fg.setAttribute('class', 'fg' + (level === 'mid' ? ' mid' : level === 'high' ? ' high' : ''));
+    var help = 'Talk to someone, free and 24/7: the Illinois Helpline at <a href="tel:8332346343">833-234-6343</a> or SAMHSA at <a href="tel:18006624357">1-800-662-4357</a>.';
+    if (level === 'none') {
+      band.textContent = 'You don’t drink right now';
+      msg = 'Nothing to score here. If you’re staying alcohol-free, that’s worth being proud of.';
+      steps = [li('Counting alcohol-free days? Try the <a href="counter.html">day counter</a>.'), li('Want something good to sip? Get a <a href="mocktail.html">mocktail recipe</a>.'), li('Checking on someone else? See <a href="help-family-member-addiction.html">how to help a family member</a>.')];
+    } else if (level === 'low') {
+      band.textContent = 'Lower risk range';
+      msg = 'Your answers are in the lower risk range. Checking in now and then is a healthy habit.';
+      steps = [li('Keep an eye on it: the NIAAA says less is better for health, and no amount is fully risk-free.'), li('Curious how a month off would feel? Here’s <a href="taking-a-break-from-drinking.html">how to take a break</a>.'), li('Drinking to sleep? Read <a href="alcohol-and-sleep.html">what alcohol does to sleep</a>.')];
+    } else if (level === 'mid') {
+      band.textContent = 'Worth a closer look';
+      msg = 'Your drinking may be starting to affect your health or safety. That’s common, and small changes really do help.';
+      steps = [li('Try cutting back or <a href="taking-a-break-from-drinking.html">taking a break</a> for a few weeks and notice how you feel.'), li('Bring it up with your doctor or nurse. You can print this page to show them.'), li('Look a little deeper with the <a href="is-my-drinking-a-problem.html">11 questions to ask yourself</a>.'), li(help)];
+    } else {
+      band.textContent = 'Higher risk range';
+      msg = 'Your answers point to drinking that is likely hurting your health or safety. You deserve support, and it works.';
+      steps = [li(help), li('Tell your doctor or nurse. There are medicines that make cutting back or stopping easier.'), li('See your options, from outpatient to residential: <a href="iop-vs-php-vs-inpatient.html">IOP, PHP and inpatient explained</a>.'), li('Find a clinic near you with the <a href="clinics.html">clinic finder</a>.')];
+    }
+    $('dc-msg').textContent = msg;
+    $('dc-steps').innerHTML = steps.join('');
+    $('dc-warn').hidden = !(ans[0] >= 3 && (level === 'mid' || level === 'high'));
+    document.querySelector('.dc-sex').hidden = level === 'none' || s >= 8 || onlyQ1;
+    var C = 326.7;
+    $('dc-score').textContent = s;
+    requestAnimationFrame(function () { fg.style.strokeDashoffset = (C - C * s / 12).toFixed(1); });
+
+    var rows = Q.map(function (q, i) { return '<tr><td>' + q.short + '</td><td>' + q.opts[ans[i]] + '</td><td>' + ans[i] + '</td></tr>'; }).join('');
+    var d = new Date();
+    $('dc-printout').innerHTML = '<h1>My drink check (AUDIT-C)</h1><p>Done on ' + d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) + ' at notaloneinthis.com/drink-check.html</p>' +
+      '<table><tr><th>Question</th><th>My answer</th><th>Points</th></tr>' + rows + '<tr><th colspan="2">Total</th><th>' + s + ' of 12</th></tr></table>' +
+      '<p><strong>Result:</strong> ' + band.textContent + '.</p><p>A positive AUDIT-C screen is usually 3 or more for women and 4 or more for men. This is a screening tool, not a diagnosis.</p>';
+  }
+
+  function result() {
+    for (var i = 0; i < 3; i++) $('dc-q' + i).hidden = true;
+    $('dc-nav').hidden = true; $('dc-card').classList.add('done');
+    var r = $('dc-result'); r.hidden = false;
+    $('dc-fg').style.strokeDashoffset = '326.7';
+    render();
+    r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.querySelectorAll('#dc-seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#dc-seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      cut = +b.getAttribute('data-cut'); render();
+    });
+  });
+  $('dc-print').addEventListener('click', function () { window.print(); });
+  $('dc-again').addEventListener('click', function () {
+    ans = [null, null, null];
+    document.querySelectorAll('.dc-opts input').forEach(function (x) { x.checked = false; });
+    show(0); $('dc-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>
